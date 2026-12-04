@@ -42,10 +42,9 @@ through the real `do-release-upgrade`, never hand-edited apt sources.
 - A working directory for artifacts, e.g. `<pkg>-upgrade-tests/`.
 - `rmadison` (devscripts) or the archive web UI for version lookups.
 - The package's Debian/Ubuntu source checkout for delta analysis, and web
-  access for upstream release notes. Verify early that your fetch tool can
-  actually retrieve pages — some fetch backends are search-only; curl plus
-  tag-stripping is the fallback (vendor doc pages can be multi-MB JS
-  bundles where curl + grep still works).
+  access for upstream release notes. Vendor doc pages can be multi-MB JS
+  bundles — fetching them with `curl` and grepping the raw HTML still works
+  when a rendered read is impractical.
 - `update-manager-core` installed inside every test container.
 
 ## Procedure
@@ -192,9 +191,10 @@ though the upgrades themselves will necessarily take time.
      restart — an upgrade phase launched separately against an un-rebooted
      system is refused ("You have not rebooted after updating a package
      which requires a reboot") and wastes the run.
-   - Run each upgrade detached/monitored (nohup or your agent's background
-     job mechanism) so a supervisor timeout can never kill the host-side
-     lxc exec mid-upgrade. Independent container upgrades can run in
+   - Run each upgrade detached/monitored (e.g. `nohup`) so a host-side
+     timeout can never kill the supervising `lxc exec` mid-upgrade — if it
+     does, the in-container upgrade continues orphaned and taints later
+     attempts (see Pitfalls). Independent container upgrades can run in
      parallel; hops on the SAME container run sequentially. Start each hop
      from `templates/hop-driver-template.sh` (usage contract,
      reboot-required handling, detached in-container launch, robust

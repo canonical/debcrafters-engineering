@@ -57,8 +57,8 @@ CLI/config/packaging pitfalls hit during the run:
   obsolete, libmysqlclient21→24 soname bump on hop 1 only; NO conffile moves
   for mysql on either hop. All hops landed with zero dpkg recoveries.
 
-Findings (details + repro/fix scripts in the 2026-10-20 workdir
-~/pkgs/mysql-9.7/mysql-upgrade-tests/, REPORT.md):
+Findings (each verified with a reproducer + fix script pair during the
+2026-10-20 run):
 1. resolute->stonking notification gap: 26.10 release notes announce the
    8.4→9.7 update with ZERO mysql_native_password coverage; the removal and
    the fact that the 26.04 workaround config blocks the 26.10 upgrade are

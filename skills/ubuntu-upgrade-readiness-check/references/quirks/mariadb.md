@@ -29,8 +29,8 @@ CLI/config pitfalls hit during the run:
 - innodb_purge_batch_size reports 127 on Ubuntu 11.8 builds (not the 300
   the upstream 10.11->11.4 guide mentions as the old default).
 
-Findings (details + repro/fix scripts in the 2026-10-19 workdir
-~/pkgs/mariadb/mariadb-upgrade-tests/, REPORT.md):
+Findings (each verified with a reproducer + fix script pair during the
+2026-10-19 run):
 1. resolute->stonking conffile move preserves pid-file=/run/mysqld/... in
    locally-modified 50-server.cnf -> mariadbd crash-loop after the first
    reboot (works until then thanks to the postinst /run/mariadbd->mysqld

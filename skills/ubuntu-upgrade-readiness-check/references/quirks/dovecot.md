@@ -1,8 +1,7 @@
 # dovecot — upgrade-assessment quirks (one file per package)
 
-Findings from the 2026-10-19 assessment (noble->resolute->stonking,
-workdir ~/pkgs/dovecot/dovecot-upgrade-tests/, REPORT.md). Extend this
-file on the next assessment; do not fork new files per topic.
+Findings from the 2026-10-19 assessment (noble->resolute->stonking).
+Extend this file on the next assessment; do not fork new files per topic.
 
 ## 2026-10-19 run (stonking readiness)
 
