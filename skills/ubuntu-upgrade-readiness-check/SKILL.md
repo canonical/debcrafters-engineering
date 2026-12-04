@@ -244,7 +244,9 @@ though the upgrades themselves will necessarily take time.
      stops the release upgrade itself): record it and root-cause it.
 5. Notification assessment — the "would a user see this coming" verdict.
    - *Do this while the upgrades in step (4) are running in the background to save time.*
-   - Search /var/log/dist-upgrade/{main,apt-term}.log for the package
+   - Search /var/log/dist-upgrade/{main,apt-term}.log (main.log holds the
+     upgrader's DEBUG-level decisions including quirks; apt-term.log is
+     the dpkg output) for the package
     name, removals, demotions, quirks, and conffile-move lines
     ("Preserving user changes to ... (renamed from ...)", "Removing
     obsolete conffile ...") — path-migrated conffiles are exactly where
@@ -269,7 +271,10 @@ though the upgrades themselves will necessarily take time.
      may be an unknown variable to the still-running FROM-series daemon, so
      a restart with it in place crash-loops the service until the hop lands).
      If they cannot be applied safely, that is a release-notes finding.
-   - Note: the upgrader sets APT_LISTCHANGES_FRONTEND=none, so package
+   - Note: the NonInteractive frontend keeps locally-modified conffiles
+     (dpkg is never prompted mid-upgrade, so the suite's
+     conffile-preservation checks can rely on this), and the upgrader
+     sets APT_LISTCHANGES_FRONTEND=none, so package
      NEWS files never surface during an upgrade; also note which binary
      packages carry NEWS at all (server-only packages leave client-only
      hosts uninformed).
@@ -392,7 +397,10 @@ though the upgrades themselves will necessarily take time.
   live in universe — extend Components in /etc/apt/sources.list.d/ubuntu.sources.
 - do-release-upgrade caches meta-release files under
   /var/lib/update-manager/; delete them when debugging "no new release
-  found" oddities after changing Prompt.
+  found" oddities after changing Prompt. The wrapper's release-discovery
+  logic lives in UpdateManager.Core.MetaReleaseCore (not
+  DistUpgrade/MetaRelease), and `-d` behavior is driven by the
+  meta-release-development file published on changelogs.ubuntu.com.
 - A current-series fresh-install container is the control group: a
   "failure" that also happens there is not an upgrade regression.
 - When a delta patch changes library defaults, both client tools AND
