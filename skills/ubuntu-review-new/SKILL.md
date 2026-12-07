@@ -27,7 +27,7 @@ Use only explicitly configured, appropriate official Ubuntu repositories for the
 Core tools when applicable:
 
 - `ubuntu-dev-tools` (for `pull-lp-source` and `rmadison`)
-- `ubuntu-archive-tools` (for read-only queue operations such as `./queue fetch <id>` and documented special-process tools. )
+- `ubuntu-archive-tools` (for read-only queue operations such as `./queue fetch <id>` and documented special-process tools.)
 - `devscripts` (for `dget` and `debdiff`)
 - `lintian` (for source and binary package QA)
 - `licenserecon` (for `lrc` on declared DEP-5) and `licensecheck` (for general license discovery); these are separate packages

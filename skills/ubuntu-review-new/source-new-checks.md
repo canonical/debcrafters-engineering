@@ -32,7 +32,7 @@ Use the result model in [SKILL.md](SKILL.md); checks are required when applicabl
 
 ### Canonical copyright and licensing rules
 
-- Canonical open-source projects default to GPLv3. Canonical-copyrighted files declared GPLv2 are an automatic rejection, except that Canonical contributions to an upstream project may use the upstream license. Current policy treats changes to `debian/packaging` as upstream contributions.
+- Canonical open-source projects default to GPLv3. Canonical-copyrighted files declared GPLv2 are an automatic rejection, except that Canonical contributions to an upstream project may use the upstream license. Current policy treats changes to "`debian/` packaging" as upstream contributions.
 - Work by Canonical employees must list **Canonical Ltd.** as copyright holder. Listing an individual with an `@canonical.com` address as holder is an automatic rejection.
 - Do not apply these narrow rules to unrelated upstream GPLv2 code.
 
