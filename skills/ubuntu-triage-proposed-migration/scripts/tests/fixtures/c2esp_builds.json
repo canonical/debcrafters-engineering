@@ -1,0 +1,184 @@
+{
+ "entries": [
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-11-10T12:39:02.395190+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957449/+files/buildlog_ubuntu-tenacious-s390x.c2esp_27-12_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957449",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Currently building",
+   "datecreated": "2026-11-10T12:39:02.342488+00:00",
+   "build_log_url": null,
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957448",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-11-10T12:39:02.304353+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957447/+files/buildlog_ubuntu-tenacious-ppc64el.c2esp_27-12_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957447",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Currently building",
+   "datecreated": "2026-11-10T12:39:02.250721+00:00",
+   "build_log_url": null,
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957446",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Currently building",
+   "datecreated": "2026-11-10T12:39:02.178462+00:00",
+   "build_log_url": null,
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957445",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-11-10T12:39:02.060130+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957444/+files/buildlog_ubuntu-tenacious-amd64v3.c2esp_27-12_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957444",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-11-10T12:39:01.999421+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957443/+files/buildlog_ubuntu-tenacious-amd64.c2esp_27-12_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-12/+build/33957443",
+   "source_package_version": "27-12",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.887589+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544048/+files/buildlog_ubuntu-resolute-s390x.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544048",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.841615+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544047/+files/buildlog_ubuntu-resolute-riscv64.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544047",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.795377+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544046/+files/buildlog_ubuntu-resolute-ppc64el.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544046",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.741865+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544045/+files/buildlog_ubuntu-resolute-armhf.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544045",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.700156+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544044/+files/buildlog_ubuntu-resolute-arm64.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544044",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.643276+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544043/+files/buildlog_ubuntu-resolute-amd64v3.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544043",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-01T10:52:53.587041+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544042/+files/buildlog_ubuntu-resolute-amd64.c2esp_27-11ubuntu8_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu8/+build/31544042",
+   "source_package_version": "27-11ubuntu8",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.869247+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040653/+files/buildlog_ubuntu-noble-s390x.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040653",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.836236+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040652/+files/buildlog_ubuntu-noble-riscv64.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040652",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.791535+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040651/+files/buildlog_ubuntu-noble-ppc64el.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040651",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.735953+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040650/+files/buildlog_ubuntu-noble-armhf.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040650",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.684793+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040649/+files/buildlog_ubuntu-noble-arm64.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040649",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Successfully built",
+   "datecreated": "2024-04-08T23:44:13.633553+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040648/+files/buildlog_ubuntu-noble-amd64.c2esp_27-11ubuntu7_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/c2esp/27-11ubuntu7/+build/28040648",
+   "source_package_version": "27-11ubuntu7",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/noble"
+  }
+ ]
+}

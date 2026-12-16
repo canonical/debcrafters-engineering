@@ -1,0 +1,1496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Autopkgtest Results - fpdf2/tenacious/i386</title>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23e95420' width='512' height='512'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='116.5' cy='245.8' r='52.7'/%3E%3Ccircle cx='336.1' cy='130.2' r='52.7'/%3E%3Cpath d='M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z'/%3E%3Ccircle cx='324.2' cy='381.8' r='52.7'/%3E%3Cpath d='M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z'/%3E%3Cpath d='M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/fork-awesome/css/fork-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+    <script type="text/javascript">
+      window.isDarkMode = localStorage.getItem('darkMode') === 'true' ||
+                          (localStorage.getItem('darkMode') === null &&
+                           window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (window.isDarkMode) {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    </script>
+    
+    
+  </head>
+  <body>
+    <div id="wrap">
+
+      <!-- Fixed navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <svg style="display: inline-block;
+              width: 30px;
+              height: 30px;
+              margin-right: 0.5rem"
+       xmlns="http://www.w3.org/2000/svg"
+       version="1.1"
+       viewBox="0 0 512 512">
+    <defs>
+    <style>
+      .st0 { fill: #e95420; }
+      .st1 { fill: #fff; }
+      .st2 { fill: none; }
+    </style>
+    </defs>
+    <g>
+    <rect class="st0" width="512" height="512" />
+    <g>
+    <circle class="st1" cx="116.5" cy="245.8" r="52.7" />
+    <circle class="st1" cx="336.1" cy="130.2" r="52.7" />
+    <path class="st1" d="M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z" />
+    <circle class="st1" cx="324.2" cy="381.8" r="52.7" />
+    <path class="st1" d="M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z" />
+    <path class="st1" d="M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z" />
+    </g>
+    </g>
+    <rect class="st2" x="29.4" y="22.3" width="188" height="188" />
+  </svg>
+            Ubuntu Autopkgtest
+          </a>
+          <button type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/running">Running</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/recent">Recent</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/request">Request</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/statistics">Statistics</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="https://documentation.ubuntu.com/project/how-ubuntu-is-made/processes/automatic-package-testing-autopkgtest/">Documentation</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav ms-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="fa fa-search"></i></span>
+                  <input type="text"
+                         id="package-search"
+                         class="form-control"
+                         placeholder="Go to package..."
+                         aria-label="Go to package">
+                </div>
+              </li>
+              
+                <li class="nav-item">
+                  <a class="nav-link" href="/request.cgi?/login">Login</a>
+                </li>
+              
+              <li class="nav-item">
+                <button class="nav-link btn btn-link"
+                        id="dark-mode-toggle"
+                        aria-label="Toggle dark mode"></button>
+                <script>document.getElementById('dark-mode-toggle').innerHTML = window.isDarkMode ? '<i class="fa fa-sun-o"></i>' : '<i class="fa fa-moon-o"></i>';</script>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+      
+  <h2>
+    <a href="/packages/fpdf2">fpdf2</a> <small>[tenacious/i386]</small>
+  </h2>
+  <ul class="external-links links">
+    <li>
+    
+  
+  <a href="https://launchpad.net/ubuntu/tenacious/+source/fpdf2">
+    <img src="/static/launchpad.ico" class="icon">
+  Launchpad</a></li>
+    <li>
+    
+  
+  <a href="https://ubuntu-archive-team.ubuntu.com/proposed-migration/tenacious/update_excuses.html#fpdf2">excuses</a></li>
+  </ul>
+
+  
+    <table class="table">
+      <tr><td>
+    <b>Version</b>
+  </td>
+  <td>
+    <b>Triggers</b>
+  </td>
+  <td>
+    <b>Env</b>
+  </td>
+  <td>
+    <b>Date</b>
+  </td>
+  <td>
+    <b>Duration</b>
+  </td>
+  <td>
+    <b>Requester</b>
+  </td>
+  <td>
+    <b>Result</b>
+  </td>
+  <td></td></tr>
+
+      
+        <tr class="unfinished">
+          <td>N/A</td>
+  <td>[&#39;migration-reference/0&#39;]</td>
+  <td>N/A</td>
+  <td>2026-12-14 18:46:52</td>
+  <td>0h&nbsp;04m&nbsp;30s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-cog fa-spin running"></i>
+  
+    
+      <a href="/running/log?package=fpdf2&amp;runhash=submit-time_2026-12-14+18:46:52;triggers_%5B&#39;migration-reference/0&#39;%5D;&amp;release=tenacious&amp;arch=i386">running</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <a href="/running/log?package=fpdf2&amp;runhash=submit-time_2026-12-14+18:46:52;triggers_%5B&#39;migration-reference/0&#39;%5D;&amp;release=tenacious&amp;arch=i386">log tail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pikepdf/10.18.4-1 fonttools/4.69.1+really4.65.0-1 pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-12-14 12:17:12 UTC</td>
+  <td>0h&nbsp;06m&nbsp;49s</td>
+  <td>
+    <a href="https://launchpad.net/~paride">paride</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261214_121712_1f218@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261214_121712_1f218@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_121712_1f218@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_121712_1f218@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_121712_1f218@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_121712_1f218@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=pikepdf/10.18.4-1&trigger=fonttools/4.69.1%2Breally4.65.0-1&trigger=pillow/13.0.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-12-14 11:08:28 UTC</td>
+  <td>0h&nbsp;05m&nbsp;33s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261214_110828_8522f@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261214_110828_8522f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110828_8522f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110828_8522f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110828_8522f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110828_8522f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=pillow/13.0.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-12-14 11:02:58 UTC</td>
+  <td>0h&nbsp;00m&nbsp;01s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261214_110258_46948@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261214_110258_46948@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110258_46948@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110258_46948@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110258_46948@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261214_110258_46948@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=migration-reference/0"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-12-12 18:05:00 UTC</td>
+  <td>0h&nbsp;07m&nbsp;52s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261212_180500_ae7ed@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261212_180500_ae7ed@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261212_180500_ae7ed@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261212_180500_ae7ed@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261212_180500_ae7ed@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261212_180500_ae7ed@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pikepdf/10.18.4-1 fonttools/4.69.1+really4.65.0-1 pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-12-11 18:19:55 UTC</td>
+  <td>0h&nbsp;07m&nbsp;29s</td>
+  <td>
+    <a href="https://launchpad.net/~paride">paride</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261211_181955_78d21@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261211_181955_78d21@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_181955_78d21@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_181955_78d21@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_181955_78d21@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_181955_78d21@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-12-11 14:12:10 UTC</td>
+  <td>0h&nbsp;08m&nbsp;21s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261211_141210_2bc68@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261211_141210_2bc68@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_141210_2bc68@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_141210_2bc68@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_141210_2bc68@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261211_141210_2bc68@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>qpdf/12.4.3-1</td>
+  <td></td>
+  <td>2026-12-10 12:20:56 UTC</td>
+  <td>0h&nbsp;09m&nbsp;29s</td>
+  <td>
+    <a href="https://launchpad.net/~seb128">seb128</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261210_122056_65492@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261210_122056_65492@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_122056_65492@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_122056_65492@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_122056_65492@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_122056_65492@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pikepdf/10.18.4-1</td>
+  <td></td>
+  <td>2026-12-10 06:56:36 UTC</td>
+  <td>0h&nbsp;09m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261210_065636_50f70@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261210_065636_50f70@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_065636_50f70@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_065636_50f70@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_065636_50f70@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261210_065636_50f70@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=pikepdf/10.18.4-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>qpdf/12.4.3-1</td>
+  <td></td>
+  <td>2026-12-08 02:48:01 UTC</td>
+  <td>0h&nbsp;03m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-bolt error"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261208_024801_57a14@">error</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261208_024801_57a14@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261208_024801_57a14@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261208_024801_57a14@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261208_024801_57a14@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261208_024801_57a14@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>uharfbuzz/0.57.0-2 harfbuzz/14.4.0+ds-1</td>
+  <td></td>
+  <td>2026-12-02 20:33:38 UTC</td>
+  <td>0h&nbsp;07m&nbsp;21s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261202_203338_46279@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261202_203338_46279@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_203338_46279@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_203338_46279@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_203338_46279@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_203338_46279@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pikepdf/10.18.0-1</td>
+  <td></td>
+  <td>2026-12-02 11:39:12 UTC</td>
+  <td>0h&nbsp;05m&nbsp;48s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261202_113912_da7c5@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261202_113912_da7c5@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_113912_da7c5@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_113912_da7c5@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_113912_da7c5@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_113912_da7c5@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.69.1+really4.65.0-1</td>
+  <td></td>
+  <td>2026-12-02 03:20:34 UTC</td>
+  <td>0h&nbsp;06m&nbsp;27s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261202_032034_6e443@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261202_032034_6e443@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_032034_6e443@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_032034_6e443@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_032034_6e443@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261202_032034_6e443@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=fonttools/4.69.1%2Breally4.65.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.9.0-3</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td>all-proposed=1</td>
+  <td>2026-11-29 13:53:55 UTC</td>
+  <td>0h&nbsp;09m&nbsp;55s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261129_135355_f5379@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261129_135355_f5379@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_135355_f5379@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_135355_f5379@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_135355_f5379@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_135355_f5379@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1 pillow/13.0.0-1 python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-11-29 05:18:55 UTC</td>
+  <td>0h&nbsp;07m&nbsp;40s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261129_051855_0f307@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261129_051855_0f307@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_051855_0f307@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_051855_0f307@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_051855_0f307@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261129_051855_0f307@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=fonttools/4.65.0-1&trigger=pillow/13.0.0-1&trigger=python3-defaults/3.14.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td></td>
+  <td>2026-11-07 06:49:11 UTC</td>
+  <td>0h&nbsp;04m&nbsp;54s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261107_064911_1d952@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261107_064911_1d952@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261107_064911_1d952@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261107_064911_1d952@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261107_064911_1d952@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261107_064911_1d952@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=fonttools/4.65.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td>all-proposed=1</td>
+  <td>2026-11-04 06:25:51 UTC</td>
+  <td>0h&nbsp;03m&nbsp;55s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261104_062551_8cd6b@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261104_062551_8cd6b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_062551_8cd6b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_062551_8cd6b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_062551_8cd6b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_062551_8cd6b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td></td>
+  <td>2026-11-04 06:10:36 UTC</td>
+  <td>0h&nbsp;08m&nbsp;38s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261104_061036_61a50@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261104_061036_61a50@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_061036_61a50@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_061036_61a50@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_061036_61a50@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261104_061036_61a50@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 19:18:01 UTC</td>
+  <td>0h&nbsp;07m&nbsp;33s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_191801_217e7@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_191801_217e7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_191801_217e7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_191801_217e7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_191801_217e7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_191801_217e7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 19:01:04 UTC</td>
+  <td>0h&nbsp;10m&nbsp;06s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_190104_60189@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_190104_60189@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_190104_60189@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_190104_60189@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_190104_60189@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_190104_60189@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 18:38:02 UTC</td>
+  <td>0h&nbsp;12m&nbsp;13s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_183802_b8207@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_183802_b8207@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_183802_b8207@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_183802_b8207@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_183802_b8207@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_183802_b8207@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 16:02:54 UTC</td>
+  <td>0h&nbsp;09m&nbsp;18s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_160254_0a9ba@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_160254_0a9ba@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_160254_0a9ba@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_160254_0a9ba@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_160254_0a9ba@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_160254_0a9ba@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 13:01:00 UTC</td>
+  <td>0h&nbsp;00m&nbsp;11s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_130100_4dbb3@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_130100_4dbb3@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_130100_4dbb3@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_130100_4dbb3@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_130100_4dbb3@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_130100_4dbb3@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td></td>
+  <td>2026-11-03 12:42:10 UTC</td>
+  <td>0h&nbsp;05m&nbsp;03s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_124210_adb5a@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_124210_adb5a@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_124210_adb5a@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_124210_adb5a@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_124210_adb5a@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_124210_adb5a@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pikepdf/10.5.0+dfsg-2build1</td>
+  <td></td>
+  <td>2026-11-03 10:36:09 UTC</td>
+  <td>0h&nbsp;04m&nbsp;29s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261103_103609_135d6@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261103_103609_135d6@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_103609_135d6@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_103609_135d6@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_103609_135d6@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261103_103609_135d6@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td></td>
+  <td>2026-11-02 20:58:16 UTC</td>
+  <td>0h&nbsp;08m&nbsp;58s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261102_205816_08c51@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261102_205816_08c51@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_205816_08c51@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_205816_08c51@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_205816_08c51@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_205816_08c51@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.65.0-1</td>
+  <td></td>
+  <td>2026-11-02 16:31:17 UTC</td>
+  <td>0h&nbsp;05m&nbsp;49s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261102_163117_b82dd@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261102_163117_b82dd@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_163117_b82dd@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_163117_b82dd@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_163117_b82dd@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261102_163117_b82dd@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>qpdf/12.4.2-1</td>
+  <td></td>
+  <td>2026-11-01 19:55:20 UTC</td>
+  <td>0h&nbsp;06m&nbsp;19s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261101_195520_f9f90@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261101_195520_f9f90@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_195520_f9f90@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_195520_f9f90@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_195520_f9f90@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_195520_f9f90@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-11-01 17:34:18 UTC</td>
+  <td>0h&nbsp;04m&nbsp;34s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261101_173418_b536d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261101_173418_b536d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_173418_b536d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_173418_b536d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_173418_b536d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_173418_b536d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-01 08:25:22 UTC</td>
+  <td>0h&nbsp;04m&nbsp;04s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261101_082522_e0789@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261101_082522_e0789@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082522_e0789@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082522_e0789@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082522_e0789@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082522_e0789@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-11-01 08:21:06 UTC</td>
+  <td>0h&nbsp;06m&nbsp;02s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261101_082106_5bf02@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261101_082106_5bf02@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082106_5bf02@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082106_5bf02@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082106_5bf02@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_082106_5bf02@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-11-01 04:14:19 UTC</td>
+  <td>0h&nbsp;09m&nbsp;55s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261101_041419_cff7c@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261101_041419_cff7c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_041419_cff7c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_041419_cff7c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_041419_cff7c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261101_041419_cff7c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-10-31 20:45:41 UTC</td>
+  <td>0h&nbsp;05m&nbsp;04s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261031_204541_3c5bc@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261031_204541_3c5bc@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_204541_3c5bc@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_204541_3c5bc@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_204541_3c5bc@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_204541_3c5bc@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-10-31 15:07:36 UTC</td>
+  <td>0h&nbsp;07m&nbsp;19s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261031_150736_90844@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261031_150736_90844@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_150736_90844@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_150736_90844@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_150736_90844@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_150736_90844@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-10-31 10:17:45 UTC</td>
+  <td>0h&nbsp;06m&nbsp;23s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261031_101745_5b9c0@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261031_101745_5b9c0@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101745_5b9c0@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101745_5b9c0@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101745_5b9c0@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101745_5b9c0@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-10-31 10:16:28 UTC</td>
+  <td>0h&nbsp;06m&nbsp;33s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261031_101628_fd54c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261031_101628_fd54c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101628_fd54c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101628_fd54c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101628_fd54c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261031_101628_fd54c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>pillow/13.0.0-1</td>
+  <td></td>
+  <td>2026-10-30 22:11:34 UTC</td>
+  <td>0h&nbsp;07m&nbsp;46s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261030_221134_a61f8@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261030_221134_a61f8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_221134_a61f8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_221134_a61f8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_221134_a61f8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_221134_a61f8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-10-30 09:16:26 UTC</td>
+  <td>0h&nbsp;03m&nbsp;17s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20261030_091626_0d882@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20261030_091626_0d882@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_091626_0d882@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_091626_0d882@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_091626_0d882@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20261030_091626_0d882@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=fpdf2&trigger=python3-defaults/3.14.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.8.8-1</td>
+  <td>fonttools/4.62.1-7</td>
+  <td></td>
+  <td>2026-09-30 11:15:35 UTC</td>
+  <td>0h&nbsp;04m&nbsp;48s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20260930_111535_7c24e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20260930_111535_7c24e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20260930_111535_7c24e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20260930_111535_7c24e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20260930_111535_7c24e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20260930_111535_7c24e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>2.7.9-1</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2024-05-22 09:56:32 UTC</td>
+  <td>0h&nbsp;27m&nbsp;12s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/fpdf2/tenacious/i386/20240522_095632_bfba4@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/fpdf2/tenacious/i386/20240522_095632_bfba4@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20240522_095632_bfba4@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20240522_095632_bfba4@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20240522_095632_bfba4@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/fpdf2/20240522_095632_bfba4@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+    </table>
+  
+
+    </div>
+
+    <footer class="mt-5 py-4 border-top">
+      <div class="container">
+        <div class="row text-muted">
+          <p>
+            Ubuntu Autopkgtest - Copyright &copy; 2025-2026 Canonical. This is free software licensed under the GNU General Public License version 3 or later.
+            Source code on <a href="https://www.github.com/canonical/ubuntu-autopkgtest-operators">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="/static/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/popperjs2/popper.min.js"></script>
+    <script type="text/javascript"
+            src="/static/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const htmlElement = document.documentElement;
+      const packageSearch = document.getElementById('package-search');
+
+      darkModeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('darkMode', newTheme === 'dark');
+        darkModeToggle.innerHTML = newTheme === 'dark' ?
+          '<i class="fa fa-sun-o"></i>' :
+          '<i class="fa fa-moon-o"></i>';
+      });
+
+      packageSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const packageName = packageSearch.value.trim();
+          if (packageName) {
+            window.location.href = '/packages/' + encodeURIComponent(packageName);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+         const el = document.activeElement;
+         const isTypingField = el && (
+           el.tagName === 'INPUT' ||
+           el.tagName === 'TEXTAREA' ||
+           el.tagName === 'SELECT' ||
+           el.isContentEditable
+         );
+         if (e.key === '/' && !isTypingField) {
+          e.preventDefault();
+          packageSearch.focus();
+        }
+      });
+
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href) {
+          const linkPath = new URL(href, window.location.origin).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

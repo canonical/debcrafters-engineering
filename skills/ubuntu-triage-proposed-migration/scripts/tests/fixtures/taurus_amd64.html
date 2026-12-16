@@ -1,0 +1,1810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Autopkgtest Results - taurus/tenacious/amd64</title>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23e95420' width='512' height='512'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='116.5' cy='245.8' r='52.7'/%3E%3Ccircle cx='336.1' cy='130.2' r='52.7'/%3E%3Cpath d='M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z'/%3E%3Ccircle cx='324.2' cy='381.8' r='52.7'/%3E%3Cpath d='M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z'/%3E%3Cpath d='M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/fork-awesome/css/fork-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+    <script type="text/javascript">
+      window.isDarkMode = localStorage.getItem('darkMode') === 'true' ||
+                          (localStorage.getItem('darkMode') === null &&
+                           window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (window.isDarkMode) {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    </script>
+    
+    
+  </head>
+  <body>
+    <div id="wrap">
+
+      <!-- Fixed navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <svg style="display: inline-block;
+              width: 30px;
+              height: 30px;
+              margin-right: 0.5rem"
+       xmlns="http://www.w3.org/2000/svg"
+       version="1.1"
+       viewBox="0 0 512 512">
+    <defs>
+    <style>
+      .st0 { fill: #e95420; }
+      .st1 { fill: #fff; }
+      .st2 { fill: none; }
+    </style>
+    </defs>
+    <g>
+    <rect class="st0" width="512" height="512" />
+    <g>
+    <circle class="st1" cx="116.5" cy="245.8" r="52.7" />
+    <circle class="st1" cx="336.1" cy="130.2" r="52.7" />
+    <path class="st1" d="M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z" />
+    <circle class="st1" cx="324.2" cy="381.8" r="52.7" />
+    <path class="st1" d="M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z" />
+    <path class="st1" d="M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z" />
+    </g>
+    </g>
+    <rect class="st2" x="29.4" y="22.3" width="188" height="188" />
+  </svg>
+            Ubuntu Autopkgtest
+          </a>
+          <button type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/running">Running</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/recent">Recent</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/request">Request</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/statistics">Statistics</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="https://documentation.ubuntu.com/project/how-ubuntu-is-made/processes/automatic-package-testing-autopkgtest/">Documentation</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav ms-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="fa fa-search"></i></span>
+                  <input type="text"
+                         id="package-search"
+                         class="form-control"
+                         placeholder="Go to package..."
+                         aria-label="Go to package">
+                </div>
+              </li>
+              
+                <li class="nav-item">
+                  <a class="nav-link" href="/request.cgi?/login">Login</a>
+                </li>
+              
+              <li class="nav-item">
+                <button class="nav-link btn btn-link"
+                        id="dark-mode-toggle"
+                        aria-label="Toggle dark mode"></button>
+                <script>document.getElementById('dark-mode-toggle').innerHTML = window.isDarkMode ? '<i class="fa fa-sun-o"></i>' : '<i class="fa fa-moon-o"></i>';</script>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+      
+  <h2>
+    <a href="/packages/taurus">taurus</a> <small>[tenacious/amd64]</small>
+  </h2>
+  <ul class="external-links links">
+    <li>
+    
+  
+  <a href="https://launchpad.net/ubuntu/tenacious/+source/taurus">
+    <img src="/static/launchpad.ico" class="icon">
+  Launchpad</a></li>
+    <li>
+    
+  
+  <a href="https://ubuntu-archive-team.ubuntu.com/proposed-migration/tenacious/update_excuses.html#taurus">excuses</a></li>
+  </ul>
+
+  
+    <table class="table">
+      <tr><td>
+    <b>Version</b>
+  </td>
+  <td>
+    <b>Triggers</b>
+  </td>
+  <td>
+    <b>Env</b>
+  </td>
+  <td>
+    <b>Date</b>
+  </td>
+  <td>
+    <b>Duration</b>
+  </td>
+  <td>
+    <b>Requester</b>
+  </td>
+  <td>
+    <b>Result</b>
+  </td>
+  <td></td></tr>
+
+      
+        <tr class="unfinished">
+          <td>N/A</td>
+  <td>python3-defaults/3.14.8-1 setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-12-14 11:58:29+0000</td>
+  <td>N/A</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-spinner fa-pulse queued"></i>
+  
+    
+      queued
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-12-14 11:25:18 UTC</td>
+  <td>0h&nbsp;41m&nbsp;20s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261214_112518_695b8@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261214_112518_695b8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_112518_695b8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_112518_695b8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_112518_695b8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_112518_695b8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=python3-defaults/3.14.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-12-14 10:58:34 UTC</td>
+  <td>0h&nbsp;13m&nbsp;57s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261214_105834_e2e55@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261214_105834_e2e55@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105834_e2e55@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105834_e2e55@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105834_e2e55@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105834_e2e55@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=setuptools/84.2.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-12-14 10:53:31 UTC</td>
+  <td>0h&nbsp;00m&nbsp;22s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-bolt error"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261214_105331_84d89@">error</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261214_105331_84d89@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105331_84d89@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105331_84d89@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105331_84d89@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261214_105331_84d89@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=migration-reference/0"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python3-defaults/3.14.8-1 setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-12-12 06:51:32 UTC</td>
+  <td>0h&nbsp;06m&nbsp;18s</td>
+  <td>
+    <a href="https://launchpad.net/~paride">paride</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261212_065132_d8cf9@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261212_065132_d8cf9@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_065132_d8cf9@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_065132_d8cf9@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_065132_d8cf9@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_065132_d8cf9@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=python3-defaults/3.14.8-1&trigger=setuptools/84.2.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>setuptools/84.2.0-1</td>
+  <td>all-proposed=1</td>
+  <td>2026-12-12 02:27:12 UTC</td>
+  <td>0h&nbsp;25m&nbsp;04s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261212_022712_a16bd@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261212_022712_a16bd@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_022712_a16bd@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_022712_a16bd@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_022712_a16bd@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261212_022712_a16bd@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>setuptools/84.2.0-1 taurus/5.4.1-2</td>
+  <td></td>
+  <td>2026-12-11 21:38:08 UTC</td>
+  <td>0h&nbsp;20m&nbsp;44s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261211_213808_19b0d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261211_213808_19b0d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_213808_19b0d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_213808_19b0d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_213808_19b0d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_213808_19b0d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=setuptools/84.2.0-1&trigger=taurus/5.4.1-2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td>all-proposed=1</td>
+  <td>2026-12-11 18:26:40 UTC</td>
+  <td>0h&nbsp;23m&nbsp;16s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261211_182640_00b12@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261211_182640_00b12@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_182640_00b12@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_182640_00b12@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_182640_00b12@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261211_182640_00b12@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pyqt6/6.12.1+dfsg-1</td>
+  <td></td>
+  <td>2026-12-10 22:38:11 UTC</td>
+  <td>0h&nbsp;17m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261210_223811_6a164@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261210_223811_6a164@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_223811_6a164@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_223811_6a164@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_223811_6a164@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_223811_6a164@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-12-10 09:29:45 UTC</td>
+  <td>0h&nbsp;16m&nbsp;36s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261210_092945_1b5c2@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261210_092945_1b5c2@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_092945_1b5c2@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_092945_1b5c2@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_092945_1b5c2@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_092945_1b5c2@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-12-10 06:34:52 UTC</td>
+  <td>0h&nbsp;09m&nbsp;47s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261210_063452_0c6e1@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261210_063452_0c6e1@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_063452_0c6e1@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_063452_0c6e1@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_063452_0c6e1@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261210_063452_0c6e1@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=python3-defaults/3.14.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-2</td>
+  <td>taurus/5.4.1-2</td>
+  <td></td>
+  <td>2026-12-08 10:31:22 UTC</td>
+  <td>0h&nbsp;16m&nbsp;49s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261208_103122_cf853@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261208_103122_cf853@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261208_103122_cf853@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261208_103122_cf853@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261208_103122_cf853@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261208_103122_cf853@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>h5py/3.16.0-9</td>
+  <td></td>
+  <td>2026-12-05 11:06:29 UTC</td>
+  <td>0h&nbsp;17m&nbsp;34s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261205_110629_b94e8@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261205_110629_b94e8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_110629_b94e8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_110629_b94e8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_110629_b94e8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_110629_b94e8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pytest-qt/4.5.0-3</td>
+  <td></td>
+  <td>2026-12-05 06:55:19 UTC</td>
+  <td>0h&nbsp;17m&nbsp;15s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261205_065519_92e16@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261205_065519_92e16@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_065519_92e16@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_065519_92e16@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_065519_92e16@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261205_065519_92e16@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-12-01 20:45:08 UTC</td>
+  <td>0h&nbsp;06m&nbsp;43s</td>
+  <td>
+    <a href="https://launchpad.net/~enr0n">enr0n</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261201_204508_55a2d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261201_204508_55a2d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_204508_55a2d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_204508_55a2d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_204508_55a2d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_204508_55a2d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=setuptools/84.2.0-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pyqt5/5.15.11+dfsg-8</td>
+  <td></td>
+  <td>2026-12-01 14:37:35 UTC</td>
+  <td>0h&nbsp;16m&nbsp;22s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261201_143735_e7521@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261201_143735_e7521@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_143735_e7521@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_143735_e7521@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_143735_e7521@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261201_143735_e7521@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td>all-proposed=1</td>
+  <td>2026-11-29 22:57:46 UTC</td>
+  <td>0h&nbsp;20m&nbsp;36s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261129_225746_d0e6b@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261129_225746_d0e6b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_225746_d0e6b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_225746_d0e6b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_225746_d0e6b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_225746_d0e6b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=python3-defaults/3.14.8-1&all-proposed=1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python3-defaults/3.14.8-1 setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-11-29 05:09:04 UTC</td>
+  <td>0h&nbsp;05m&nbsp;05s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261129_050904_f8261@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261129_050904_f8261@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_050904_f8261@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_050904_f8261@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_050904_f8261@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261129_050904_f8261@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pytango/10.3.1-2build1</td>
+  <td></td>
+  <td>2026-11-23 13:55:36 UTC</td>
+  <td>0h&nbsp;20m&nbsp;54s</td>
+  <td>
+    <a href="https://launchpad.net/~seb128">seb128</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261123_135536_3d9db@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261123_135536_3d9db@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261123_135536_3d9db@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261123_135536_3d9db@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261123_135536_3d9db@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261123_135536_3d9db@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>pytango/10.3.1-2build1</td>
+  <td></td>
+  <td>2026-11-20 20:12:53 UTC</td>
+  <td>0h&nbsp;00m&nbsp;05s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261120_201253_f4067@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261120_201253_f4067@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_201253_f4067@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_201253_f4067@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_201253_f4067@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_201253_f4067@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=pytango/10.3.1-2build1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>h5py/3.16.0-8</td>
+  <td></td>
+  <td>2026-11-20 14:31:51 UTC</td>
+  <td>0h&nbsp;18m&nbsp;16s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261120_143151_a32f1@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261120_143151_a32f1@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_143151_a32f1@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_143151_a32f1@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_143151_a32f1@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261120_143151_a32f1@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python3-defaults/3.14.8-1 setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-11-19 11:20:02 UTC</td>
+  <td>0h&nbsp;05m&nbsp;00s</td>
+  <td>
+    <a href="https://launchpad.net/~paride">paride</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261119_112002_76e14@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261119_112002_76e14@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261119_112002_76e14@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261119_112002_76e14@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261119_112002_76e14@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261119_112002_76e14@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>guiqwt/4.4.4-2build2</td>
+  <td></td>
+  <td>2026-11-18 08:00:21 UTC</td>
+  <td>0h&nbsp;16m&nbsp;04s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261118_080021_ac0e3@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261118_080021_ac0e3@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_080021_ac0e3@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_080021_ac0e3@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_080021_ac0e3@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_080021_ac0e3@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-11-18 07:52:52 UTC</td>
+  <td>0h&nbsp;08m&nbsp;35s</td>
+  <td>
+    <a href="https://launchpad.net/~ginggs">ginggs</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261118_075252_24126@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261118_075252_24126@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_075252_24126@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_075252_24126@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_075252_24126@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_075252_24126@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>sphinx-rtd-theme/3.1.0+dfsg-4</td>
+  <td></td>
+  <td>2026-11-18 04:19:31 UTC</td>
+  <td>0h&nbsp;20m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261118_041931_f8d0c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261118_041931_f8d0c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_041931_f8d0c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_041931_f8d0c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_041931_f8d0c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261118_041931_f8d0c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>xorg-server/2:21.1.26-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-15 18:55:28 UTC</td>
+  <td>0h&nbsp;16m&nbsp;41s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261115_185528_67a6e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261115_185528_67a6e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_185528_67a6e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_185528_67a6e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_185528_67a6e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_185528_67a6e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python-packaging/26.3-1</td>
+  <td></td>
+  <td>2026-11-15 12:51:44 UTC</td>
+  <td>0h&nbsp;15m&nbsp;49s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261115_125144_a178d@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261115_125144_a178d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_125144_a178d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_125144_a178d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_125144_a178d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261115_125144_a178d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python-pint/0.26.2-1</td>
+  <td></td>
+  <td>2026-11-11 18:39:55 UTC</td>
+  <td>0h&nbsp;16m&nbsp;29s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261111_183955_06679@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261111_183955_06679@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_183955_06679@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_183955_06679@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_183955_06679@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_183955_06679@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pytest-qt/4.5.0-2</td>
+  <td></td>
+  <td>2026-11-11 08:18:46 UTC</td>
+  <td>0h&nbsp;24m&nbsp;41s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261111_081846_0e175@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261111_081846_0e175@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_081846_0e175@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_081846_0e175@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_081846_0e175@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261111_081846_0e175@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python-packaging/26.2-3</td>
+  <td></td>
+  <td>2026-11-10 08:02:15 UTC</td>
+  <td>0h&nbsp;17m&nbsp;25s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261110_080215_aec67@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261110_080215_aec67@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261110_080215_aec67@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261110_080215_aec67@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261110_080215_aec67@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261110_080215_aec67@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>ply/3.11-12</td>
+  <td></td>
+  <td>2026-11-09 16:20:41 UTC</td>
+  <td>0h&nbsp;32m&nbsp;09s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261109_162041_610b3@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261109_162041_610b3@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_162041_610b3@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_162041_610b3@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_162041_610b3@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_162041_610b3@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python-click/8.3.3-3</td>
+  <td></td>
+  <td>2026-11-09 15:32:32 UTC</td>
+  <td>0h&nbsp;20m&nbsp;54s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261109_153232_93a76@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261109_153232_93a76@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_153232_93a76@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_153232_93a76@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_153232_93a76@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261109_153232_93a76@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-03 21:34:37 UTC</td>
+  <td>0h&nbsp;16m&nbsp;47s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261103_213437_e3501@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261103_213437_e3501@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_213437_e3501@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_213437_e3501@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_213437_e3501@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_213437_e3501@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-11-03 14:39:35 UTC</td>
+  <td>0h&nbsp;17m&nbsp;12s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261103_143935_a5c3e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261103_143935_a5c3e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_143935_a5c3e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_143935_a5c3e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_143935_a5c3e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_143935_a5c3e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pyqt5/5.15.11+dfsg-7build1</td>
+  <td></td>
+  <td>2026-11-03 12:55:32 UTC</td>
+  <td>0h&nbsp;16m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261103_125532_b5ab5@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261103_125532_b5ab5@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_125532_b5ab5@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_125532_b5ab5@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_125532_b5ab5@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261103_125532_b5ab5@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-02 23:29:38 UTC</td>
+  <td>0h&nbsp;16m&nbsp;20s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261102_232938_83ece@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261102_232938_83ece@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_232938_83ece@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_232938_83ece@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_232938_83ece@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_232938_83ece@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-02 16:19:10 UTC</td>
+  <td>0h&nbsp;15m&nbsp;36s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261102_161910_29a08@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261102_161910_29a08@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_161910_29a08@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_161910_29a08@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_161910_29a08@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_161910_29a08@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-02 08:54:39 UTC</td>
+  <td>0h&nbsp;16m&nbsp;34s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261102_085439_12ef0@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261102_085439_12ef0@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_085439_12ef0@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_085439_12ef0@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_085439_12ef0@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261102_085439_12ef0@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-01 17:46:12 UTC</td>
+  <td>0h&nbsp;18m&nbsp;11s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_174612_c46a8@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_174612_c46a8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_174612_c46a8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_174612_c46a8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_174612_c46a8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_174612_c46a8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>lxml/6.1.3-1.1</td>
+  <td></td>
+  <td>2026-11-01 16:58:45 UTC</td>
+  <td>0h&nbsp;14m&nbsp;53s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_165845_3fc0b@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_165845_3fc0b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_165845_3fc0b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_165845_3fc0b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_165845_3fc0b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_165845_3fc0b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>sphinx/9.2.0-1</td>
+  <td></td>
+  <td>2026-11-01 11:37:18 UTC</td>
+  <td>0h&nbsp;14m&nbsp;58s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_113718_ded52@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_113718_ded52@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_113718_ded52@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_113718_ded52@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_113718_ded52@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_113718_ded52@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.4.1-1</td>
+  <td>taurus/5.4.1-1</td>
+  <td></td>
+  <td>2026-11-01 11:25:01 UTC</td>
+  <td>0h&nbsp;17m&nbsp;17s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_112501_22314@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_112501_22314@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_112501_22314@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_112501_22314@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_112501_22314@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_112501_22314@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>numpy/1:2.4.6+ds-4ubuntu2</td>
+  <td></td>
+  <td>2026-11-01 07:42:33 UTC</td>
+  <td>0h&nbsp;15m&nbsp;57s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_074233_40dfe@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_074233_40dfe@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_074233_40dfe@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_074233_40dfe@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_074233_40dfe@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_074233_40dfe@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>pyqt5/5.15.11+dfsg-7</td>
+  <td></td>
+  <td>2026-11-01 05:51:09 UTC</td>
+  <td>0h&nbsp;16m&nbsp;13s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261101_055109_16ce7@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261101_055109_16ce7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_055109_16ce7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_055109_16ce7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_055109_16ce7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261101_055109_16ce7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-10-30 14:09:07 UTC</td>
+  <td>0h&nbsp;05m&nbsp;20s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261030_140907_4bf24@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261030_140907_4bf24@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261030_140907_4bf24@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261030_140907_4bf24@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261030_140907_4bf24@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261030_140907_4bf24@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-10-29 09:53:23 UTC</td>
+  <td>0h&nbsp;16m&nbsp;00s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261029_095323_e51f5@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261029_095323_e51f5@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_095323_e51f5@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_095323_e51f5@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_095323_e51f5@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_095323_e51f5@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-10-29 09:20:30 UTC</td>
+  <td>0h&nbsp;17m&nbsp;04s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261029_092030_fa5b4@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261029_092030_fa5b4@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_092030_fa5b4@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_092030_fa5b4@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_092030_fa5b4@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_092030_fa5b4@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>setuptools/84.2.0-1</td>
+  <td></td>
+  <td>2026-10-29 08:45:43 UTC</td>
+  <td>0h&nbsp;04m&nbsp;24s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261029_084543_cd240@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261029_084543_cd240@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_084543_cd240@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_084543_cd240@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_084543_cd240@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261029_084543_cd240@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-3</td>
+  <td>xorg-server/2:21.1.25-1ubuntu3</td>
+  <td></td>
+  <td>2026-10-15 09:30:38 UTC</td>
+  <td>0h&nbsp;22m&nbsp;09s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20261015_093038_c41b9@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20261015_093038_c41b9@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261015_093038_c41b9@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261015_093038_c41b9@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261015_093038_c41b9@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20261015_093038_c41b9@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>5.2.3-2</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2025-03-11 03:36:01 UTC</td>
+  <td>0h&nbsp;18m&nbsp;15s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/taurus/tenacious/amd64/20250311_033601_795dd@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/taurus/tenacious/amd64/20250311_033601_795dd@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20250311_033601_795dd@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20250311_033601_795dd@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20250311_033601_795dd@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/t/taurus/20250311_033601_795dd@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=amd64&package=taurus&trigger=migration-reference/0"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+    </table>
+  
+
+    </div>
+
+    <footer class="mt-5 py-4 border-top">
+      <div class="container">
+        <div class="row text-muted">
+          <p>
+            Ubuntu Autopkgtest - Copyright &copy; 2025-2026 Canonical. This is free software licensed under the GNU General Public License version 3 or later.
+            Source code on <a href="https://www.github.com/canonical/ubuntu-autopkgtest-operators">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="/static/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/popperjs2/popper.min.js"></script>
+    <script type="text/javascript"
+            src="/static/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const htmlElement = document.documentElement;
+      const packageSearch = document.getElementById('package-search');
+
+      darkModeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('darkMode', newTheme === 'dark');
+        darkModeToggle.innerHTML = newTheme === 'dark' ?
+          '<i class="fa fa-sun-o"></i>' :
+          '<i class="fa fa-moon-o"></i>';
+      });
+
+      packageSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const packageName = packageSearch.value.trim();
+          if (packageName) {
+            window.location.href = '/packages/' + encodeURIComponent(packageName);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+         const el = document.activeElement;
+         const isTypingField = el && (
+           el.tagName === 'INPUT' ||
+           el.tagName === 'TEXTAREA' ||
+           el.tagName === 'SELECT' ||
+           el.isContentEditable
+         );
+         if (e.key === '/' && !isTypingField) {
+          e.preventDefault();
+          packageSearch.focus();
+        }
+      });
+
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href) {
+          const linkPath = new URL(href, window.location.origin).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
