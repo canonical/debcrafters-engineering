@@ -59,9 +59,13 @@ the data model section of `scripts/proposed_migration.py`.
    - `debian_bugs`: open Debian bugs for the source and any earlier name.
    - `lp_bugs`: open `update-excuse` bugs on the target, plus the bug ids
      Britney lists.
+   - `proposed_versions`: the source's versions published in the series'
+     -proposed pocket (Launchpad `getPublishedSources`).
 4. `proposed_migration.py assess` returns, per finding, the action (`file_bug`,
-   `no_action`, `wait`), the reason, the facts, a bug draft, and the dedup
-   decision. It may also return `investigations`: work it out by hand as
+   `no_action`, `wait`, `retry`), the reason, the facts, a bug draft, retries
+   to request, and the dedup decision. If it returns `requests` (the
+   -proposed versions of packages it wants to retry with), fetch them and
+   assess again. It may also return `investigations`: work it out by hand as
    `references/investigations.md` describes, add the answer to the evidence
    under the request's `id`, and assess again. A draft waiting for one is
    deferred.
@@ -69,9 +73,40 @@ the data model section of `scripts/proposed_migration.py`.
 
 ## Judgement rules (what the scripts encode)
 
-- **Never re-run or re-trigger a failing autopkgtest**, and never propose a
-  `migration-reference/0` run. A failing reference run turns the package's
-  baseline red without anyone noticing.
+- **Retry a failing autopkgtest only as the scripts propose** (verdict action
+  `retry`, with request.cgi URLs; `propose_retries`). Never retry by hand
+  around them. Three kinds, per failing arch, in this order:
+  - **with-trigger:** a package in -proposed may fix the test: a newer version
+    of the tested package, or a co-trigger of a passing run of the tested
+    version that is still in -proposed. Retry with the upload and those
+    packages as triggers, once per set; with more than 3 candidates, retry
+    with `all-proposed=1` instead. A pass means the upload must migrate
+    together with them: say so. A pass with `all-proposed=1` only says that
+    something in -proposed fixes it; it settles nothing.
+  - **reference** (`migration-reference/0`): the failure looks like the test's
+    own. The tested version fails with at least two trigger sets unrelated to
+    the upload, has not passed with any, has no reference run since the
+    failure, and the upload is not the common factor. At most once. It always
+    needs a person's approval: if it fails, the test's baseline turns red,
+    later regressions stop counting, and the test needs a bug (the
+    failing-reference rule below drafts it, and approving the reference run
+    approves that bug too).
+  - **same:** flaky (passes and fails with the same triggers), a single
+    uncorroborated failure, or a testbed error. Retry with Britney's triggers,
+    at most twice; after that the rules below decide.
+
+  Never request a run whose trigger set already ran after the failure being
+  judged. Requests go out through the orchestrator's gate, never from an agent.
+- **Many failing tests: retry them all.** When an upload is held up by 5 or
+  more failing test runs (test, tested version, arch, as Britney lists them,
+  history read or not), propose a bulk round: a retry with Britney's triggers
+  for each. Leave out what a read history already decided (a bug is drafted,
+  the upload breaks the test, another retry kind is proposed, the newest run
+  with the upload passes, the same-trigger retries are used up); never a
+  reference run. A person approves the round as one. While 5 or more remain
+  after a round, propose the next; below that, the per-test rules decide.
+  The infrastructure and many tests are unreliable: what is left after a
+  round or two is what is worth a person's time.
 - **Judge the runs triggered by the upload in -proposed.** Britney keeps a
   regression until a run whose triggers include that upload
   (`<source>/<version>`) passes. Runs with other triggers are context, never a
@@ -126,6 +161,15 @@ the data model section of `scripts/proposed_migration.py`.
     rebuild, not a bug.
   - A component mismatch or an impossible dependency is always a bug: nothing
     can be re-run to clear it.
+- **Uploads in the way of the team's are triaged too, for what is in the
+  way.** The goal is that the team's uploads migrate; nobody else may be
+  looking at what holds them up. An upload a team upload waits for (blocked
+  by, must migrate after; and what that one waits for, up to 3 levels) is
+  triaged in full: bugs (against whichever package fails, with a task for the
+  upload held up), retries, bulk retries. An upload held up by one of the
+  team's packages' tests is triaged for those tests only (`classify` with a
+  `Scope`); everything else about it is listed, not acted on. Followed uploads
+  are triaged as soon as they are in the way, whatever their age.
 - **Too new:** uploads younger than 3 days are not triaged. Britney has not
   finished with them.
 - **Existing bugs:**

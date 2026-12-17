@@ -147,7 +147,7 @@ class Classify(unittest.TestCase):
         )
         self.assertEqual(
             [r.id for r in c.requests],
-            ["adt:ffmpeg/i386", "debian:ffmpeg", "lp:ffmpeg"],
+            ["adt:ffmpeg/i386", "debian:ffmpeg", "lp:ffmpeg", "proposed:ffmpeg"],
         )
 
     def test_evidence_budget(self) -> None:
@@ -797,7 +797,9 @@ class Investigations(unittest.TestCase):
                 "verified": True,
             }
         ).verdicts
-        self.assertEqual((v.action, v.draft), ("wait", None))
+        # no draft; the run is retried with the same triggers instead
+        self.assertEqual((v.action, v.draft), ("retry", None))
+        self.assertEqual([r.kind for r in v.retries], ["same"])
 
     def test_unrecognised_blocker(self) -> None:
         e = M.ExcuseEntry("bar", "2-1", verdict="REJECTED_TEMPORARILY", reasons=["odd"])
@@ -818,6 +820,425 @@ class Investigations(unittest.TestCase):
         self.assertEqual((v.action, v.draft, a.investigations), ("wait", None, []))
         self.assertIn("unverified", v.reason)
         self.assertIn("- investigation: waits for a manual hint", v.facts)
+
+
+class Retries(unittest.TestCase):
+    """When a failing test should be run again instead of (or before) a verdict.
+    The upload up/2-1 is held up by foo 1.0-1's test on amd64."""
+
+    UP = "up/2-1"
+    BRITNEY = (
+        "https://autopkgtest.ubuntu.com/request.cgi?release=tenacious&arch=amd64"
+        "&package=foo&trigger=up%2F2-1"
+    )
+
+    def assess(self, runs, **evidence):
+        e = M.ExcuseEntry(
+            "up",
+            "2-1",
+            verdict="REJECTED_PERMANENTLY",
+            autopkgtest=[
+                M.AdtResult("foo", "1.0-1", "amd64", "REGRESSION", "L", self.BRITNEY)
+            ],
+        )
+        h = M.AdtHistory("foo", "tenacious", "amd64", runs, runs[0].log_url)
+        ev = {"adt:foo/amd64": h, "lp:foo": M.LpBugs("foo")}
+        ev.setdefault("proposed:foo", M.ProposedVersions("foo"))
+        ev.update(evidence)
+        return assess(e, classify(e, CFG), ev, CFG)
+
+    @staticmethod
+    def mk(triggers, result, d, version="1.0-1"):  # also used by BulkRetries
+        return M.AdtRun(version, triggers, d, result, f"L{d}")
+
+    def test_flaky_is_retried_with_britneys_triggers_up_to_the_limit(self) -> None:
+        r = self.mk
+        a = self.assess([r(self.UP, "fail", "d3"), r(self.UP, "pass", "d2")])
+        (v,) = a.verdicts
+        (rr,) = v.retries
+        self.assertEqual((v.action, rr.kind, rr.triggers), ("retry", "same", [self.UP]))
+        self.assertIn("passes and fails", rr.why)
+        self.assertIsNone(v.draft)
+        self.assertEqual(a.retries, v.retries)
+        self.assertEqual(
+            rr.url,
+            "https://autopkgtest.ubuntu.com/request.cgi?release=tenacious&arch=amd64"
+            "&package=foo&trigger=up%2F2-1",
+        )
+        # 1 original + 2 retries with the same triggers: no more
+        a = self.assess(
+            [
+                r(self.UP, "fail", "d3"),
+                r(self.UP, "pass", "d2"),
+                r(self.UP, "fail", "d1"),
+            ]
+        )
+        (v,) = a.verdicts
+        self.assertEqual((v.action, v.retries), ("no_action", []))
+
+    def test_single_failure_and_testbed_error_are_retried(self) -> None:
+        r = self.mk
+        (v,) = self.assess([r(self.UP, "fail", "d1")]).verdicts
+        self.assertEqual((v.action, [x.kind for x in v.retries]), ("retry", ["same"]))
+        (v,) = self.assess([r(self.UP, "error", "d1", version="unknown")]).verdicts
+        self.assertEqual([x.kind for x in v.retries], ["same"])
+        self.assertIn("testbed", v.retries[0].why)
+
+    def test_newer_version_in_proposed_is_tried_together_once(self) -> None:
+        r = self.mk
+        runs = [r(self.UP, "fail", "d2"), r(self.UP, "fail", "d1")]
+        newer = {"proposed:foo": M.ProposedVersions("foo", ["1.1-1"])}
+        (v,) = self.assess(runs, **newer).verdicts
+        (rr,) = v.retries
+        self.assertEqual(
+            (rr.kind, rr.triggers), ("with-trigger", [self.UP, "foo/1.1-1"])
+        )
+        self.assertIn("trigger=up%2F2-1&trigger=foo%2F1.1-1", rr.url)
+        # already tried with both (and failed): not again
+        tried = [r(f"{self.UP} foo/1.1-1", "fail", "d3")] + runs
+        (v,) = self.assess(tried, **newer).verdicts
+        self.assertNotIn("with-trigger", [x.kind for x in v.retries])
+
+    def test_co_trigger_of_a_passing_run_is_looked_up_first(self) -> None:
+        r = self.mk
+        runs = [
+            r(self.UP, "fail", "d3"),
+            r(f"bar/3-1 {self.UP}", "pass", "d2"),
+            r("baz/1-1", "pass", "d2"),  # without the upload: not a candidate
+            r(self.UP, "fail", "d1"),
+        ]
+        a = self.assess(runs)
+        self.assertEqual([q.id for q in a.requests], ["proposed:bar"])
+        self.assertNotIn("reference", [x.kind for x in a.retries])  # not while unsure
+        a = self.assess(runs, **{"proposed:bar": M.ProposedVersions("bar", ["3-1"])})
+        (rr,) = a.retries
+        self.assertEqual(
+            (rr.kind, rr.triggers, a.requests),
+            ("with-trigger", [self.UP, "bar/3-1"], []),
+        )
+        # migrated meanwhile: no longer a candidate
+        a = self.assess(runs, **{"proposed:bar": M.ProposedVersions("bar", [])})
+        self.assertNotIn("with-trigger", [x.kind for x in a.retries])
+
+    def test_many_candidates_use_all_proposed(self) -> None:
+        r = self.mk
+        names = ["b1", "b2", "b3", "b4"]
+        runs = [r(self.UP, "fail", "d9")]
+        runs += [r(f"{n}/1-1 {self.UP}", "pass", f"d{i}") for i, n in enumerate(names)]
+        ev = {f"proposed:{n}": M.ProposedVersions(n, ["1-1"]) for n in names}
+        (rr,) = self.assess(runs, **ev).retries
+        self.assertEqual((rr.triggers, rr.all_proposed), ([self.UP], True))
+        self.assertTrue(rr.url.endswith("&trigger=up%2F2-1&all-proposed=1"))
+
+    def test_reference_when_the_failure_looks_like_the_tests_own(self) -> None:
+        r = self.mk
+        runs = [
+            r(self.UP, "fail", "d5"),
+            r(self.UP, "fail", "d4"),
+            r("x/1-1", "fail", "d3"),
+            r("y/1-1", "fail", "d2"),
+        ]
+        a = self.assess(runs)
+        (v,) = a.verdicts
+        (rr,) = v.retries
+        self.assertEqual(
+            (v.action, rr.kind, rr.triggers),
+            ("retry", "reference", ["migration-reference/0"]),
+        )
+        self.assertIsNone(v.draft)  # no bug until the reference run says so
+        self.assertIn("approval", v.reason)
+        # a reference run after the failure: not again; the normal rules apply
+        ref_pass = [r("migration-reference/0", "pass", "d6")] + runs
+        (v,) = self.assess(ref_pass).verdicts
+        self.assertEqual((v.action, v.retries), ("file_bug", []))
+        ref_fail = [r("migration-reference/0", "fail", "d6")] + runs
+        (v,) = self.assess(ref_fail).verdicts
+        self.assertEqual((v.action, v.basis), ("file_bug", "reference-fail"))
+        self.assertIn("fails too", v.reason)
+        self.assertIn("with nothing from -proposed fails too", v.draft.description)
+        self.assertNotIn("migration-reference", v.draft.description)
+        (v,) = self.assess(ref_pass).verdicts
+        self.assertEqual(v.basis, "")
+        # it passed sometime: not the test's own
+        (v,) = self.assess(runs + [r("z/1-1", "pass", "d1")]).verdicts
+        self.assertNotIn("reference", [x.kind for x in v.retries])
+
+    def test_settled_passes_do_not_retry_and_say_what_it_passed_with(self) -> None:
+        r = self.mk
+        (v,) = self.assess(
+            [r(f"{self.UP} foo/1.1-1", "pass", "d2"), r(self.UP, "fail", "d1")]
+        ).verdicts
+        self.assertEqual((v.action, v.retries), ("no_action", []))
+        self.assertTrue(any("passes together with `foo/1.1-1`" in x for x in v.facts))
+
+    def test_report_lists_the_retries(self) -> None:
+        r = self.mk
+        a = self.assess([r(self.UP, "fail", "d3"), r(self.UP, "pass", "d2")])
+        md, summary, _ = render(
+            M.ReportInput(
+                "tenacious",
+                "t",
+                "g",
+                "n",
+                "dry-run",
+                3,
+                [
+                    M.ItemReport(
+                        "up", "2-1", "1-1", 9.0, "blocked-by-others", assessment=a
+                    )
+                ],
+            )
+        )
+        self.assertIn("Retry (same) on amd64, triggers `up/2-1`", md)
+        self.assertIn("[request](https://autopkgtest.ubuntu.com/request.cgi?", md)
+        self.assertIn("1 test retry proposed (0 against the release pocket)", summary)
+
+
+class BulkRetries(unittest.TestCase):
+    """Many failing tests: retry them all, round after round, until few remain."""
+
+    UP = "up/2-1"
+
+    def entry(self, n: int) -> M.ExcuseEntry:
+        rs = [
+            M.AdtResult(
+                f"t{i}",
+                "1-1",
+                "amd64",
+                "REGRESSION",
+                f"https://autopkgtest.ubuntu.com/results/t{i}/{i}@/log.gz",
+                "https://autopkgtest.ubuntu.com/request.cgi?release=tenacious"
+                f"&arch=amd64&package=t{i}&trigger=up%2F2-1&trigger=x%2F1",
+            )
+            for i in range(n)
+        ]
+        return M.ExcuseEntry(
+            "up", "2-1", verdict="REJECTED_PERMANENTLY", autopkgtest=rs
+        )
+
+    def assess(self, e, **ev):
+        return assess(e, classify(e, CFG), ev, CFG)
+
+    def test_below_the_threshold_nothing_in_bulk(self) -> None:
+        a = self.assess(self.entry(4))
+        self.assertFalse([r for r in a.retries if r.bulk])
+
+    def test_unread_tests_are_retried_with_britneys_triggers(self) -> None:
+        a = self.assess(self.entry(9))  # 6 probed (budget), none readable here
+        bulk = [r for r in a.retries if r.bulk]
+        self.assertEqual(len(bulk), 9)
+        self.assertEqual(bulk[0].kind, "same")
+        self.assertEqual(bulk[0].triggers, [self.UP, "x/1"])
+        self.assertEqual(len({r.id for r in bulk}), 9)
+        self.assertEqual(a.recheck_hours, 12.0)
+        md, summary, _ = render(
+            M.ReportInput(
+                "tenacious",
+                "t",
+                "g",
+                "n",
+                "dry-run",
+                3,
+                [
+                    M.ItemReport(
+                        "up", "2-1", "1-1", 9.0, "blocked-by-others", assessment=a
+                    )
+                ],
+            )
+        )
+        self.assertIn("### Bulk retry: 9 failing test run(s)", md)
+        self.assertIn(
+            "- `t0` 1-1: [amd64](https://autopkgtest.ubuntu.com/request.cgi?", md
+        )
+        self.assertIn("bulk retries for 1 upload(s) (9 runs)", summary)
+        states = {bulk[0].id: "sent", bulk[1].id: "passed"}
+        md, _, _ = render(
+            M.ReportInput(
+                "tenacious",
+                "t",
+                "g",
+                "n",
+                "dry-run",
+                3,
+                [
+                    M.ItemReport(
+                        "up",
+                        "2-1",
+                        "1-1",
+                        9.0,
+                        "blocked-by-others",
+                        assessment=a,
+                        retry_states=states,
+                    )
+                ],
+            )
+        )
+        self.assertIn("&trigger=x%2F1) (sent)", md)
+
+    def test_a_newer_failure_is_a_new_round(self) -> None:
+        e = self.entry(5)
+        first = {r.package: r.id for r in self.assess(e).retries}
+        e.autopkgtest[0].log_url = (
+            "https://autopkgtest.ubuntu.com/results/t0/new@/log.gz"
+        )
+        second = {r.package: r.id for r in self.assess(e).retries}
+        self.assertNotEqual(first["t0"], second["t0"])
+        self.assertEqual(first["t1"], second["t1"])
+
+    def test_decided_tests_stay_out(self) -> None:
+        e = self.entry(6)
+        r = Retries.mk
+        bug = M.AdtHistory(  # corroborated: a bug, not a retry
+            "t0",
+            "tenacious",
+            "amd64",
+            [r(self.UP, "fail", "d2", "1-1"), r(self.UP, "fail", "d1", "1-1")],
+            "Ld2",
+        )
+        settled = M.AdtHistory(
+            "t1", "tenacious", "amd64", [r(self.UP, "pass", "d2", "1-1")], ""
+        )
+        used = M.AdtHistory(
+            "t2",
+            "tenacious",
+            "amd64",
+            [r(self.UP, "fail", f"d{i}", "1-1") for i in (3, 2, 1)],
+            "Ld3",
+        )
+        # t3's test fails on one arch only, once: a per-test same retry, joining the round
+        once = M.AdtHistory(
+            "t3", "tenacious", "amd64", [r(self.UP, "fail", "d1", "1-1")], "Ld1"
+        )
+        a = self.assess(
+            e,
+            **{
+                "adt:t0/amd64": bug,
+                "adt:t1/amd64": settled,
+                "adt:t2/amd64": used,
+                "adt:t3/amd64": once,
+            },
+        )
+        bulk = {r.package for r in a.retries if r.bulk}
+        self.assertEqual(bulk, {"t3", "t4", "t5"})
+        self.assertEqual(len([r for r in a.retries if r.package == "t3"]), 1)
+        self.assertFalse(any(r.kind == "reference" and r.bulk for r in a.retries))
+
+
+class Followed(unittest.TestCase):
+    """Uploads from outside the team, triaged for what is in the way of ours."""
+
+    OTHER = M.ExcuseEntry(
+        "other",
+        "5-1",
+        verdict="REJECTED_PERMANENTLY",
+        missing_builds=["amd64"],
+        autopkgtest=[
+            M.AdtResult("ours", "1-1", "amd64", "REGRESSION"),
+            M.AdtResult("theirs", "2-1", "s390x", "REGRESSION"),
+        ],
+    )
+
+    def test_scope_limits_findings_requests_and_status(self) -> None:
+        c = classify(self.OTHER, CFG, M.Scope(tests_of=["ours"]))
+        inside = [f.id for f in c.findings if not f.out_of_scope]
+        self.assertEqual(inside, ["rdep:ours/1-1"])
+        self.assertEqual(c.status, "blocked-by-others")  # the build is not ours
+        self.assertTrue(
+            all("theirs" not in r.id and "builds" not in r.id for r in c.requests)
+        )
+        a = assess(self.OTHER, c, {}, CFG)
+        out = [v for v in a.verdicts if v.evidence == "out-of-scope"]
+        self.assertEqual({v.finding_id for v in out}, {"build", "rdep:theirs/2-1"})
+        self.assertTrue(all(v.draft is None and not v.retries for v in out))
+        # unscoped: everything
+        c = classify(self.OTHER, CFG)
+        self.assertFalse(any(f.out_of_scope for f in c.findings))
+        self.assertEqual(c.status, "needs-action")
+
+    def test_scope_over_the_cli(self) -> None:
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS / "proposed_migration.py"), "classify"],
+            input=json.dumps(
+                {
+                    "entry": M.to_dict(self.OTHER),
+                    "config": {"series": "tenacious"},
+                    "scope": {"tests_of": ["ours"]},
+                }
+            ),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        c = json.loads(r.stdout)
+        self.assertEqual(
+            [f["id"] for f in c["findings"] if not f["out_of_scope"]], ["rdep:ours/1-1"]
+        )
+
+    def test_report_nests_followed_uploads(self) -> None:
+        ours = M.ExcuseEntry(
+            "mine",
+            "3-1",
+            verdict="REJECTED_BLOCKED_BY_ANOTHER_ITEM",
+            blocked_by=["blk"],
+        )
+        blk = M.ExcuseEntry(
+            "blk", "4-1", verdict="REJECTED_PERMANENTLY", missing_builds=["amd64"]
+        )
+        deeper = M.ExcuseEntry(
+            "deep", "6-1", verdict="REJECTED_PERMANENTLY", missing_builds=["arm64"]
+        )
+        scope = M.Scope(tests_of=["ours"])
+
+        def item(e, follow=None, scope=None):
+            c = classify(e, CFG, scope)
+            return M.ItemReport(
+                e.source,
+                e.new_version,
+                "0",
+                9.0,
+                "x",
+                assessment=assess(e, c, {}, CFG),
+                follow=follow,
+            )
+
+        md, summary, _ = render(
+            M.ReportInput(
+                "tenacious",
+                "t",
+                "g",
+                "n",
+                "dry-run",
+                3,
+                [
+                    item(ours),
+                    item(blk, M.Follow(blocks=["mine/3-1"])),
+                    item(deeper, M.Follow(blocks=["blk/4-1"])),
+                    item(self.OTHER, M.Follow(held_up_by=["ours"]), scope),
+                ],
+            )
+        )
+        self.assertIn("**Waiting for other uploads (1)**", md)
+        self.assertIn("## mine", md)
+        self.assertIn("### Waits for `blk` 4-1", md)
+        self.assertIn("#### Waits for `deep` 6-1", md)
+        self.assertIn("## The team's tests holding up other uploads (1)", md)
+        self.assertIn("### `other` 5-1, held up by the test of `ours`", md)
+        self.assertIn(
+            "Also blocked by (not followed: not in the way of the team's uploads)", md
+        )
+        self.assertNotIn("`theirs/2-1` (s390x)", md)  # not listed as judged
+        self.assertNotIn("Also missing only the amd64 build: `other`", md)
+        self.assertNotIn("Waiting (no action now)", md)  # mine is shown in full
+        self.assertIn(
+            "1 waiting", summary
+        )  # followed uploads are not counted as the team's
+        self.assertIn("3 upload(s) from outside the team followed", summary)
+        md, _, _ = render(
+            M.ReportInput(
+                "tenacious", "t", "g", "n", "dry-run", 3, followed_capped=True
+            )
+        )
+        self.assertIn("the limit on followed uploads was reached", md)
 
 
 class Dedup(unittest.TestCase):

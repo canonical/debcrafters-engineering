@@ -52,7 +52,9 @@ Excuse entry (`data`), the structured fields to use:
 
 Autopkgtest states:
 - **`REGRESSION`**: blocks the migration. The ♻ badge in the HTML is Britney's
-  retry link, not a separate state.
+  retry link, not a separate state. In the YAML it is the fifth element of the
+  result list (`[STATE, log, history, ?, request.cgi URL]`); its `trigger`
+  parameters are the trigger set Britney would retry with.
 - **Not blocking:** `PASS`, `NEUTRAL`, `ALWAYSFAIL`, `OLD_PASS`,
   `OLD_NEUTRAL`, `IGNORE-FAIL`.
 - **Still waiting:** `RUNNING`, `RUNNING-ALWAYSFAIL` and `RUNNING-REFERENCE`.

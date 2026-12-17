@@ -6,7 +6,8 @@ written. The orchestrator fetches data and calls it through the CLI at the
 bottom; people and agents run the same commands by hand. JSON in on stdin,
 JSON out on stdout:
 
-    proposed_migration.py classify   {"entry": ExcuseEntry, "config": Config}  -> Classification
+    proposed_migration.py classify   {"entry": ExcuseEntry, "config": Config, "scope"?: Scope}
+                                                                                -> Classification
     proposed_migration.py assess     {"entry", "classification", "evidence": {id: ...}, "config"}
                                                                                 -> Assessment
         (an Assessment may ask for investigations: agent work, answered as more
@@ -37,6 +38,7 @@ import json
 import re
 import sys
 import traceback
+import urllib.parse
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field, fields, is_dataclass
 from typing import Any, TypeVar, get_args, get_origin, get_type_hints
@@ -98,6 +100,7 @@ class AdtResult:
     arch: str
     state: str  # REGRESSION | RUNNING-REFERENCE | IGNORE-FAIL | RUNNING (own test only)
     log_url: str = ""
+    retry_url: str = ""  # Britney's request.cgi link: a retry with the upload's trigger
 
 
 @dataclass
@@ -136,6 +139,13 @@ class Config:
         6  # blocker findings probed per entry (sphinx has ~60 blockers)
     )
     recheck_hours_default: float = 24.0
+    max_same_retries: int = (
+        2  # retries with the upload's own triggers, per test/version/arch
+    )
+    bulk_retry_threshold: int = 5  # this many failing tests: retry them all
+    max_retry_candidates: int = (
+        3  # more packages that may fix a test: all-proposed=1 instead
+    )
 
 
 # -------------------------------------------------------------------- classification
@@ -175,6 +185,8 @@ class Finding:
     log_urls: dict[str, str] = field(
         default_factory=dict
     )  # arch -> latest log Britney links
+    retry_urls: dict[str, str] = field(default_factory=dict)  # arch -> Britney's retry
+    out_of_scope: bool = False  # outside the Scope: reported, not probed or acted on
 
 
 @dataclass
@@ -183,8 +195,17 @@ class EvidenceRequest:
     key the result must be returned under."""
 
     id: str
-    kind: str  # adt_history | builds | debian_bugs | lp_bugs
+    kind: str  # adt_history | builds | debian_bugs | lp_bugs | proposed_versions
     params: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class Scope:
+    """What to triage of an upload. An upload from outside the team is triaged
+    only for what is in the way of the team's: all of it when a team upload
+    waits for it, only the team's packages' tests when those hold it up."""
+
+    tests_of: list[str] | None = None  # None: everything; else only these tests
 
 
 @dataclass
@@ -308,7 +329,18 @@ class LpBugs:
     error: str = ""
 
 
+@dataclass
+class ProposedVersions:
+    """Result of a ``proposed_versions`` request: the versions of one source
+    published in the series' -proposed pocket."""
+
+    source: str = ""
+    versions: list[str] = field(default_factory=list)
+    error: str = ""
+
+
 EVIDENCE_TYPES = {
+    "proposed_versions": ProposedVersions,
     "adt_history": AdtHistory,
     "builds": Builds,
     "debian_bugs": DebianBugs,
@@ -317,7 +349,29 @@ EVIDENCE_TYPES = {
 
 
 # -------------------------------------------------------------------------- assessment
-ACTIONS = ("file_bug", "no_action", "wait")
+ACTIONS = ("file_bug", "no_action", "wait", "retry")
+RETRY_KINDS = ("same", "with-trigger", "reference")
+REQUEST_CGI = "https://autopkgtest.ubuntu.com/request.cgi"
+
+
+@dataclass
+class RetryRequest:
+    """A test run to request (request.cgi). The orchestrator runs the gate:
+    ``reference`` and ``all_proposed`` requests always need a person's approval,
+    because a failing reference run makes the test's baseline red."""
+
+    id: str  # "retry:<digest>": the same request has the same id
+    kind: str  # same | with-trigger | reference
+    package: str  # whose test
+    version: str  # the tested version the retry is about
+    arch: str
+    series: str
+    triggers: list[str] = field(default_factory=list)  # ["src/ver", ...]
+    all_proposed: bool = False  # all-proposed=1: no apt pinning to the triggers
+    why: str = ""
+    url: str = ""  # request.cgi URL: a person can also just open it
+    finding_id: str = ""
+    bulk: bool = False  # part of the upload's bulk round (approved as one)
 
 
 @dataclass
@@ -359,6 +413,10 @@ class Verdict:
     evidence_error: str = ""  # error type when unavailable (e.g. SourceBlocked)
     attribution: str = (
         ""  # caused-by-upload: the upload in -proposed is what breaks this (rdep) test
+    )
+    retries: list[RetryRequest] = field(default_factory=list)  # action "retry"
+    basis: str = (
+        ""  # reference-fail: a bug because a reference run of the version fails
     )
 
 
@@ -418,6 +476,10 @@ class Assessment:
     investigations: list[InvestigationRequest] = field(
         default_factory=list
     )  # still to run
+    retries: list[RetryRequest] = field(default_factory=list)  # all verdicts' retries
+    requests: list[EvidenceRequest] = field(
+        default_factory=list
+    )  # more evidence wanted: fetch it and assess again
 
 
 # ----------------------------------------------------------------------------- report
@@ -438,6 +500,21 @@ class BugOutcome:
 
 
 @dataclass
+class Follow:
+    """Why an upload is triaged (the orchestrator's view). An upload from
+    outside the team has team False and a reason in blocks or held_up_by."""
+
+    team: bool = False  # one of the team's own uploads
+    blocks: list[str] = field(
+        default_factory=list
+    )  # "src/ver" of uploads that wait for this one (blocked by / migrate after)
+    held_up_by: list[str] = field(
+        default_factory=list
+    )  # the team's packages whose tests hold this upload up
+    scope: Scope | None = None
+
+
+@dataclass
 class ItemReport:
     source: str
     new_version: str
@@ -448,6 +525,10 @@ class ItemReport:
     assessment: Assessment | None = None
     bugs: list[BugOutcome] = field(default_factory=list)
     error: str = ""
+    follow: Follow | None = None  # None: one of the team's uploads
+    retry_states: dict[str, str] = field(
+        default_factory=dict
+    )  # RetryRequest.id -> what the orchestrator did with it (one line)
 
 
 @dataclass
@@ -461,6 +542,9 @@ class ReportInput:
     items: list[ItemReport] = field(default_factory=list)
     regressing_other: int = 0
     skills_sha: str = ""
+    followed_capped: bool = (
+        False  # the orchestrator's limit on followed uploads was hit
+    )
 
 
 ###############################################################################
@@ -821,7 +905,9 @@ def _base_name(pkg: str) -> str:
     return m.group(1) if m else ""
 
 
-def classify(entry: ExcuseEntry, cfg: Config) -> Classification:
+def classify(
+    entry: ExcuseEntry, cfg: Config, scope: Scope | None = None
+) -> Classification:
     src, ver = entry.source, entry.new_version
     findings: list[Finding] = []
 
@@ -857,6 +943,7 @@ def classify(entry: ExcuseEntry, cfg: Config) -> Classification:
                     f"autopkgtest for {pkg}/{tver or 'unknown'}: {', '.join(arches)}: Regression"
                 ],
                 log_urls={r.arch: r.log_url for r in rs if r.log_url},
+                retry_urls={r.arch: r.retry_url for r in rs if r.retry_url},
             )
         )
 
@@ -969,8 +1056,14 @@ def classify(entry: ExcuseEntry, cfg: Config) -> Classification:
         )
 
     findings.sort(key=lambda f: (f.priority, f.id))
+    if scope is not None and scope.tests_of is not None:
+        for f in findings:
+            f.out_of_scope = not (
+                f.kind in ("own_test", "rdep_test") and f.package in scope.tests_of
+            )
+    inside = [f for f in findings if not f.out_of_scope]
     return Classification(
-        src, ver, _status(findings), findings, _requests(entry, findings, cfg)
+        src, ver, _status(inside), findings, _requests(entry, inside, cfg)
     )
 
 
@@ -1023,6 +1116,13 @@ def _requests(
                 target=f.package,
                 ids=entry.update_excuse_bugs if f.package == entry.source else [],
             )
+            if f.kind == "rdep_test":  # a newer version in -proposed may fix its test
+                add(
+                    f"proposed:{f.package}",
+                    "proposed_versions",
+                    source=f.package,
+                    series=cfg.series,
+                )
         elif f.kind == "build":
             add(
                 f"builds:{f.package}/{f.version}",
@@ -1133,6 +1233,20 @@ class AdtFacts:
     latest_any: str = (
         ""  # newest run of any trigger set (context only, never a verdict)
     )
+    # for retries (see propose_retries)
+    fail_triggers: list[str] = field(default_factory=list)  # of the failure judged
+    same_trigger_runs: int = 0  # runs of this version with exactly those triggers
+    tried: list[list[str]] = field(
+        default_factory=list
+    )  # trigger sets of this version run since the failure judged, or that failed
+    pass_any: int = 0  # passing runs of this version, any triggers
+    pass_cotriggers: list[str] = field(
+        default_factory=list
+    )  # other "src/ver" in passing runs of this version that include the upload
+    ref_after_failure: bool = False  # a reference run of this version is newer
+    latest_cotriggers: list[str] = field(
+        default_factory=list
+    )  # the newest run with the upload: its other triggers
 
 
 def adt_facts(
@@ -1165,6 +1279,7 @@ def adt_facts(
         f.latest_any = f"{h.runs[0].result} ({h.runs[0].date[:16]}, triggers {h.runs[0].triggers[:60]})"
     if runs:
         f.latest_result, f.latest_date = runs[0].result, runs[0].date
+        f.latest_cotriggers = _others(runs[0], h.package, trigger)
     fails = [r for r in runs if r.result == "fail"]
     errors = [r for r in runs if r.result == "error"]
     newest = fails[0] if fails else (errors[0] if errors else None)
@@ -1240,7 +1355,44 @@ def adt_facts(
                     breakers.append(t)
         f.other_breakers = breakers
         f.attribution = attribute(f)
+    f.fail_triggers = sorted(newest.triggers.split())
+    if ver:
+        f.same_trigger_runs = sum(
+            1 for r in same_all if sorted(r.triggers.split()) == f.fail_triggers
+        )
+        passes = [r for r in same_all if r.result == "pass"]
+        f.pass_any = len(passes)
+        # Only runs WITH the upload: a run without it passing says nothing about
+        # what fixes the test, only that the upload may be the cause.
+        f.pass_cotriggers = list(
+            dict.fromkeys(
+                t for r in passes if mine(r) for t in _others(r, h.package, trigger)
+            )
+        )
+        at = next(i for i, r in enumerate(h.runs) if r is newest)
+        # ran since the failure judged, or failed with that set at any time
+        f.tried = [
+            sorted(r.triggers.split())
+            for i, r in enumerate(h.runs)
+            if r.version == ver and (i < at or r.result == "fail")
+        ]
+        f.ref_after_failure = any(
+            REFERENCE in r.triggers.split() and r.version == ver for r in h.runs[:at]
+        )
     return f
+
+
+def _others(run: AdtRun, tested: str, upload: str) -> list[str]:
+    """The "src/ver" triggers of a run other than the upload, the reference
+    marker and the tested package at the version it tested (a newer version of
+    the tested package is a co-trigger like any other)."""
+    return [
+        t
+        for t in run.triggers.split()
+        if "/" in t
+        and "=" not in t
+        and t not in (upload, REFERENCE, f"{tested}/{run.version}")
+    ]
 
 
 def attribute(f: AdtFacts) -> str:
@@ -1342,6 +1494,9 @@ def adt_fact_line(pkg: str, f: AdtFacts) -> str:
     return f"- {f.arch}: " + "; ".join(bits)
 
 
+REFERENCE_FAIL = f"**Bug** — the {REFERENCE} run"  # judge_adt's reason; Verdict.basis
+
+
 def judge_adt(
     finding: Finding, facts: list[AdtFacts], cfg: Config
 ) -> tuple[str, str, float | None]:
@@ -1416,7 +1571,7 @@ def judge_adt(
     if any(f.reference == "fail" for f in probed):
         return (
             "file_bug",
-            f"**Bug** — the {REFERENCE} run of `{pkg}` {version} fails too, so the test is "
+            f"{REFERENCE_FAIL} of `{pkg}` {version} fails too, so the test is "
             "broken on its own and the baseline is already red.",
             None,
         )
@@ -1631,6 +1786,11 @@ def draft_test(
         )
         if first.failure_log:
             body += [f"Log: {first.failure_log}", ""]
+    if any(x.reference == "fail" for x in facts if x.probed):
+        body += [
+            f"A baseline run of {pkg} {ver} with nothing from -proposed fails too.",
+            "",
+        ]
     if len(arches) > 1:
         body.append("Affected: " + ", ".join(arches))
     if not own and not blocked:
@@ -1894,6 +2054,252 @@ def _links(entry: ExcuseEntry, cfg: Config) -> dict[str, str]:
     return out
 
 
+# =================================================================== retries
+def retry_request(
+    kind: str,
+    f: Finding,
+    x: AdtFacts,
+    cfg: Config,
+    triggers: list[str],
+    why: str,
+    all_proposed: bool = False,
+    failure: str = "",
+) -> RetryRequest:
+    """``failure`` (the failing run's log) is part of the id for retries with
+    the same triggers: retrying a newer failure is a new request, the same
+    failure again is not."""
+    q = [("release", cfg.series), ("arch", x.arch), ("package", f.package)]
+    q += [("trigger", t) for t in triggers] + [("all-proposed", "1")] * all_proposed
+    return RetryRequest(
+        id="retry:"
+        + _digest(
+            cfg.series,
+            f.package,
+            f.version,
+            x.arch,
+            *triggers,
+            str(all_proposed),
+            failure,
+        ),
+        kind=kind,
+        package=f.package,
+        version=f.version,
+        arch=x.arch,
+        series=cfg.series,
+        triggers=list(triggers),
+        all_proposed=all_proposed,
+        why=why,
+        url=f"{REQUEST_CGI}?{urllib.parse.urlencode(q)}",
+        finding_id=f.id,
+    )
+
+
+def britney_triggers(url: str) -> list[str]:
+    """The triggers of Britney's retry link (request.cgi?...&trigger=...)."""
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    return list(q.get("trigger", []))
+
+
+def retry_candidates(
+    f: Finding, x: AdtFacts, evidence: dict, upload: str
+) -> tuple[list[str], list[str]]:
+    """Packages in -proposed that may fix this test -> (["src/ver", ...], source
+    names whose -proposed versions are still to be looked up).
+
+    A candidate is a newer version of the tested package in -proposed (Britney
+    tests the release version), or another trigger of a passing run of the
+    tested version together with the upload, still in -proposed."""
+    cands: list[str] = []
+    lookup: list[str] = []
+
+    def versions(pkg: str) -> list[str] | None:
+        pv = evidence.get(f"proposed:{pkg}")
+        if pv is None:
+            lookup.append(pkg)
+            return None
+        return None if pv.error else pv.versions
+
+    if f.package != upload.split("/", 1)[0]:
+        cands += [
+            f"{f.package}/{v}" for v in versions(f.package) or [] if v != f.version
+        ]
+    for t in x.pass_cotriggers[:10]:
+        pkg, _, ver = t.partition("/")
+        if ver in (versions(pkg) or []):
+            cands.append(t)
+    return list(dict.fromkeys(cands)), lookup
+
+
+def propose_retries(
+    f: Finding,
+    facts: list[AdtFacts],
+    action: str,
+    evidence: dict,
+    upload: str,
+    cfg: Config,
+) -> tuple[list[RetryRequest], list[str]]:
+    """Which test runs to request instead of (or before) a verdict ->
+    (retries, source names to look up in -proposed first).
+
+    Per failing arch, in order of preference:
+      with-trigger  packages in -proposed may fix the test: retry together with
+                    them (all-proposed=1 when there are many). A pass means the
+                    upload must migrate with them.
+      reference     the failure looks like the test's own: the version fails with
+                    several unrelated trigger sets, never passed, and the upload
+                    is not the common factor. migration-reference/0 shows whether
+                    it fails without anything from -proposed; if it does, the
+                    baseline turns red and the test needs a bug (judge_adt files
+                    it). Never proposed while a lookup is pending.
+      same          flaky, intermittent or a testbed error: retry with the same
+                    triggers, at most cfg.max_same_retries times.
+    Never a run whose trigger set already ran after the failure judged."""
+    out: list[RetryRequest] = []
+    lookup: list[str] = []
+    if action not in ("file_bug", "wait", "no_action"):
+        return out, lookup
+    for x in facts:
+        if not (x.probed and x.failure_version and x.upload_runs):
+            continue
+        if x.latest_result not in ("fail", "error"):  # settled, or still running
+            continue
+        if f.version and x.failure_version not in (f.version, "unknown"):
+            continue  # judged as "could not be verified"
+        infra = bool(x.infra) and not x.n_fail
+        cands, more = retry_candidates(f, x, evidence, upload)
+        lookup += more
+        if cands and not infra and action in ("file_bug", "wait"):
+            many = len(cands) > cfg.max_retry_candidates
+            trig = [upload] if many else [upload, *cands]
+            if many or not any(set(trig) <= set(t) for t in x.tried):
+                out.append(
+                    retry_request(
+                        "with-trigger",
+                        f,
+                        x,
+                        cfg,
+                        trig,
+                        (
+                            f"{len(cands)} packages in -proposed may fix it; test with "
+                            "all of -proposed"
+                            if many
+                            else f"may pass together with {', '.join(cands)} from -proposed"
+                        ),
+                        all_proposed=many,
+                    )
+                )
+                continue
+        if (
+            action == "file_bug"
+            and not more
+            and x.attribution != "caused-by-upload"
+            and len(x.other_breakers) >= 2
+            and x.pass_any == 0
+            and x.reference != "fail"
+            and not x.ref_after_failure
+        ):
+            out.append(
+                retry_request(
+                    "reference",
+                    f,
+                    x,
+                    cfg,
+                    [REFERENCE],
+                    f"fails with {len(x.other_breakers)} unrelated trigger sets and has "
+                    "not passed: check whether it fails without anything from -proposed",
+                )
+            )
+            continue
+        unsure = (action == "wait" and (x.n_fail >= 1 or infra)) or (
+            action == "no_action" and x.flaky
+        )
+        if unsure and x.same_trigger_runs < 1 + cfg.max_same_retries:
+            trig = britney_triggers(f.retry_urls.get(x.arch, "")) or x.fail_triggers
+            why = (
+                "the run ended in a testbed error"
+                if infra
+                else (
+                    "it both passes and fails with the same triggers"
+                    if x.flaky
+                    else "a single failure, not corroborated yet"
+                )
+            )
+            out.append(
+                retry_request(
+                    "same",
+                    f,
+                    x,
+                    cfg,
+                    trig,
+                    f"{why} (retry {x.same_trigger_runs} of {cfg.max_same_retries})",
+                    failure=x.failure_log,
+                )
+            )
+    return out, list(dict.fromkeys(lookup))
+
+
+def bulk_retries(
+    tests: list[tuple[Finding, list[AdtFacts], Verdict]], cfg: Config
+) -> list[RetryRequest]:
+    """With many failing tests, retry them all: the infrastructure and many
+    tests are unreliable, and what is left after a round is what to look at.
+
+    Counts each failing (test, tested version, arch) Britney lists, history
+    read or not; at or above cfg.bulk_retry_threshold, proposes a retry with
+    Britney's triggers for each, except where a read history already decided:
+    a bug is drafted, the upload breaks the test, another retry kind is
+    proposed for that arch, the newest run with the upload passes, or the
+    same-trigger retries are used up. Same-trigger retries already proposed
+    for a test join the round. Never a reference run."""
+    if sum(len(f.arches) for f, _, _ in tests) < cfg.bulk_retry_threshold:
+        return []
+    out: list[RetryRequest] = []
+    for f, facts, v in tests:
+        if v.action == "file_bug" or v.attribution == "caused-by-upload":
+            continue
+        by_arch = {x.arch: x for x in facts}
+        for arch in f.arches:
+            mine = [r for r in v.retries if r.arch == arch]
+            if any(r.kind != "same" for r in mine):
+                continue
+            if mine:
+                for r in mine:
+                    r.bulk = True
+                out += mine
+                continue
+            x = by_arch.get(arch) or AdtFacts(arch)
+            if x.probed and (
+                x.latest_result == "pass"
+                or x.same_trigger_runs >= 1 + cfg.max_same_retries
+            ):
+                continue
+            trig = britney_triggers(f.retry_urls.get(arch, "")) or x.fail_triggers
+            if not trig:
+                continue
+            r = retry_request(
+                "same",
+                f,
+                x,
+                cfg,
+                trig,
+                "one of many failing tests: retried in a bulk round",
+                failure=x.failure_log or f.log_urls.get(arch, ""),
+            )
+            r.bulk = True
+            out.append(r)
+    return out
+
+
+RETRY_REASON = {
+    "same": "**Retry** — the failure is not settled; retry it with the same triggers.",
+    "with-trigger": "**Retry** — packages in -proposed may fix this test; retry it together "
+    "with them. If it passes, the upload must migrate with them.",
+    "reference": "**Retry against the release pocket** — the failure looks like the test's "
+    "own; a run without anything from -proposed shows it. Needs a person's approval: if "
+    "it fails, the baseline turns red and the test needs a bug.",
+}
+
+
 # ============================================================ investigations
 def _digest(*parts: str) -> str:
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()[:16]
@@ -1982,10 +2388,25 @@ def assess(
 ) -> Assessment:
     """``evidence`` maps request id -> parsed evidence dataclass (or None)."""
     verdicts: list[Verdict] = []
+    tests: list[tuple[Finding, list[AdtFacts], Verdict]] = []
+    lookups: list[str] = []
     requests: list[InvestigationRequest] = []
     pending: set[str] = set()  # findings whose draft waits for an investigation
     src = entry.source
     for f in cls.findings:
+        if f.out_of_scope:
+            v = Verdict(
+                f.id,
+                "no_action",
+                "**Not followed** — not in the way of the team's uploads.",
+                "Not followed:",
+                list(f.arches),
+                {},
+                [f"- {ln}" for ln in f.lines[:3]],
+            )
+            v.evidence = "out-of-scope"
+            verdicts.append(v)
+            continue
         if f.kind in ("own_test", "rdep_test"):
             trigger = f"{src}/{entry.new_version}"
             facts = [
@@ -2047,11 +2468,28 @@ def assess(
                 lines.append(f"- (+{len(facts) - 2} more arches)")
             if inv_line:
                 lines.append(inv_line)
+            for x in facts:
+                if x.latest_result == "pass" and x.latest_cotriggers:
+                    lines.append(
+                        f"- {x.arch}: the newest run with this upload passes together with "
+                        + ", ".join(f"`{t}`" for t in x.latest_cotriggers[:4])
+                        + ": the upload needs to migrate with them"
+                    )
+            retries, more = propose_retries(f, facts, action, evidence, trigger, cfg)
+            lookups += more
+            if retries:
+                action, recheck = "retry", 12.0
+                kinds = list(dict.fromkeys(r.kind for r in retries))
+                reason = RETRY_REASON[kinds[0]]
             v = Verdict(
                 f.id, action, reason, heading, list(f.arches), logs, lines, recheck
             )
             if caused and action == "file_bug" and not own:
                 v.attribution = "caused-by-upload"
+            v.retries = retries
+            if action == "file_bug" and reason.startswith(REFERENCE_FAIL):
+                v.basis = "reference-fail"
+            tests.append((f, facts, v))
             if not any(x.probed for x in facts):
                 errs = [x.error for x in facts if x.error]
                 v.evidence, v.evidence_error = (
@@ -2142,8 +2580,8 @@ def assess(
             v = Verdict(
                 f.id,
                 "no_action",
-                "**No action on this package** — it waits for another item; chase "
-                "that one.",
+                "**No action on this package** — it waits for another upload; what "
+                "holds that one up is triaged with it.",
                 "Waiting on another item:",
                 [],
                 {},
@@ -2201,7 +2639,10 @@ def assess(
                 v.recheck_hours = 12.0
         verdicts.append(v)
 
+    bulk = bulk_retries(tests, cfg)
     rechecks = [v.recheck_hours for v in verdicts if v.recheck_hours]
+    if bulk:
+        rechecks.append(12.0)
     own_deb = evidence.get(f"debian:{src}")
     return Assessment(
         source=src,
@@ -2219,6 +2660,15 @@ def assess(
         ),
         links=_links(entry, cfg),
         investigations=requests,
+        retries=[r for v in verdicts for r in v.retries if not r.bulk] + bulk,
+        requests=[
+            EvidenceRequest(
+                f"proposed:{n}",
+                "proposed_versions",
+                {"source": n, "series": cfg.series},
+            )
+            for n in dict.fromkeys(lookups)
+        ],
     )
 
 
@@ -2282,6 +2732,8 @@ def _cluster_notes(items: list[ItemReport]) -> dict[str, list[str]]:
         if not a:
             continue
         for v in a.verdicts:
+            if v.evidence == "out-of-scope":
+                continue
             fid = v.finding_id
             if fid == "own_test" and len(v.arches) == 1:
                 one_arch[v.arches[0]].append(it.source)
@@ -2313,17 +2765,45 @@ def _cluster_notes(items: list[ItemReport]) -> dict[str, list[str]]:
     return notes
 
 
+def _bulk_lines(
+    bulk: list[RetryRequest], level: str = "###", states: dict[str, str] | None = None
+) -> list[str]:
+    """One upload's bulk round: tests grouped by package, a link per arch."""
+    states = states or {}
+    out = [
+        f"{level} Bulk retry: {len(bulk)} failing test run(s), retried with Britney's "
+        "triggers (approved as one round):",
+        "",
+    ]
+    by_pkg: dict[tuple[str, str], list[RetryRequest]] = defaultdict(list)
+    for rr in bulk:
+        by_pkg[(rr.package, rr.version)].append(rr)
+    for (pkg, ver), rs in sorted(by_pkg.items()):
+        links = ", ".join(
+            f"[{rr.arch}]({rr.url})"
+            + (f" ({states[rr.id]})" if rr.id in states else "")
+            for rr in sorted(rs, key=lambda x: x.arch)
+        )
+        out.append(f"- `{pkg}` {ver or '(unknown version)'}: {links}")
+    return out + [""]
+
+
 def render(r: ReportInput) -> tuple[str, str, str]:
     """-> (report markdown, one-paragraph summary for chat, bug drafts markdown)."""
-    too_new = [i for i in r.items if i.state == "too-new"]
-    errored = [i for i in r.items if i.state == "error"]
-    assessed = [i for i in r.items if i.assessment is not None and i.state != "too-new"]
+    # The team's own uploads; the others are followed because they are in the
+    # way of one (r.items carries both; see Follow).
+    team = [i for i in r.items if i.follow is None or i.follow.team]
+    followed = [i for i in r.items if i.follow is not None and not i.follow.team]
+    too_new = [i for i in team if i.state == "too-new"]
+    errored = [i for i in team if i.state == "error"]
+    assessed = [i for i in team if i.assessment is not None and i.state != "too-new"]
+    assessed_all = assessed + [i for i in followed if i.assessment is not None]
     groups: dict[str, list[ItemReport]] = defaultdict(list)
     for it in assessed:
         groups[it.assessment.status].append(it)
     for g in groups.values():
         g.sort(key=lambda i: i.source)
-    notes = _cluster_notes(assessed)
+    notes = _cluster_notes(assessed_all)
     outcomes = {b.title: b for it in r.items for b in it.bugs}
 
     mode_text = {
@@ -2340,18 +2820,28 @@ def render(r: ReportInput) -> tuple[str, str, str]:
         f"**Data:** excuses generated {r.generated or 'unknown'}. {mode_text}"
         + (f" **Skills:** `{r.skills_sha[:12]}`." if r.skills_sha else ""),
         "",
-        "A failing autopkgtest is never re-run or re-triggered from here. It is judged from its history: "
-        "when the failure looks real an `update-excuse` bug is drafted (that tag makes Britney link it from "
-        "the excuses page), otherwise the finding says why nothing is done. A failure in another package's test "
-        "is filed against THAT package, with a task for each upload in -proposed it holds up.",
+        "A failing autopkgtest is judged from its history: when the failure looks real an `update-excuse` "
+        "bug is drafted (that tag makes Britney link it from the excuses page); when it is not settled, a "
+        "retry is proposed (with a request link); otherwise the finding says why nothing is done. A failure "
+        "in another package's test is filed against THAT package, with a task for each upload in -proposed "
+        "it holds up. Uploads from outside the team that are in the way of the team's uploads are triaged "
+        "too, for what is in the way only, under the upload they hold up.",
         "",
     ]
 
     unjudged_total: dict[str, int] = defaultdict(int)
-    for it in assessed:
+    for it in assessed_all:
         for v in it.assessment.verdicts:
             if v.evidence == "unavailable":
                 unjudged_total[v.evidence_error or "error"] += 1
+    if r.followed_capped:
+        out.extend(
+            [
+                "**Not all uploads in the way of the team's are triaged:** the limit on "
+                "followed uploads was reached.",
+                "",
+            ]
+        )
     if unjudged_total:
         out.extend(
             [
@@ -2365,19 +2855,21 @@ def render(r: ReportInput) -> tuple[str, str, str]:
             ]
         )
 
-    def section(it: ItemReport) -> None:
+    def section(it: ItemReport, depth: int = 0, title: str = "") -> None:
         a = it.assessment
+        h, h2 = "#" * (2 + depth), "#" * (3 + depth)
         age = (
             f", in -proposed {it.age_days:.1f} days" if it.age_days is not None else ""
         )
         out.extend(
             [
-                f"## {it.source}",
+                f"{h} {title or it.source}",
                 "",
                 f"Versions `{it.old_version}` → `{it.new_version}`{age}. {_md_links(a.links)}",
                 "",
             ]
         )
+        ours = [v for v in a.verdicts if v.evidence == "out-of-scope"]
         # Another package's test we could not judge: one line, not a subsection each (sphinx has ~60).
         unjudged = [
             v
@@ -2393,27 +2885,46 @@ def render(r: ReportInput) -> tuple[str, str, str]:
             for v in a.verdicts
             if v.finding_id.startswith("rdep:")
             and v not in unjudged
+            and v not in ours
             and (
                 v.action == "no_action"
                 or (v.action == "wait" and v.evidence == "no-run")
             )
         ]
         for v in a.verdicts:
-            if v in unjudged or v in quiet:
+            if v in unjudged or v in quiet or v in ours:
                 continue
-            out.extend([f"### {v.heading}", ""])
+            out.extend([f"{h2} {v.heading}", ""])
             if v.logs:
                 out.extend([_md_links(v.logs), ""])
             if v.facts:
                 out.extend(v.facts + [""])
             out.extend([v.reason, ""])
+            for rr in v.retries:
+                if rr.bulk:
+                    out.extend([f"Retried in the bulk round below ({rr.arch}).", ""])
+                    continue
+                label = rr.kind + (", all of -proposed" if rr.all_proposed else "")
+                out.extend(
+                    [
+                        f"Retry ({label}) on {rr.arch}, triggers "
+                        + ", ".join(f"`{t}`" for t in rr.triggers)
+                        + f": {rr.why}. [request]({rr.url})"
+                        + (
+                            f" — {it.retry_states[rr.id]}"
+                            if rr.id in it.retry_states
+                            else ""
+                        ),
+                        "",
+                    ]
+                )
             bl = _bug_line(v, outcomes)
             if bl:
                 out.extend([bl, ""])
         if quiet:
             out.extend(
                 [
-                    f"### Also blocked by {len(quiet)} other failing test(s), judged not actionable now:",
+                    f"{h2} Also blocked by {len(quiet)} other failing test(s), judged not actionable now:",
                     "",
                 ]
             )
@@ -2433,7 +2944,7 @@ def render(r: ReportInput) -> tuple[str, str, str]:
             n_unav = sum(1 for v in unjudged if v.evidence == "unavailable")
             out.extend(
                 [
-                    f"### Also blocked by {len(unjudged)} other failing test(s), not judged"
+                    f"{h2} Also blocked by {len(unjudged)} other failing test(s), not judged"
                     f" ({n_unav} history unavailable, {len(unjudged) - n_unav} beyond the evidence budget):",
                     "",
                     ", ".join(names[:20])
@@ -2454,10 +2965,50 @@ def render(r: ReportInput) -> tuple[str, str, str]:
                         "",
                     ]
                 )
+        if ours:
+            out.extend(
+                [
+                    "Also blocked by (not followed: not in the way of the team's uploads): "
+                    + "; ".join(
+                        v.facts[0][2:80] if v.facts else v.finding_id for v in ours
+                    ),
+                    "",
+                ]
+            )
+        bulk = [rr for rr in a.retries if rr.bulk]
+        if bulk:
+            out.extend(_bulk_lines(bulk, h2, it.retry_states))
         for n in notes.get(it.source, []):
             out.extend([f"_{n}_", ""])
         if a.debian_line:
             out.extend([a.debian_line, ""])
+
+    def blockers_of(it: ItemReport) -> list[ItemReport]:
+        k = f"{it.source}/{it.new_version}"
+        return sorted(
+            (f for f in followed if k in f.follow.blocks), key=lambda f: f.source
+        )
+
+    def show(it: ItemReport, depth: int = 0, title: str = "", seen=()) -> None:
+        """An item, then the uploads it waits for, nested (at most 3 levels)."""
+        if it.assessment is None:
+            why = it.error or (
+                "not assessed yet" if it.state != "too-new" else "too new"
+            )
+            out.extend([f"{'#' * (2 + depth)} {title or it.source}", "", why, ""])
+        else:
+            section(it, depth, title)
+        if depth >= 3:
+            return
+        for b in blockers_of(it):
+            if b.source in seen:
+                continue
+            show(
+                b,
+                depth + 1,
+                f"Waits for `{b.source}` {b.new_version}",
+                (*seen, it.source),
+            )
 
     labels = (
         ("needs-action", "Needs attention"),
@@ -2468,11 +3019,16 @@ def render(r: ReportInput) -> tuple[str, str, str]:
         if not groups[status]:
             out.extend(["Nothing.", ""])
         for it in groups[status]:
-            section(it)
+            show(it)
+    waits = [i for i in groups["waiting"] if blockers_of(i)]
+    if waits:
+        out.extend([f"**Waiting for other uploads ({len(waits)})**", ""])
+        for it in waits:
+            show(it)
 
     # Drafts: one per bug identity, merging the packages a blocker holds up.
     drafts: dict[tuple, BugDraft] = {}
-    for it in assessed:
+    for it in assessed_all:
         for v in it.assessment.verdicts:
             d = v.draft
             if d is None or not v.dedup or v.dedup.action != "create":
@@ -2537,8 +3093,9 @@ def render(r: ReportInput) -> tuple[str, str, str]:
         ("waiting", "Waiting (no action now)"),
         ("candidate", "Ready to migrate"),
     ):
-        if groups[status]:
-            out.extend([f"## {label} ({len(groups[status])})", ""])
+        listed = [i for i in groups[status] if i not in waits]
+        if listed:
+            out.extend([f"## {label} ({len(listed)})", ""])
             out.append(
                 ", ".join(
                     f"`{i.source}`"
@@ -2547,7 +3104,7 @@ def render(r: ReportInput) -> tuple[str, str, str]:
                         if i.assessment.verdicts and i.assessment.verdicts[0].facts
                         else ""
                     )
-                    for i in groups[status]
+                    for i in listed
                 )
             )
             out.append("")
@@ -2568,7 +3125,17 @@ def render(r: ReportInput) -> tuple[str, str, str]:
         out.extend(
             [f"- `{i.source}` {i.new_version}: {i.error[:160]}" for i in errored] + [""]
         )
-    if r.regressing_other:
+    held = sorted((i for i in followed if i.follow.held_up_by), key=lambda i: i.source)
+    if held:
+        out.extend([f"## The team's tests holding up other uploads ({len(held)})", ""])
+        for it in held:
+            show(
+                it,
+                1,
+                f"`{it.source}` {it.new_version}, held up by the test of "
+                + ", ".join(f"`{p}`" for p in it.follow.held_up_by),
+            )
+    elif r.regressing_other:
         out.extend(
             [
                 f"_Aside (the other direction): {r.regressing_other} item(s) name this team's packages as the "
@@ -2578,12 +3145,36 @@ def render(r: ReportInput) -> tuple[str, str, str]:
         )
 
     n_new = len(drafts)
+    retries = [rr for it in r.items if it.assessment for rr in it.assessment.retries]
+    single = [rr for rr in retries if not rr.bulk]
+    n_bulk_items = sum(
+        1
+        for it in r.items
+        if it.assessment and any(rr.bulk for rr in it.assessment.retries)
+    )
     summary = (
         f"-proposed triage {r.series}/{r.team}: {len(groups['needs-action'])} need attention, "
         f"{len(groups['blocked-by-others'])} blocked by other packages' tests, {len(groups['waiting'])} waiting, "
         f"{len(groups['candidate'])} ready, {len(too_new)} too new"
         + (f", {len(errored)} errors" if errored else "")
-        + f". {n_new} bug draft(s) ({r.mode})."
+        + (
+            f"; {len(followed)} upload(s) from outside the team followed"
+            if followed
+            else ""
+        )
+        + f". {n_new} bug draft(s) ({r.mode})"
+        + (
+            f", {len(single)} test retr{'y' if len(single) == 1 else 'ies'} proposed "
+            f"({sum(1 for x in single if x.kind == 'reference')} against the release pocket)"
+            if single
+            else ""
+        )
+        + (
+            f", bulk retries for {n_bulk_items} upload(s) ({len(retries) - len(single)} runs)"
+            if n_bulk_items
+            else ""
+        )
+        + "."
     )
     return (
         "\n".join(out).rstrip() + "\n",
@@ -2604,6 +3195,7 @@ _PREFIX = {
     "debian": DebianBugs,
     "lp": LpBugs,
     "inv": Investigation,
+    "proposed": ProposedVersions,
 }
 
 
@@ -2638,8 +3230,11 @@ def run(cmd: str, args: argparse.Namespace, stdin: str) -> object:
         raise InputError(f"stdin is not JSON: {e}") from e
     try:
         if cmd == "classify":
+            scope = data.get("scope")
             return classify(
-                from_dict(ExcuseEntry, data["entry"]), from_dict(Config, data["config"])
+                from_dict(ExcuseEntry, data["entry"]),
+                from_dict(Config, data["config"]),
+                from_dict(Scope, scope) if scope is not None else None,
             )
         if cmd == "assess":
             return assess(
