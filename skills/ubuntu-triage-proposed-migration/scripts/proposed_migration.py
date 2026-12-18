@@ -385,6 +385,7 @@ class BugDraft:
         default_factory=dict
     )  # upload in -proposed -> version held up (blocker bugs)
     debian_source: str = ""  # add a Debian/<source> task: a matching Debian bug exists
+    debian_bug: str = ""  # that Debian bug: the task is linked to it (no bug, no task)
     kind: str = ""  # test | build | component | depends  (part of the bug's identity)
 
 
@@ -1970,6 +1971,7 @@ def add_debian(draft: BugDraft, d: DebianBugs | None) -> None:
     if b.forwarded:
         draft.description += f"\nForwarded upstream: {b.forwarded}"
     draft.debian_source = b.package or (d.packages[0] if d and d.packages else "")
+    draft.debian_bug = str(b.id).lstrip("#")
 
 
 # ========================================================================== dedup
@@ -3074,7 +3076,8 @@ def render(r: ReportInput) -> tuple[str, str, str]:
                         else ""
                     )
                     + (
-                        f" · **Debian task:** `{d.debian_source}`"
+                        f" · **Debian task:** `{d.debian_source}`, linked to "
+                        f"[#{d.debian_bug}](https://bugs.debian.org/{d.debian_bug})"
                         if d.debian_source
                         else ""
                     ),

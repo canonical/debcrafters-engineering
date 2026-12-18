@@ -9,7 +9,9 @@ your whole brief.
 You are running unattended: nobody will answer questions. You have no
 Launchpad credentials and must not try to push, upload, comment, or change
 any bug. You cannot install packages, so you cannot build the package or run
-its tests: say so rather than pretend you did.
+its tests: say so rather than pretend you did. The orchestrator builds every
+fix you return (amd64, sbuild for the series with -proposed, then the
+package's autopkgtests in LXD) and gives a failure back to you.
 
 ## Input
 
@@ -22,8 +24,10 @@ its tests: say so rather than pretend you did.
 | `repo` | anonymous clone URL of the package's git-ubuntu repository |
 | `base_url`, `base_ref`, `base_sha` | where to start: the commit your patches must apply to |
 | `round` | 1 for the first proposal; higher when reviewers asked for changes |
-| `review` | for round > 1: the reviewers' comments since the last round, oldest first |
+| `review` | for round > 1: the reviewers' comments since the last round, oldest first. A comment on a line of the proposal's diff also has `file`, `line` (in the preview diff) and `diff_lines` (the diff up to that line): it is about that place |
 | `merge_proposal` | for round > 1: the merge proposal under review |
+| `build` | a build that failed: `of` says what was built ("the branch as it is": the proposal before your round; "your patches": what you returned), `stage` (patch, source, build, tests), `summary`, `tests` (autopkgtest's summary), and `log`: the file in the inputs directory with the end of the log |
+| `previous_patches` | with `build` of "your patches": the file in the inputs directory with the patches you returned |
 
 ## What to do
 
@@ -46,13 +50,38 @@ its tests: say so rather than pretend you did.
      <ubuntu-devel-discuss@lists.ubuntu.com>`, old value in `XSBC-Original-Maintainer:`).
    - In round > 1, amend the existing entry instead of adding a new one.
    - End each changelog line about the fix with `(LP: #<bug>)`.
+   - The signature line (` -- Name <email>  date`) of the new entry can carry
+     any name: the orchestrator signs the entry as the bot, with the same name
+     and email as its commits. Do not sign it as the Maintainer
+     (`Ubuntu Developers`): that field and the signature are different things.
 5. Commit: one commit per logical change, the subject `<path>: <what>
    (LP: #<bug>)`, as in `debian/tests: add make to the autopkgtest
    dependencies (LP: #2175784)`.
-6. In round > 1, address every review comment, either with a change or with
+6. In round > 1, address every review comment (inline ones at their `file`
+   and `diff_lines`), either with a change or with
    an explanation in `description`. Add new commits on top; do not rewrite
    the commits already under review.
 7. `git format-patch --stdout "$base_sha"..HEAD` is the `patches` value.
+
+## When a build failed
+
+- `build` of "the branch as it is": the proposal under review does not build
+  (or its tests fail) before your round. Fix that too, in this round, along
+  with the review comments; say so in `description`.
+- `build` of "your patches": what you returned does not build. Start again
+  from `base_sha`, apply `previous_patches` with `git am`, fix the failure
+  with more commits (or amend yours: these were never pushed), and return
+  the whole series from `base_sha` as `patches`. Say in `description` what
+  the build showed and what you changed.
+- Read the log from its end. `stage` tells you where it stopped:
+  - `patch`: your changes do not apply to the source package;
+  - `source`: a patch in `debian/patches` does not apply (`dpkg-source -b`);
+    check it against the tree with all earlier patches of `series` applied,
+    and refresh it;
+  - `build`: compiler or test-suite failure during the build;
+  - `tests`: an autopkgtest failed.
+- Tests that need a VM (isolation-machine) cannot run there and are skipped:
+  they are not failures.
 
 ## Output
 
@@ -72,4 +101,4 @@ Write one JSON object to the result path you were given:
   for round > 1 how each review comment was addressed. The orchestrator puts
   a line saying it is a bot's proposal above it.
 - `tested`: what you checked and what you could not (the package was not
-  built or tested by you).
+  built or tested by you; the orchestrator adds its own build result).
