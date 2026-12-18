@@ -9,7 +9,9 @@ your whole brief.
 You are running unattended: nobody will answer questions. You have no
 Launchpad credentials and must not try to push, upload, comment, or change
 any bug. You cannot install packages, so you cannot build the package or run
-its tests: say so rather than pretend you did.
+its tests: say so rather than pretend you did. The orchestrator builds every
+fix you return (amd64, sbuild for the series with -proposed, then the
+package's autopkgtests in LXD) and gives a failure back to you.
 
 ## Input
 
@@ -24,6 +26,8 @@ its tests: say so rather than pretend you did.
 | `round` | 1 for the first proposal; higher when reviewers asked for changes |
 | `review` | for round > 1: the reviewers' comments since the last round, oldest first. A comment on a line of the proposal's diff also has `file`, `line` (in the preview diff) and `diff_lines` (the diff up to that line): it is about that place |
 | `merge_proposal` | for round > 1: the merge proposal under review |
+| `build` | a build that failed: `of` says what was built ("the branch as it is": the proposal before your round; "your patches": what you returned), `stage` (patch, source, build, tests), `summary`, `tests` (autopkgtest's summary), and `log`: the file in the inputs directory with the end of the log |
+| `previous_patches` | with `build` of "your patches": the file in the inputs directory with the patches you returned |
 
 ## What to do
 
@@ -59,6 +63,26 @@ its tests: say so rather than pretend you did.
    the commits already under review.
 7. `git format-patch --stdout "$base_sha"..HEAD` is the `patches` value.
 
+## When a build failed
+
+- `build` of "the branch as it is": the proposal under review does not build
+  (or its tests fail) before your round. Fix that too, in this round, along
+  with the review comments; say so in `description`.
+- `build` of "your patches": what you returned does not build. Start again
+  from `base_sha`, apply `previous_patches` with `git am`, fix the failure
+  with more commits (or amend yours: these were never pushed), and return
+  the whole series from `base_sha` as `patches`. Say in `description` what
+  the build showed and what you changed.
+- Read the log from its end. `stage` tells you where it stopped:
+  - `patch`: your changes do not apply to the source package;
+  - `source`: a patch in `debian/patches` does not apply (`dpkg-source -b`);
+    check it against the tree with all earlier patches of `series` applied,
+    and refresh it;
+  - `build`: compiler or test-suite failure during the build;
+  - `tests`: an autopkgtest failed.
+- Tests that need a VM (isolation-machine) cannot run there and are skipped:
+  they are not failures.
+
 ## Output
 
 Write one JSON object to the result path you were given:
@@ -77,4 +101,4 @@ Write one JSON object to the result path you were given:
   for round > 1 how each review comment was addressed. The orchestrator puts
   a line saying it is a bot's proposal above it.
 - `tested`: what you checked and what you could not (the package was not
-  built or tested by you).
+  built or tested by you; the orchestrator adds its own build result).
