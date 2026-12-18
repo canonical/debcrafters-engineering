@@ -22,7 +22,7 @@ its tests: say so rather than pretend you did.
 | `repo` | anonymous clone URL of the package's git-ubuntu repository |
 | `base_url`, `base_ref`, `base_sha` | where to start: the commit your patches must apply to |
 | `round` | 1 for the first proposal; higher when reviewers asked for changes |
-| `review` | for round > 1: the reviewers' comments since the last round, oldest first |
+| `review` | for round > 1: the reviewers' comments since the last round, oldest first. A comment on a line of the proposal's diff also has `file`, `line` (in the preview diff) and `diff_lines` (the diff up to that line): it is about that place |
 | `merge_proposal` | for round > 1: the merge proposal under review |
 
 ## What to do
@@ -46,10 +46,15 @@ its tests: say so rather than pretend you did.
      <ubuntu-devel-discuss@lists.ubuntu.com>`, old value in `XSBC-Original-Maintainer:`).
    - In round > 1, amend the existing entry instead of adding a new one.
    - End each changelog line about the fix with `(LP: #<bug>)`.
+   - The signature line (` -- Name <email>  date`) of the new entry can carry
+     any name: the orchestrator signs the entry as the bot, with the same name
+     and email as its commits. Do not sign it as the Maintainer
+     (`Ubuntu Developers`): that field and the signature are different things.
 5. Commit: one commit per logical change, the subject `<path>: <what>
    (LP: #<bug>)`, as in `debian/tests: add make to the autopkgtest
    dependencies (LP: #2175784)`.
-6. In round > 1, address every review comment, either with a change or with
+6. In round > 1, address every review comment (inline ones at their `file`
+   and `diff_lines`), either with a change or with
    an explanation in `description`. Add new commits on top; do not rewrite
    the commits already under review.
 7. `git format-patch --stdout "$base_sha"..HEAD` is the `patches` value.
