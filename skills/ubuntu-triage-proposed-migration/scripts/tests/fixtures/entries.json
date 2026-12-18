@@ -1,0 +1,811 @@
+{
+ "advancecomp": {
+  "adt_counts": {},
+  "adt_running": [],
+  "age_days": 2.106875,
+  "autopkgtest": [],
+  "blocked_by": [],
+  "component_mismatch": [
+   "advancecomp/amd64 in main cannot depend on libzopfli1 in universe",
+   "advancecomp/amd64v3 in main cannot depend on libzopfli1 in universe",
+   "advancecomp/arm64 in main cannot depend on libzopfli1 in universe",
+   "advancecomp/armhf in main cannot depend on libzopfli1 in universe",
+   "advancecomp/i386 in main cannot depend on libzopfli1 in universe",
+   "advancecomp/ppc64el in main cannot depend on libzopfli1 in universe",
+   "advancecomp/riscv64 in main cannot depend on libzopfli1 in universe",
+   "advancecomp/s390x in main cannot depend on libzopfli1 in universe"
+  ],
+  "hash": "cb9a9ee6b9092c60",
+  "is_candidate": false,
+  "issues": [
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/amd64",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/amd64v3",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/arm64",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/armhf",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/i386",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/ppc64el",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/riscv64",
+   "Impossible Depends: advancecomp -> libzopfli1/1.0.3-3build1/s390x"
+  ],
+  "maintainer": "Piotr O\u017carowski",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "2.6+ds1-1",
+  "old_version": "2.5-1build2",
+  "reasons": [
+   "depends"
+  ],
+  "source": "advancecomp",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "brltty": {
+  "adt_counts": {
+   "ALWAYSFAIL": 5
+  },
+  "adt_running": [],
+  "age_days": 6.397106481481482,
+  "autopkgtest": [],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "1938472a77a92516",
+  "is_candidate": true,
+  "issues": [],
+  "maintainer": "Ubuntu Developers",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "6.9.1+repack-4ubuntu1",
+  "old_version": "6.9.1+repack-1ubuntu2",
+  "reasons": [],
+  "source": "brltty",
+  "update_excuse_bugs": [],
+  "verdict": "PASS"
+ },
+ "c2esp": {
+  "adt_counts": {},
+  "adt_running": [],
+  "age_days": 29.576099537037038,
+  "autopkgtest": [],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "4bb0926fd8e3beb7",
+  "is_candidate": false,
+  "issues": [
+   "arch:all not built yet, autopkgtest delayed"
+  ],
+  "maintainer": "Debian Printing Team",
+  "migrate_after": [],
+  "missing_builds": [
+   "amd64",
+   "amd64v3",
+   "arm64",
+   "armhf",
+   "ppc64el",
+   "riscv64",
+   "s390x"
+  ],
+  "missing_builds_unimportant": [],
+  "new_version": "27-12",
+  "old_version": "27-11ubuntu8",
+  "reasons": [
+   "autopkgtest",
+   "missingbuild"
+  ],
+  "source": "c2esp",
+  "update_excuse_bugs": [
+   "2175474"
+  ],
+  "verdict": "REJECTED_CANNOT_DETERMINE_IF_PERMANENT"
+ },
+ "dracut": {
+  "adt_counts": {
+   "ALWAYSFAIL": 15,
+   "REGRESSION": 1
+  },
+  "adt_running": [],
+  "age_days": 7.440243055555556,
+  "autopkgtest": [
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/m/multipath-tools/20261208_031759_4f715@/log.gz",
+    "package": "multipath-tools",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "bf6e2d78ec44c0ff",
+  "is_candidate": false,
+  "issues": [],
+  "maintainer": "Debian Kernel Team",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "113-5",
+  "old_version": "112-7",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "dracut",
+  "update_excuse_bugs": [
+   "2178220"
+  ],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "gzip": {
+  "adt_counts": {
+   "ALWAYSFAIL": 14,
+   "REGRESSION": 2,
+   "RUNNING": 36,
+   "RUNNING-ALWAYSFAIL": 4
+  },
+  "adt_running": [
+   "abcmidi",
+   "ansible-core",
+   "berkeley-express",
+   "gramps",
+   "gzip",
+   "httpdirfs-fuse",
+   "lambda-align",
+   "lambda-align2",
+   "libyang",
+   "lilv",
+   "lv2file",
+   "mkosi",
+   "ncompress",
+   "petsc4py",
+   "rubberband",
+   "simrisc",
+   "slepc4py",
+   "soundtouch",
+   "xdelta"
+  ],
+  "age_days": 0.9597685185185184,
+  "autopkgtest": [
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/running",
+    "package": "gzip",
+    "state": "RUNNING",
+    "version": "1.14-1ubuntu1"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/running",
+    "package": "gzip",
+    "state": "RUNNING",
+    "version": "1.14-1ubuntu1"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/l/lambda-align/20261209_103248_12c2f@/log.gz",
+    "package": "lambda-align",
+    "state": "REGRESSION",
+    "version": "1.0.3-10"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/x/xdelta/20261209_104331_eb4d3@/log.gz",
+    "package": "xdelta",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "fa4f2b951d25046b",
+  "is_candidate": false,
+  "issues": [
+   "arch:armhf not built yet, autopkgtest delayed there"
+  ],
+  "maintainer": "Ubuntu Developers",
+  "migrate_after": [],
+  "missing_builds": [
+   "armhf"
+  ],
+  "missing_builds_unimportant": [],
+  "new_version": "1.14-1ubuntu1",
+  "old_version": "1.14-1~exp2ubuntu3",
+  "reasons": [
+   "autopkgtest",
+   "missingbuild"
+  ],
+  "source": "gzip",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "harfbuzz": {
+  "adt_counts": {
+   "ALWAYSFAIL": 17,
+   "REGRESSION": 1
+  },
+  "adt_running": [],
+  "age_days": 37.346099537037034,
+  "autopkgtest": [
+   {
+    "arch": "i386",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_144628_e63b8@/log.gz",
+    "package": "ffmpeg",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "d64acc07e6a56b7f",
+  "is_candidate": false,
+  "issues": [],
+  "maintainer": "Debian freedesktop.org maintainers",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "14.4.0+ds-1",
+  "old_version": "12.3.2-2",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "harfbuzz",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "libgweather4": {
+  "adt_counts": {},
+  "adt_running": [],
+  "age_days": 39.93587962962963,
+  "autopkgtest": [],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "12ef5018a051f504",
+  "is_candidate": false,
+  "issues": [
+   "libgweather4 has no binaries on any arch",
+   "nothing built yet, autopkgtest delayed"
+  ],
+  "maintainer": "Debian GNOME Maintainers",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "4.6.0-2",
+  "old_version": "4.4.4-5",
+  "reasons": [
+   "autopkgtest",
+   "no-binaries"
+  ],
+  "source": "libgweather4",
+  "update_excuse_bugs": [
+   "2175786"
+  ],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "libimobiledevice-glue": {
+  "adt_counts": {
+   "REGRESSION": 1
+  },
+  "adt_running": [],
+  "age_days": 8.409270833333334,
+  "autopkgtest": [
+   {
+    "arch": "s390x",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/libi/libimobiledevice-glue/20261202_210917_3bfb9@/log.gz",
+    "package": "libimobiledevice-glue",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "662a167590de48fa",
+  "is_candidate": false,
+  "issues": [
+   "Depends: libimobiledevice-glue libplist (not considered)"
+  ],
+  "maintainer": "gtkpod Maintainers",
+  "migrate_after": [
+   "libplist"
+  ],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "1.3.3-3",
+  "old_version": "1.3.3-2",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "libimobiledevice-glue",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "libre-engine-re2-perl": {
+  "adt_counts": {},
+  "adt_running": [],
+  "age_days": 9.015833333333333,
+  "autopkgtest": [],
+  "blocked_by": [
+   "re2"
+  ],
+  "component_mismatch": [],
+  "hash": "c14b9ed6ecbe98f9",
+  "is_candidate": false,
+  "issues": [
+   "Depends: libre-engine-re2-perl re2 (not considered)",
+   "Invalidated by dependency"
+  ],
+  "maintainer": "Debian Perl Group",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "0.18+ds-3build5",
+  "old_version": "0.18+ds-3build4",
+  "reasons": [
+   "depends"
+  ],
+  "source": "libre-engine-re2-perl",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_BLOCKED_BY_ANOTHER_ITEM"
+ },
+ "lz4": {
+  "adt_counts": {
+   "ALWAYSFAIL": 85,
+   "REGRESSION": 20,
+   "RUNNING": 2
+  },
+  "adt_running": [
+   "xpra"
+  ],
+  "age_days": 8.409270833333334,
+  "autopkgtest": [
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/a/asammdf/20261205_203556_df1d5@/log.gz",
+    "package": "asammdf",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/h/hilive/20261205_213131_6332c@/log.gz",
+    "package": "hilive",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/i/initramfs-tools/20261205_221122_51396@/log.gz",
+    "package": "initramfs-tools",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/i/initramfs-tools/20261206_135008_85ceb@/log.gz",
+    "package": "initramfs-tools",
+    "state": "REGRESSION",
+    "version": "0.151ubuntu3"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/libr/librdkafka/20261203_130249_f62f8@/log.gz",
+    "package": "librdkafka",
+    "state": "REGRESSION",
+    "version": "2.14.2-1build1"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/libr/librist/20261203_130843_2a3e9@/log.gz",
+    "package": "librist",
+    "state": "REGRESSION",
+    "version": "0.2.20+dfsg-1"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261203_042406_dc087@/log.gz",
+    "package": "lz4",
+    "state": "REGRESSION",
+    "version": "1.11.1-2"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/o/ocserv/20261203_131417_15072@/log.gz",
+    "package": "ocserv",
+    "state": "REGRESSION",
+    "version": "1.6.0-3"
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/p/pgbackrest/20261205_222424_ac129@/log.gz",
+    "package": "pgbackrest",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/p/postgresql-18/20261206_141102_d7e90@/log.gz",
+    "package": "postgresql-18",
+    "state": "REGRESSION",
+    "version": "18.7-1"
+   },
+   {
+    "arch": "s390x",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/p/postgresql-18/20261202_181011_af9e0@/log.gz",
+    "package": "postgresql-18",
+    "state": "REGRESSION",
+    "version": "18.7-1"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/p/postgresql-filedump/20261203_052941_f5a6a@/log.gz",
+    "package": "postgresql-filedump",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/r/rust-threecpio/20261203_132230_3a30b@/log.gz",
+    "package": "rust-threecpio",
+    "state": "REGRESSION",
+    "version": "0.14.0-1ubuntu1"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/r/rust-threecpio/20261203_222820_6be98@/log.gz",
+    "package": "rust-threecpio",
+    "state": "REGRESSION",
+    "version": "0.14.0-1ubuntu1"
+   },
+   {
+    "arch": "i386",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/r/rust-threecpio/20261202_052350_d109e@/log.gz",
+    "package": "rust-threecpio",
+    "state": "REGRESSION",
+    "version": "0.14.0-1ubuntu1"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/r/rust-threecpio/20261206_141841_431c1@/log.gz",
+    "package": "rust-threecpio",
+    "state": "REGRESSION",
+    "version": "0.14.0-1ubuntu1"
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/s/slang-compiler/20261205_230725_22dd7@/log.gz",
+    "package": "slang-compiler",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/s/slurm-wlm/20261203_132031_12b3e@/log.gz",
+    "package": "slurm-wlm",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/u/ugrep/20261203_132056_68f28@/log.gz",
+    "package": "ugrep",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/v/vtk9/20261205_233057_19b62@/log.gz",
+    "package": "vtk9",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "c134f3c88f076172",
+  "is_candidate": false,
+  "issues": [],
+  "maintainer": "Nobuhiro Iwamatsu",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "1.11.1-2",
+  "old_version": "1.10.0-10",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "lz4",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "man-db": {
+  "adt_counts": {
+   "ALWAYSFAIL": 20,
+   "REGRESSION": 5
+  },
+  "adt_running": [],
+  "age_days": 8.409270833333334,
+  "autopkgtest": [
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/c/cumin/20261202_163955_64daa@/log.gz",
+    "package": "cumin",
+    "state": "REGRESSION",
+    "version": "5.1.1-1"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/i/ironic-python-agent/20261202_164540_d804f@/log.gz",
+    "package": "ironic-python-agent",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/m/man-db/20261203_101237_6633a@/log.gz",
+    "package": "man-db",
+    "state": "REGRESSION",
+    "version": "2.13.3-1"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/t/timew/20261202_165943_77b20@/log.gz",
+    "package": "timew",
+    "state": "REGRESSION",
+    "version": "1.9.1+ds.1-1"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/t/txt2man/20261202_165933_35bd4@/log.gz",
+    "package": "txt2man",
+    "state": "REGRESSION",
+    "version": ""
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "6b2cf7e7d1afb9fd",
+  "is_candidate": false,
+  "issues": [],
+  "maintainer": "Colin Watson",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "2.13.3-1",
+  "old_version": "2.13.1-1build1",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "man-db",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "sphinx-rtd-theme": {
+  "adt_counts": {
+   "ALWAYSFAIL": 134,
+   "REGRESSION": 24
+  },
+  "adt_running": [],
+  "age_days": 39.93587962962963,
+  "autopkgtest": [
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/k/kerchunk/20261129_050753_11f8a@/log.gz",
+    "package": "kerchunk",
+    "state": "REGRESSION",
+    "version": "0.2.10-3"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/k/kerchunk/20261129_045036_5488d@/log.gz",
+    "package": "kerchunk",
+    "state": "REGRESSION",
+    "version": "0.2.10-3"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/k/kerchunk/20261129_043002_6f21f@/log.gz",
+    "package": "kerchunk",
+    "state": "REGRESSION",
+    "version": "0.2.10-3"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/libg/libgnatcoll/20261129_050317_2f53d@/log.gz",
+    "package": "libgnatcoll",
+    "state": "REGRESSION",
+    "version": "24.1.20230921-6.1"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/libg/libgnatcoll-db/20261129_044745_76204@/log.gz",
+    "package": "libgnatcoll-db",
+    "state": "REGRESSION",
+    "version": "25.0.0-2.1"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/libt/libtemplates-parser/20261129_040847_19ee0@/log.gz",
+    "package": "libtemplates-parser",
+    "state": "REGRESSION",
+    "version": "25.0.0-2.1"
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/libx/libxmlada/20261129_040830_6af6b@/log.gz",
+    "package": "libxmlada",
+    "state": "REGRESSION",
+    "version": "25.0.0-4.1"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/p/patroni/20261118_072320_d632f@/log.gz",
+    "package": "patroni",
+    "state": "REGRESSION",
+    "version": "4.1.5-2"
+   },
+   {
+    "arch": "s390x",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/p/pikepdf/20261129_042440_4a4ef@/log.gz",
+    "package": "pikepdf",
+    "state": "REGRESSION",
+    "version": "10.5.0+dfsg-2build1"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/p/pymatgen/20261129_040312_6822c@/log.gz",
+    "package": "pymatgen",
+    "state": "REGRESSION",
+    "version": "2026.5.4+dfsg1-1"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/p/pymatgen/20261129_041126_b6fb2@/log.gz",
+    "package": "pymatgen",
+    "state": "REGRESSION",
+    "version": "2026.5.4+dfsg1-1"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/p/pytables/20261129_075804_ebfaf@/log.gz",
+    "package": "pytables",
+    "state": "REGRESSION",
+    "version": "3.11.1-3build1"
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/p/python-dtcwt/20261118_031121_40fbb@/log.gz",
+    "package": "python-dtcwt",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/p/python-dtcwt/20261117_221624_5f22a@/log.gz",
+    "package": "python-dtcwt",
+    "state": "REGRESSION",
+    "version": "0.12.0-5ubuntu1"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/p/python-dtcwt/20261117_220914_8b224@/log.gz",
+    "package": "python-dtcwt",
+    "state": "REGRESSION",
+    "version": "0.12.0-5ubuntu1"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/p/python-dtcwt/20261117_221052_0eeec@/log.gz",
+    "package": "python-dtcwt",
+    "state": "REGRESSION",
+    "version": "0.12.0-5ubuntu1"
+   },
+   {
+    "arch": "s390x",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/p/python-dtcwt/20261117_221330_8167a@/log.gz",
+    "package": "python-dtcwt",
+    "state": "REGRESSION",
+    "version": "0.12.0-5ubuntu1"
+   },
+   {
+    "arch": "amd64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64/p/python-pymeasure/20261129_061023_16371@/log.gz",
+    "package": "python-pymeasure",
+    "state": "REGRESSION",
+    "version": "0.16.0-2"
+   },
+   {
+    "arch": "amd64v3",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/amd64v3/p/python-pymeasure/20261129_051213_48d4d@/log.gz",
+    "package": "python-pymeasure",
+    "state": "REGRESSION",
+    "version": "0.16.0-2"
+   },
+   {
+    "arch": "arm64",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/arm64/p/python-pymeasure/20261129_045433_b2501@/log.gz",
+    "package": "python-pymeasure",
+    "state": "REGRESSION",
+    "version": "0.16.0-2"
+   },
+   {
+    "arch": "armhf",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/p/python-qmix/20261117_221832_3096b@/log.gz",
+    "package": "python-qmix",
+    "state": "REGRESSION",
+    "version": ""
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/p/python-qmix/20261129_050711_f8fbf@/log.gz",
+    "package": "python-qmix",
+    "state": "REGRESSION",
+    "version": "1.0.6-12"
+   },
+   {
+    "arch": "ppc64el",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/ppc64el/s/sphinx-rtd-theme/20261129_075302_bc0fc@/log.gz",
+    "package": "sphinx-rtd-theme",
+    "state": "REGRESSION",
+    "version": "3.1.0+dfsg-4"
+   },
+   {
+    "arch": "s390x",
+    "log_url": "https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/s/sphinx-rtd-theme/20261129_045657_d9d2b@/log.gz",
+    "package": "sphinx-rtd-theme",
+    "state": "REGRESSION",
+    "version": "3.1.0+dfsg-4"
+   }
+  ],
+  "blocked_by": [],
+  "component_mismatch": [
+   "sphinx-rtd-theme-common/amd64 in main cannot depend on fonts-roboto-slab in universe"
+  ],
+  "hash": "dd97878d825cfead",
+  "is_candidate": false,
+  "issues": [
+   "Impossible Depends: sphinx-rtd-theme -> fonts-roboto-slab/2.002+20231012+ds-1/amd64"
+  ],
+  "maintainer": "Debian Python Team",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "3.1.0+dfsg-4",
+  "old_version": "3.1.0+dfsg-2",
+  "reasons": [
+   "autopkgtest",
+   "depends"
+  ],
+  "source": "sphinx-rtd-theme",
+  "update_excuse_bugs": [
+   "2175791"
+  ],
+  "verdict": "REJECTED_PERMANENTLY"
+ },
+ "trace-cmd": {
+  "adt_counts": {
+   "ALWAYSFAIL": 2,
+   "RUNNING": 1,
+   "RUNNING-ALWAYSFAIL": 1
+  },
+  "adt_running": [
+   "kernelshark"
+  ],
+  "age_days": 5.565150462962962,
+  "autopkgtest": [],
+  "blocked_by": [],
+  "component_mismatch": [],
+  "hash": "0af916ed80aa07ee",
+  "is_candidate": false,
+  "issues": [],
+  "maintainer": "Ubuntu Developers",
+  "migrate_after": [],
+  "missing_builds": [],
+  "missing_builds_unimportant": [],
+  "new_version": "3.4-2ubuntu1",
+  "old_version": "3.4-2",
+  "reasons": [
+   "autopkgtest"
+  ],
+  "source": "trace-cmd",
+  "update_excuse_bugs": [],
+  "verdict": "REJECTED_TEMPORARILY"
+ }
+}

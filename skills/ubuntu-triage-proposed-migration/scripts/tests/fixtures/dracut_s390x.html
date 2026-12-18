@@ -1,0 +1,2076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Autopkgtest Results - dracut/tenacious/s390x</title>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23e95420' width='512' height='512'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='116.5' cy='245.8' r='52.7'/%3E%3Ccircle cx='336.1' cy='130.2' r='52.7'/%3E%3Cpath d='M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z'/%3E%3Ccircle cx='324.2' cy='381.8' r='52.7'/%3E%3Cpath d='M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z'/%3E%3Cpath d='M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/fork-awesome/css/fork-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+    <script type="text/javascript">
+      window.isDarkMode = localStorage.getItem('darkMode') === 'true' ||
+                          (localStorage.getItem('darkMode') === null &&
+                           window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (window.isDarkMode) {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    </script>
+    
+    
+  </head>
+  <body>
+    <div id="wrap">
+
+      <!-- Fixed navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <svg style="display: inline-block;
+              width: 30px;
+              height: 30px;
+              margin-right: 0.5rem"
+       xmlns="http://www.w3.org/2000/svg"
+       version="1.1"
+       viewBox="0 0 512 512">
+    <defs>
+    <style>
+      .st0 { fill: #e95420; }
+      .st1 { fill: #fff; }
+      .st2 { fill: none; }
+    </style>
+    </defs>
+    <g>
+    <rect class="st0" width="512" height="512" />
+    <g>
+    <circle class="st1" cx="116.5" cy="245.8" r="52.7" />
+    <circle class="st1" cx="336.1" cy="130.2" r="52.7" />
+    <path class="st1" d="M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z" />
+    <circle class="st1" cx="324.2" cy="381.8" r="52.7" />
+    <path class="st1" d="M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z" />
+    <path class="st1" d="M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z" />
+    </g>
+    </g>
+    <rect class="st2" x="29.4" y="22.3" width="188" height="188" />
+  </svg>
+            Ubuntu Autopkgtest
+          </a>
+          <button type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/running">Running</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/recent">Recent</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/request">Request</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/statistics">Statistics</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="https://documentation.ubuntu.com/project/how-ubuntu-is-made/processes/automatic-package-testing-autopkgtest/">Documentation</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav ms-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="fa fa-search"></i></span>
+                  <input type="text"
+                         id="package-search"
+                         class="form-control"
+                         placeholder="Go to package..."
+                         aria-label="Go to package">
+                </div>
+              </li>
+              
+                <li class="nav-item">
+                  <a class="nav-link" href="/request.cgi?/login">Login</a>
+                </li>
+              
+              <li class="nav-item">
+                <button class="nav-link btn btn-link"
+                        id="dark-mode-toggle"
+                        aria-label="Toggle dark mode"></button>
+                <script>document.getElementById('dark-mode-toggle').innerHTML = window.isDarkMode ? '<i class="fa fa-sun-o"></i>' : '<i class="fa fa-moon-o"></i>';</script>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+      
+  <h2>
+    <a href="/packages/dracut">dracut</a> <small>[tenacious/s390x]</small>
+  </h2>
+  <ul class="external-links links">
+    <li>
+    
+  
+  <a href="https://launchpad.net/ubuntu/tenacious/+source/dracut">
+    <img src="/static/launchpad.ico" class="icon">
+  Launchpad</a></li>
+    <li>
+    
+  
+  <a href="https://ubuntu-archive-team.ubuntu.com/proposed-migration/tenacious/update_excuses.html#dracut">excuses</a></li>
+  </ul>
+
+  
+    <table class="table">
+      <tr><td>
+    <b>Version</b>
+  </td>
+  <td>
+    <b>Triggers</b>
+  </td>
+  <td>
+    <b>Env</b>
+  </td>
+  <td>
+    <b>Date</b>
+  </td>
+  <td>
+    <b>Duration</b>
+  </td>
+  <td>
+    <b>Requester</b>
+  </td>
+  <td>
+    <b>Result</b>
+  </td>
+  <td></td></tr>
+
+      
+        <tr class="unfinished">
+          <td>N/A</td>
+  <td>[&#39;dracut/113-6&#39;]</td>
+  <td>N/A</td>
+  <td>2026-12-14 14:35:31</td>
+  <td>1h&nbsp;59m&nbsp;11s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-cog fa-spin running"></i>
+  
+    
+      <a href="/running/log?package=dracut&amp;runhash=submit-time_2026-12-14+14:35:31;triggers_%5B&#39;dracut/113-6&#39;%5D;&amp;release=tenacious&amp;arch=s390x">running</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <a href="/running/log?package=dracut&amp;runhash=submit-time_2026-12-14+14:35:31;triggers_%5B&#39;dracut/113-6&#39;%5D;&amp;release=tenacious&amp;arch=s390x">log tail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr class="unfinished">
+          <td>N/A</td>
+  <td>[&#39;libzstd/1.6.0+dfsg-0.4ubuntu4&#39;, &#39;lz4/1.11.1-2&#39;, &#39;bzip2/1.0.8-7&#39;, &#39;xz-utils/5.8.4-1ubuntu2&#39;]</td>
+  <td>N/A</td>
+  <td>2026-12-14 11:54:14+0000</td>
+  <td>4h&nbsp;26m&nbsp;54s</td>
+  <td>
+    <a href="https://launchpad.net/~paride">paride</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-cog fa-spin running"></i>
+  
+    
+      <a href="/running/log?package=dracut&amp;runhash=requester_paride;submit-time_2026-12-14+11:54:14%2B0000;triggers_%5B&#39;libzstd/1.6.0%2Bdfsg-0.4ubuntu4&#39;,+&#39;lz4/1.11.1-2&#39;,+&#39;bzip2/1.0.8-7&#39;,+&#39;xz-utils/5.8.4-1ubuntu2&#39;%5D;&amp;release=tenacious&amp;arch=s390x">running</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <a href="/running/log?package=dracut&amp;runhash=requester_paride;submit-time_2026-12-14+11:54:14%2B0000;triggers_%5B&#39;libzstd/1.6.0%2Bdfsg-0.4ubuntu4&#39;,+&#39;lz4/1.11.1-2&#39;,+&#39;bzip2/1.0.8-7&#39;,+&#39;xz-utils/5.8.4-1ubuntu2&#39;%5D;&amp;release=tenacious&amp;arch=s390x">log tail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>libzstd/1.6.0+dfsg-0.4ubuntu4</td>
+  <td></td>
+  <td>2026-12-13 14:52:05 UTC</td>
+  <td>7h&nbsp;18m&nbsp;12s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261213_145205_1cbce@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261213_145205_1cbce@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_145205_1cbce@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_145205_1cbce@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_145205_1cbce@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_145205_1cbce@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=libzstd/1.6.0%2Bdfsg-0.4ubuntu4"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-12-13 12:41:27 UTC</td>
+  <td>7h&nbsp;08m&nbsp;10s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261213_124127_77473@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261213_124127_77473@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_124127_77473@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_124127_77473@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_124127_77473@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_124127_77473@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>libzstd/1.6.0+dfsg-0.4ubuntu3</td>
+  <td></td>
+  <td>2026-12-13 02:33:55 UTC</td>
+  <td>6h&nbsp;23m&nbsp;08s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261213_023355_a7c4a@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261213_023355_a7c4a@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_023355_a7c4a@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_023355_a7c4a@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_023355_a7c4a@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261213_023355_a7c4a@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=libzstd/1.6.0%2Bdfsg-0.4ubuntu3"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>libzstd/1.6.0+dfsg-0.4ubuntu2</td>
+  <td></td>
+  <td>2026-12-12 21:45:46 UTC</td>
+  <td>5h&nbsp;09m&nbsp;24s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261212_214546_0fbfd@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261212_214546_0fbfd@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_214546_0fbfd@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_214546_0fbfd@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_214546_0fbfd@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_214546_0fbfd@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>libzstd/1.6.0+dfsg-0.4ubuntu1</td>
+  <td></td>
+  <td>2026-12-12 10:54:06 UTC</td>
+  <td>5h&nbsp;35m&nbsp;54s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261212_105406_2b279@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261212_105406_2b279@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_105406_2b279@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_105406_2b279@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_105406_2b279@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261212_105406_2b279@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>gardendevd/0.2-4</td>
+  <td></td>
+  <td>2026-12-08 12:18:42 UTC</td>
+  <td>5h&nbsp;19m&nbsp;40s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261208_121842_6acd1@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261208_121842_6acd1@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261208_121842_6acd1@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261208_121842_6acd1@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261208_121842_6acd1@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261208_121842_6acd1@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>qemu/1:11.0.3+ds-2ubuntu5 libvirt-hwe/12.6.0-1ubuntu6 systemd/263~rc1-1ubuntu2</td>
+  <td></td>
+  <td>2026-12-07 18:11:52 UTC</td>
+  <td>4h&nbsp;52m&nbsp;18s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261207_181152_36bcf@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261207_181152_36bcf@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261207_181152_36bcf@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261207_181152_36bcf@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261207_181152_36bcf@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261207_181152_36bcf@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xz-utils/5.8.4-1ubuntu2</td>
+  <td></td>
+  <td>2026-12-06 20:38:03 UTC</td>
+  <td>5h&nbsp;11m&nbsp;55s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261206_203803_f27db@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261206_203803_f27db@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261206_203803_f27db@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261206_203803_f27db@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261206_203803_f27db@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261206_203803_f27db@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=xz-utils/5.8.4-1ubuntu2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>libzstd/1.6.0+dfsg-0.4</td>
+  <td></td>
+  <td>2026-12-04 14:50:50 UTC</td>
+  <td>5h&nbsp;18m&nbsp;23s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261204_145050_8f851@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261204_145050_8f851@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_145050_8f851@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_145050_8f851@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_145050_8f851@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_145050_8f851@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=libzstd/1.6.0%2Bdfsg-0.4"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>dracut/113-5</td>
+  <td></td>
+  <td>2026-12-04 08:18:01 UTC</td>
+  <td>6h&nbsp;46m&nbsp;48s</td>
+  <td>
+    <a href="https://launchpad.net/~bdrung">bdrung</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261204_081801_9b69d@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261204_081801_9b69d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_081801_9b69d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_081801_9b69d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_081801_9b69d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261204_081801_9b69d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>dracut/113-5</td>
+  <td></td>
+  <td>2026-12-03 23:45:57 UTC</td>
+  <td>7h&nbsp;58m&nbsp;37s</td>
+  <td>
+    <a href="https://launchpad.net/~bdrung">bdrung</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261203_234557_bd0b2@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261203_234557_bd0b2@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_234557_bd0b2@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_234557_bd0b2@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_234557_bd0b2@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_234557_bd0b2@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>tcpdump/4.99.7-2</td>
+  <td></td>
+  <td>2026-12-03 21:11:38 UTC</td>
+  <td>5h&nbsp;59m&nbsp;24s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261203_211138_31ad2@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261203_211138_31ad2@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_211138_31ad2@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_211138_31ad2@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_211138_31ad2@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_211138_31ad2@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>systemd/263~rc1-1ubuntu2 auto-apt-proxy/18.2 debusine/0.16.3 dhcpcd/1:10.5.3-2 dracut/113-5 mediawiki/1:1.43.12+dfsg-1 mmdebstrap/1.7.0-8 openssh/1:10.6p2-1ubuntu2</td>
+  <td></td>
+  <td>2026-12-03 17:44:54 UTC</td>
+  <td>7h&nbsp;08m&nbsp;18s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261203_174454_b0b5e@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261203_174454_b0b5e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_174454_b0b5e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_174454_b0b5e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_174454_b0b5e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_174454_b0b5e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=systemd/263~rc1-1ubuntu2&trigger=auto-apt-proxy/18.2&trigger=debusine/0.16.3&trigger=dhcpcd/1%3A10.5.3-2&trigger=dracut/113-5&trigger=mediawiki/1%3A1.43.12%2Bdfsg-1&trigger=mmdebstrap/1.7.0-8&trigger=openssh/1%3A10.6p2-1ubuntu2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-5</td>
+  <td>dracut/113-5</td>
+  <td></td>
+  <td>2026-12-03 10:02:59 UTC</td>
+  <td>9h&nbsp;29m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261203_100259_1572b@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261203_100259_1572b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_100259_1572b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_100259_1572b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_100259_1572b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_100259_1572b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>lz4/1.11.1-2</td>
+  <td></td>
+  <td>2026-12-03 00:16:52 UTC</td>
+  <td>6h&nbsp;26m&nbsp;41s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261203_001652_488a6@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261203_001652_488a6@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_001652_488a6@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_001652_488a6@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_001652_488a6@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261203_001652_488a6@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=lz4/1.11.1-2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-4</td>
+  <td>systemd/263~rc1-1ubuntu1 auto-apt-proxy/18.2 clevis/25-1 debusine/0.16.3 dgit/17.2 dhcpcd/1:10.5.3-2 dracut/113-4 mediawiki/1:1.43.12+dfsg-1 mmdebstrap/1.7.0-8 openssh/1:10.6p2-1ubuntu2</td>
+  <td></td>
+  <td>2026-12-02 15:14:12 UTC</td>
+  <td>11h&nbsp;41m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261202_151412_c902c@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261202_151412_c902c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_151412_c902c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_151412_c902c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_151412_c902c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_151412_c902c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=systemd/263~rc1-1ubuntu1&trigger=auto-apt-proxy/18.2&trigger=clevis/25-1&trigger=debusine/0.16.3&trigger=dgit/17.2&trigger=dhcpcd/1%3A10.5.3-2&trigger=dracut/113-4&trigger=mediawiki/1%3A1.43.12%2Bdfsg-1&trigger=mmdebstrap/1.7.0-8&trigger=openssh/1%3A10.6p2-1ubuntu2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>bzip2/1.0.8-7</td>
+  <td></td>
+  <td>2026-12-02 06:31:42 UTC</td>
+  <td>7h&nbsp;20m&nbsp;52s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261202_063142_aeb18@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261202_063142_aeb18@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_063142_aeb18@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_063142_aeb18@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_063142_aeb18@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_063142_aeb18@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=bzip2/1.0.8-7"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-4</td>
+  <td>dracut/113-4</td>
+  <td></td>
+  <td>2026-12-02 00:41:57 UTC</td>
+  <td>1h&nbsp;08m&nbsp;24s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-bolt error"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261202_004157_812d8@">error</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261202_004157_812d8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_004157_812d8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_004157_812d8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_004157_812d8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261202_004157_812d8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=dracut/113-4"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-3</td>
+  <td>dracut/113-3</td>
+  <td></td>
+  <td>2026-12-01 14:32:34 UTC</td>
+  <td>6h&nbsp;04m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261201_143234_77336@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261201_143234_77336@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_143234_77336@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_143234_77336@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_143234_77336@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_143234_77336@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=dracut/113-3"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>ca-certificates/20261130ubuntu1</td>
+  <td></td>
+  <td>2026-12-01 05:17:40 UTC</td>
+  <td>6h&nbsp;50m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261201_051740_155db@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261201_051740_155db@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_051740_155db@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_051740_155db@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_051740_155db@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261201_051740_155db@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-2</td>
+  <td>dracut/113-2</td>
+  <td></td>
+  <td>2026-11-28 21:40:41 UTC</td>
+  <td>5h&nbsp;27m&nbsp;42s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261128_214041_c5721@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261128_214041_c5721@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261128_214041_c5721@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261128_214041_c5721@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261128_214041_c5721@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261128_214041_c5721@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=dracut/113-2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>util-linux/2.42.4-1ubuntu1 autopkgtest/6.5 ppp/2.5.5-1+1 xlbiff/4.7.1-1</td>
+  <td></td>
+  <td>2026-11-27 08:23:53 UTC</td>
+  <td>4h&nbsp;55m&nbsp;14s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261127_082353_02371@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261127_082353_02371@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261127_082353_02371@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261127_082353_02371@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261127_082353_02371@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261127_082353_02371@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-1</td>
+  <td>systemd/262.2-1ubuntu1 dbus/1.16.4-1ubuntu1 dracut/113-1 mediawiki/1:1.43.12+dfsg-1 openssh-gssapi/1:10.6p2-1ubuntu1 openssh/1:10.6p2-1ubuntu1 samba/2:4.24.7+dfsg-1ubuntu2 suricata/1:8.0.8-1</td>
+  <td></td>
+  <td>2026-11-26 21:16:18 UTC</td>
+  <td>6h&nbsp;07m&nbsp;03s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261126_211618_8b109@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261126_211618_8b109@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_211618_8b109@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_211618_8b109@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_211618_8b109@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_211618_8b109@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=systemd/262.2-1ubuntu1&trigger=dbus/1.16.4-1ubuntu1&trigger=dracut/113-1&trigger=mediawiki/1%3A1.43.12%2Bdfsg-1&trigger=openssh-gssapi/1%3A10.6p2-1ubuntu1&trigger=openssh/1%3A10.6p2-1ubuntu1&trigger=samba/2%3A4.24.7%2Bdfsg-1ubuntu2&trigger=suricata/1%3A8.0.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>network-manager/1.58.1-1ubuntu4 ppp/2.5.5-1+1</td>
+  <td></td>
+  <td>2026-11-26 19:13:31 UTC</td>
+  <td>6h&nbsp;16m&nbsp;52s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261126_191331_fc4b7@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261126_191331_fc4b7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_191331_fc4b7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_191331_fc4b7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_191331_fc4b7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_191331_fc4b7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=network-manager/1.58.1-1ubuntu4&trigger=ppp/2.5.5-1%2B1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>cpio/2.15+dfsg-3</td>
+  <td></td>
+  <td>2026-11-26 16:56:17 UTC</td>
+  <td>5h&nbsp;19m&nbsp;53s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261126_165617_ed178@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261126_165617_ed178@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_165617_ed178@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_165617_ed178@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_165617_ed178@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_165617_ed178@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>glibc/2.44-1ubuntu3</td>
+  <td></td>
+  <td>2026-11-26 15:29:35 UTC</td>
+  <td>5h&nbsp;45m&nbsp;33s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261126_152935_5cf4d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261126_152935_5cf4d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_152935_5cf4d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_152935_5cf4d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_152935_5cf4d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261126_152935_5cf4d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=glibc/2.44-1ubuntu3"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xz-utils/5.8.4-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-25 14:39:55 UTC</td>
+  <td>5h&nbsp;18m&nbsp;40s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261125_143955_15058@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261125_143955_15058@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_143955_15058@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_143955_15058@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_143955_15058@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_143955_15058@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>connman/2.0-2build1 ppp/2.5.5-1+1</td>
+  <td></td>
+  <td>2026-11-25 06:27:59 UTC</td>
+  <td>5h&nbsp;13m&nbsp;25s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261125_062759_798ef@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261125_062759_798ef@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_062759_798ef@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_062759_798ef@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_062759_798ef@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261125_062759_798ef@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=connman/2.0-2build1&trigger=ppp/2.5.5-1%2B1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>113-1</td>
+  <td>dracut/113-1</td>
+  <td></td>
+  <td>2026-11-24 23:59:36 UTC</td>
+  <td>5h&nbsp;40m&nbsp;48s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261124_235936_34d26@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261124_235936_34d26@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_235936_34d26@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_235936_34d26@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_235936_34d26@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_235936_34d26@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=dracut/113-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>linux-firmware/20261106ubuntu</td>
+  <td></td>
+  <td>2026-11-24 03:29:05 UTC</td>
+  <td>5h&nbsp;07m&nbsp;00s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261124_032905_2a8fa@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261124_032905_2a8fa@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_032905_2a8fa@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_032905_2a8fa@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_032905_2a8fa@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261124_032905_2a8fa@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>procps/2:4.0.7-1.1ubuntu1</td>
+  <td></td>
+  <td>2026-11-20 15:14:00 UTC</td>
+  <td>5h&nbsp;10m&nbsp;42s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261120_151400_a146c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261120_151400_a146c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261120_151400_a146c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261120_151400_a146c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261120_151400_a146c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261120_151400_a146c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-8</td>
+  <td>kbd/2.10.0-1ubuntu1 dracut/112-8 systemd/262.1-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-18 21:07:54 UTC</td>
+  <td>5h&nbsp;12m&nbsp;08s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261118_210754_13867@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261118_210754_13867@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_210754_13867@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_210754_13867@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_210754_13867@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_210754_13867@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=kbd/2.10.0-1ubuntu1&trigger=dracut/112-8&trigger=systemd/262.1-1ubuntu1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>lvm2/2.03.31-2ubuntu5</td>
+  <td></td>
+  <td>2026-11-18 01:51:17 UTC</td>
+  <td>5h&nbsp;10m&nbsp;12s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261118_015117_6ebe9@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261118_015117_6ebe9@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_015117_6ebe9@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_015117_6ebe9@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_015117_6ebe9@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261118_015117_6ebe9@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>qemu/1:11.0.3+ds-2ubuntu3 device-tree-compiler/1.8.1-2 systemd/262.1-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-17 17:38:32 UTC</td>
+  <td>5h&nbsp;43m&nbsp;07s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261117_173832_e9979@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261117_173832_e9979@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_173832_e9979@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_173832_e9979@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_173832_e9979@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_173832_e9979@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=qemu/1%3A11.0.3%2Bds-2ubuntu3&trigger=device-tree-compiler/1.8.1-2&trigger=systemd/262.1-1ubuntu1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>qemu-hwe/1:11.0.3+ds-2ubuntu5 device-tree-compiler/1.8.1-2</td>
+  <td></td>
+  <td>2026-11-17 09:10:11 UTC</td>
+  <td>5h&nbsp;55m&nbsp;03s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261117_091011_992a8@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261117_091011_992a8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_091011_992a8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_091011_992a8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_091011_992a8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261117_091011_992a8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-8</td>
+  <td>nfs-utils/1:3.1.1-1ubuntu1 dracut/112-8 libnfs/5.0.2-1ubuntu4</td>
+  <td></td>
+  <td>2026-11-11 10:49:41 UTC</td>
+  <td>5h&nbsp;18m&nbsp;16s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261111_104941_eea80@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261111_104941_eea80@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261111_104941_eea80@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261111_104941_eea80@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261111_104941_eea80@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261111_104941_eea80@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=nfs-utils/1%3A3.1.1-1ubuntu1&trigger=dracut/112-8&trigger=libnfs/5.0.2-1ubuntu4"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>tcpdump/4.99.7-1</td>
+  <td></td>
+  <td>2026-11-09 13:15:14 UTC</td>
+  <td>5h&nbsp;38m&nbsp;53s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261109_131514_c57fd@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261109_131514_c57fd@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_131514_c57fd@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_131514_c57fd@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_131514_c57fd@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_131514_c57fd@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=tcpdump/4.99.7-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xfsprogs/7.2.0-1</td>
+  <td></td>
+  <td>2026-11-09 12:31:28 UTC</td>
+  <td>4h&nbsp;52m&nbsp;12s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261109_123128_f90ca@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261109_123128_f90ca@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_123128_f90ca@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_123128_f90ca@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_123128_f90ca@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261109_123128_f90ca@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>btrfs-progs/7.3-1</td>
+  <td></td>
+  <td>2026-11-08 08:23:43 UTC</td>
+  <td>4h&nbsp;55m&nbsp;39s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261108_082343_50c2b@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261108_082343_50c2b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261108_082343_50c2b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261108_082343_50c2b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261108_082343_50c2b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261108_082343_50c2b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=btrfs-progs/7.3-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-8</td>
+  <td>dracut/112-8</td>
+  <td></td>
+  <td>2026-11-07 21:09:17 UTC</td>
+  <td>4h&nbsp;52m&nbsp;27s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261107_210917_c3748@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261107_210917_c3748@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_210917_c3748@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_210917_c3748@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_210917_c3748@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_210917_c3748@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=dracut/112-8"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>ca-certificates/20260816+nmu1ubuntu1</td>
+  <td></td>
+  <td>2026-11-07 20:53:34 UTC</td>
+  <td>4h&nbsp;41m&nbsp;00s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261107_205334_4be19@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261107_205334_4be19@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_205334_4be19@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_205334_4be19@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_205334_4be19@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_205334_4be19@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xz-utils/5.8.4-1</td>
+  <td></td>
+  <td>2026-11-07 01:30:51 UTC</td>
+  <td>4h&nbsp;37m&nbsp;28s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261107_013051_cf410@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261107_013051_cf410@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_013051_cf410@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_013051_cf410@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_013051_cf410@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261107_013051_cf410@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=xz-utils/5.8.4-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>curl/8.23.0-1ubuntu2</td>
+  <td></td>
+  <td>2026-11-06 21:25:10 UTC</td>
+  <td>4h&nbsp;46m&nbsp;02s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261106_212510_2331f@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261106_212510_2331f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_212510_2331f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_212510_2331f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_212510_2331f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_212510_2331f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>linux-firmware/20261106</td>
+  <td></td>
+  <td>2026-11-06 17:12:29 UTC</td>
+  <td>4h&nbsp;37m&nbsp;45s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261106_171229_71e11@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261106_171229_71e11@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_171229_71e11@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_171229_71e11@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_171229_71e11@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_171229_71e11@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>procps/2:4.0.6-3ubuntu2</td>
+  <td></td>
+  <td>2026-11-06 01:31:13 UTC</td>
+  <td>4h&nbsp;40m&nbsp;36s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261106_013113_70843@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261106_013113_70843@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_013113_70843@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_013113_70843@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_013113_70843@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261106_013113_70843@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>systemd/262.1-1ubuntu1 nix/2.35.4+dfsg-1</td>
+  <td></td>
+  <td>2026-11-04 04:16:52 UTC</td>
+  <td>4h&nbsp;52m&nbsp;12s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261104_041652_f70b9@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261104_041652_f70b9@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261104_041652_f70b9@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261104_041652_f70b9@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261104_041652_f70b9@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261104_041652_f70b9@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=systemd/262.1-1ubuntu1&trigger=nix/2.35.4%2Bdfsg-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>curl/8.23.0-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-03 23:26:54 UTC</td>
+  <td>5h&nbsp;06m&nbsp;37s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261103_232654_b7812@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261103_232654_b7812@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_232654_b7812@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_232654_b7812@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_232654_b7812@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_232654_b7812@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=curl/8.23.0-1ubuntu1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>linux-firmware/20261103</td>
+  <td></td>
+  <td>2026-11-03 20:33:00 UTC</td>
+  <td>4h&nbsp;41m&nbsp;39s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261103_203300_89675@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261103_203300_89675@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_203300_89675@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_203300_89675@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_203300_89675@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261103_203300_89675@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>nbd/1:3.27.1-4ubuntu2</td>
+  <td></td>
+  <td>2026-10-30 21:45:13 UTC</td>
+  <td>5h&nbsp;06m&nbsp;50s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261030_214513_e750d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261030_214513_e750d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_214513_e750d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_214513_e750d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_214513_e750d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_214513_e750d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=nbd/1%3A3.27.1-4ubuntu2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-10-30 12:43:15 UTC</td>
+  <td>4h&nbsp;41m&nbsp;25s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261030_124315_b3203@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261030_124315_b3203@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_124315_b3203@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_124315_b3203@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_124315_b3203@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261030_124315_b3203@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-10-26 21:14:38 UTC</td>
+  <td>4h&nbsp;56m&nbsp;41s</td>
+  <td>
+    <a href="https://launchpad.net/~bdrung">bdrung</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261026_211438_f44fb@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261026_211438_f44fb@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_211438_f44fb@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_211438_f44fb@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_211438_f44fb@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_211438_f44fb@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=s390x&package=dracut&trigger=migration-reference/0"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xz-utils/5.8.3-1ubuntu1</td>
+  <td></td>
+  <td>2026-10-26 20:51:36 UTC</td>
+  <td>4h&nbsp;34m&nbsp;12s</td>
+  <td>
+    <a href="https://launchpad.net/~bdrung">bdrung</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261026_205136_3a767@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261026_205136_3a767@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_205136_3a767@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_205136_3a767@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_205136_3a767@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261026_205136_3a767@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>xz-utils/5.8.3-1ubuntu1</td>
+  <td></td>
+  <td>2026-10-22 02:45:03 UTC</td>
+  <td>6h&nbsp;16m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261022_024503_16e83@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261022_024503_16e83@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261022_024503_16e83@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261022_024503_16e83@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261022_024503_16e83@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261022_024503_16e83@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>nbd/1:3.27.1-4ubuntu1</td>
+  <td></td>
+  <td>2026-10-15 14:34:10 UTC</td>
+  <td>6h&nbsp;57m&nbsp;56s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261015_143410_c73fa@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261015_143410_c73fa@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261015_143410_c73fa@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261015_143410_c73fa@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261015_143410_c73fa@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261015_143410_c73fa@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>112-7</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-10-09 01:50:32 UTC</td>
+  <td>15h&nbsp;51m&nbsp;01s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/dracut/tenacious/s390x/20261009_015032_a514d@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/dracut/tenacious/s390x/20261009_015032_a514d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261009_015032_a514d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261009_015032_a514d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261009_015032_a514d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/s390x/d/dracut/20261009_015032_a514d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+    </table>
+  
+
+    </div>
+
+    <footer class="mt-5 py-4 border-top">
+      <div class="container">
+        <div class="row text-muted">
+          <p>
+            Ubuntu Autopkgtest - Copyright &copy; 2025-2026 Canonical. This is free software licensed under the GNU General Public License version 3 or later.
+            Source code on <a href="https://www.github.com/canonical/ubuntu-autopkgtest-operators">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="/static/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/popperjs2/popper.min.js"></script>
+    <script type="text/javascript"
+            src="/static/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const htmlElement = document.documentElement;
+      const packageSearch = document.getElementById('package-search');
+
+      darkModeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('darkMode', newTheme === 'dark');
+        darkModeToggle.innerHTML = newTheme === 'dark' ?
+          '<i class="fa fa-sun-o"></i>' :
+          '<i class="fa fa-moon-o"></i>';
+      });
+
+      packageSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const packageName = packageSearch.value.trim();
+          if (packageName) {
+            window.location.href = '/packages/' + encodeURIComponent(packageName);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+         const el = document.activeElement;
+         const isTypingField = el && (
+           el.tagName === 'INPUT' ||
+           el.tagName === 'TEXTAREA' ||
+           el.tagName === 'SELECT' ||
+           el.isContentEditable
+         );
+         if (e.key === '/' && !isTypingField) {
+          e.preventDefault();
+          packageSearch.focus();
+        }
+      });
+
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href) {
+          const linkPath = new URL(href, window.location.origin).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

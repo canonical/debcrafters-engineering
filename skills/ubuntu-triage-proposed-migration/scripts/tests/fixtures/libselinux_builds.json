@@ -1,0 +1,76 @@
+{
+ "entries": [
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.298348+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087681/+files/buildlog_ubuntu-tenacious-s390x.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087681",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-12-07T20:52:11.245031+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087680/+files/buildlog_ubuntu-tenacious-riscv64.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087680",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.213047+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087679/+files/buildlog_ubuntu-tenacious-ppc64el.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087679",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "i386",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-12-07T20:52:11.166000+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087678/+files/buildlog_ubuntu-tenacious-i386.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087678",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.135005+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087677/+files/buildlog_ubuntu-tenacious-armhf.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087677",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.095439+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087676/+files/buildlog_ubuntu-tenacious-arm64.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087676",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.044293+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087675/+files/buildlog_ubuntu-tenacious-amd64v3.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087675",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Failed to build",
+   "datecreated": "2026-12-07T20:52:11.001269+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087674/+files/buildlog_ubuntu-tenacious-amd64.libselinux_3.12-1_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libselinux/3.12-1/+build/34087674",
+   "source_package_version": "3.12-1",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  }
+ ]
+}

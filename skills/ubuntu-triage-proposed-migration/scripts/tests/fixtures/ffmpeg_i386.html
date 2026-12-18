@@ -1,0 +1,1916 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Autopkgtest Results - ffmpeg/tenacious/i386</title>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23e95420' width='512' height='512'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='116.5' cy='245.8' r='52.7'/%3E%3Ccircle cx='336.1' cy='130.2' r='52.7'/%3E%3Cpath d='M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z'/%3E%3Ccircle cx='324.2' cy='381.8' r='52.7'/%3E%3Cpath d='M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z'/%3E%3Cpath d='M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/fork-awesome/css/fork-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+    <script type="text/javascript">
+      window.isDarkMode = localStorage.getItem('darkMode') === 'true' ||
+                          (localStorage.getItem('darkMode') === null &&
+                           window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (window.isDarkMode) {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    </script>
+    
+    
+  </head>
+  <body>
+    <div id="wrap">
+
+      <!-- Fixed navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <svg style="display: inline-block;
+              width: 30px;
+              height: 30px;
+              margin-right: 0.5rem"
+       xmlns="http://www.w3.org/2000/svg"
+       version="1.1"
+       viewBox="0 0 512 512">
+    <defs>
+    <style>
+      .st0 { fill: #e95420; }
+      .st1 { fill: #fff; }
+      .st2 { fill: none; }
+    </style>
+    </defs>
+    <g>
+    <rect class="st0" width="512" height="512" />
+    <g>
+    <circle class="st1" cx="116.5" cy="245.8" r="52.7" />
+    <circle class="st1" cx="336.1" cy="130.2" r="52.7" />
+    <path class="st1" d="M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z" />
+    <circle class="st1" cx="324.2" cy="381.8" r="52.7" />
+    <path class="st1" d="M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z" />
+    <path class="st1" d="M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z" />
+    </g>
+    </g>
+    <rect class="st2" x="29.4" y="22.3" width="188" height="188" />
+  </svg>
+            Ubuntu Autopkgtest
+          </a>
+          <button type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/running">Running</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/recent">Recent</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/request">Request</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/statistics">Statistics</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="https://documentation.ubuntu.com/project/how-ubuntu-is-made/processes/automatic-package-testing-autopkgtest/">Documentation</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav ms-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="fa fa-search"></i></span>
+                  <input type="text"
+                         id="package-search"
+                         class="form-control"
+                         placeholder="Go to package..."
+                         aria-label="Go to package">
+                </div>
+              </li>
+              
+                <li class="nav-item">
+                  <a class="nav-link" href="/request.cgi?/login">Login</a>
+                </li>
+              
+              <li class="nav-item">
+                <button class="nav-link btn btn-link"
+                        id="dark-mode-toggle"
+                        aria-label="Toggle dark mode"></button>
+                <script>document.getElementById('dark-mode-toggle').innerHTML = window.isDarkMode ? '<i class="fa fa-sun-o"></i>' : '<i class="fa fa-moon-o"></i>';</script>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+      
+  <h2>
+    <a href="/packages/ffmpeg">ffmpeg</a> <small>[tenacious/i386]</small>
+  </h2>
+  <ul class="external-links links">
+    <li>
+    
+  
+  <a href="https://launchpad.net/ubuntu/tenacious/+source/ffmpeg">
+    <img src="/static/launchpad.ico" class="icon">
+  Launchpad</a></li>
+    <li>
+    
+  
+  <a href="https://ubuntu-archive-team.ubuntu.com/proposed-migration/tenacious/update_excuses.html#ffmpeg">excuses</a></li>
+  </ul>
+
+  
+    <table class="table">
+      <tr><td>
+    <b>Version</b>
+  </td>
+  <td>
+    <b>Triggers</b>
+  </td>
+  <td>
+    <b>Env</b>
+  </td>
+  <td>
+    <b>Date</b>
+  </td>
+  <td>
+    <b>Duration</b>
+  </td>
+  <td>
+    <b>Requester</b>
+  </td>
+  <td>
+    <b>Result</b>
+  </td>
+  <td></td></tr>
+
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>harfbuzz/14.4.0+ds-1</td>
+  <td></td>
+  <td>2026-12-10 10:51:18 UTC</td>
+  <td>0h&nbsp;19m&nbsp;15s</td>
+  <td>
+    <a href="https://launchpad.net/~seb128">seb128</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261210_105118_ccd53@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261210_105118_ccd53@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261210_105118_ccd53@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261210_105118_ccd53@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261210_105118_ccd53@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261210_105118_ccd53@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>rust-rav1e/0.8.1-14</td>
+  <td></td>
+  <td>2026-12-05 06:57:52 UTC</td>
+  <td>0h&nbsp;12m&nbsp;50s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261205_065752_a4a44@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261205_065752_a4a44@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261205_065752_a4a44@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261205_065752_a4a44@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261205_065752_a4a44@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261205_065752_a4a44@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>harfbuzz/14.4.0+ds-1</td>
+  <td></td>
+  <td>2026-12-03 14:46:28 UTC</td>
+  <td>0h&nbsp;00m&nbsp;11s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_144628_e63b8@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_144628_e63b8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_144628_e63b8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_144628_e63b8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_144628_e63b8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_144628_e63b8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=ffmpeg&trigger=harfbuzz/14.4.0%2Bds-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>alsa-lib/1.2.16.1-3</td>
+  <td></td>
+  <td>2026-12-03 13:57:34 UTC</td>
+  <td>0h&nbsp;16m&nbsp;22s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_135734_51780@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_135734_51780@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_135734_51780@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_135734_51780@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_135734_51780@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_135734_51780@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>glib2.0/2.90.2-1</td>
+  <td></td>
+  <td>2026-12-03 05:39:32 UTC</td>
+  <td>0h&nbsp;12m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_053932_a9367@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261203_053932_a9367@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_053932_a9367@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_053932_a9367@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_053932_a9367@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261203_053932_a9367@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>harfbuzz/14.4.0+ds-1</td>
+  <td></td>
+  <td>2026-12-02 19:03:10 UTC</td>
+  <td>0h&nbsp;01m&nbsp;48s</td>
+  <td>
+    <a href="https://launchpad.net/~jbicha">jbicha</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-bolt error"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_190310_4673a@">error</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_190310_4673a@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_190310_4673a@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_190310_4673a@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_190310_4673a@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_190310_4673a@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>harfbuzz/14.4.0+ds-1</td>
+  <td></td>
+  <td>2026-12-02 14:14:10 UTC</td>
+  <td>0h&nbsp;15m&nbsp;35s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-bolt error"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_141410_8fec8@">error</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_141410_8fec8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_141410_8fec8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_141410_8fec8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_141410_8fec8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_141410_8fec8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>freetype/2.15.0+dfsg-1</td>
+  <td></td>
+  <td>2026-12-02 00:14:59 UTC</td>
+  <td>0h&nbsp;12m&nbsp;57s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_001459_0f1a8@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261202_001459_0f1a8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_001459_0f1a8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_001459_0f1a8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_001459_0f1a8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261202_001459_0f1a8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>cairo/1.18.6-1</td>
+  <td></td>
+  <td>2026-12-01 23:56:44 UTC</td>
+  <td>0h&nbsp;14m&nbsp;19s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_235644_93f82@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_235644_93f82@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_235644_93f82@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_235644_93f82@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_235644_93f82@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_235644_93f82@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>dav1d/1.5.5-1</td>
+  <td></td>
+  <td>2026-12-01 23:31:04 UTC</td>
+  <td>0h&nbsp;21m&nbsp;13s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_233104_16c38@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_233104_16c38@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233104_16c38@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233104_16c38@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233104_16c38@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233104_16c38@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>bzip2/1.0.8-7</td>
+  <td></td>
+  <td>2026-12-01 23:30:15 UTC</td>
+  <td>0h&nbsp;16m&nbsp;49s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_233015_33565@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_233015_33565@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233015_33565@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233015_33565@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233015_33565@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_233015_33565@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu2</td>
+  <td>ffmpeg/7:9.0.2-6ubuntu2</td>
+  <td></td>
+  <td>2026-12-01 16:02:54 UTC</td>
+  <td>0h&nbsp;19m&nbsp;30s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_160254_d28f9@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_160254_d28f9@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_160254_d28f9@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_160254_d28f9@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_160254_d28f9@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_160254_d28f9@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>pulseaudio/1:17.0+dfsg1-2ubuntu7</td>
+  <td></td>
+  <td>2026-12-01 09:47:42 UTC</td>
+  <td>0h&nbsp;12m&nbsp;39s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_094742_af0c1@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_094742_af0c1@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_094742_af0c1@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_094742_af0c1@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_094742_af0c1@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_094742_af0c1@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>xz-utils/5.8.4-1ubuntu2</td>
+  <td></td>
+  <td>2026-12-01 00:09:16 UTC</td>
+  <td>0h&nbsp;14m&nbsp;46s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_000916_fbc69@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261201_000916_fbc69@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_000916_fbc69@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_000916_fbc69@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_000916_fbc69@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261201_000916_fbc69@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>speex/1.2.1-4</td>
+  <td></td>
+  <td>2026-11-30 23:56:34 UTC</td>
+  <td>0h&nbsp;22m&nbsp;15s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261130_235634_f521b@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261130_235634_f521b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261130_235634_f521b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261130_235634_f521b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261130_235634_f521b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261130_235634_f521b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>x265/4.3-3</td>
+  <td></td>
+  <td>2026-11-29 21:44:53 UTC</td>
+  <td>0h&nbsp;18m&nbsp;08s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261129_214453_475f0@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261129_214453_475f0@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261129_214453_475f0@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261129_214453_475f0@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261129_214453_475f0@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261129_214453_475f0@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>glibc/2.44-1ubuntu3</td>
+  <td></td>
+  <td>2026-11-26 20:31:50 UTC</td>
+  <td>0h&nbsp;17m&nbsp;27s</td>
+  <td>
+    <a href="https://launchpad.net/~simpoir">simpoir</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261126_203150_393b0@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261126_203150_393b0@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_203150_393b0@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_203150_393b0@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_203150_393b0@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_203150_393b0@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>glibc/2.44-1ubuntu3</td>
+  <td></td>
+  <td>2026-11-26 07:29:07 UTC</td>
+  <td>0h&nbsp;00m&nbsp;21s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261126_072907_0e93c@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261126_072907_0e93c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_072907_0e93c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_072907_0e93c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_072907_0e93c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261126_072907_0e93c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=i386&package=ffmpeg&trigger=glibc/2.44-1ubuntu3"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>xz-utils/5.8.4-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-25 09:47:15 UTC</td>
+  <td>0h&nbsp;18m&nbsp;47s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_094715_143f8@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_094715_143f8@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_094715_143f8@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_094715_143f8@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_094715_143f8@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_094715_143f8@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>zlib/1:1.3.dfsg+really1.3.2-3ubuntu2</td>
+  <td></td>
+  <td>2026-11-25 01:26:24 UTC</td>
+  <td>0h&nbsp;13m&nbsp;30s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_012624_77025@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_012624_77025@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_012624_77025@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_012624_77025@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_012624_77025@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_012624_77025@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>samba/2:4.24.7+dfsg-1ubuntu2</td>
+  <td></td>
+  <td>2026-11-25 00:48:36 UTC</td>
+  <td>0h&nbsp;21m&nbsp;11s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_004836_a212c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261125_004836_a212c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_004836_a212c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_004836_a212c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_004836_a212c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261125_004836_a212c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-6ubuntu1</td>
+  <td>ffmpeg/7:9.0.2-6ubuntu1 snappy/1.3.1-4 srt/1.5.7-1 tesseract/5.5.4-1</td>
+  <td></td>
+  <td>2026-11-12 04:21:44 UTC</td>
+  <td>0h&nbsp;19m&nbsp;11s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261112_042144_35303@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261112_042144_35303@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261112_042144_35303@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261112_042144_35303@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261112_042144_35303@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261112_042144_35303@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>tesseract/5.5.4-1</td>
+  <td></td>
+  <td>2026-11-10 18:14:19 UTC</td>
+  <td>0h&nbsp;17m&nbsp;38s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_181419_59013@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_181419_59013@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_181419_59013@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_181419_59013@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_181419_59013@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_181419_59013@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libopenmpt/0.8.10-1</td>
+  <td></td>
+  <td>2026-11-10 03:20:33 UTC</td>
+  <td>0h&nbsp;14m&nbsp;38s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_032033_1f23f@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_032033_1f23f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_032033_1f23f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_032033_1f23f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_032033_1f23f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_032033_1f23f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>zvbi/0.2.46-1</td>
+  <td></td>
+  <td>2026-11-10 02:38:05 UTC</td>
+  <td>0h&nbsp;11m&nbsp;38s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_023805_19d7e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_023805_19d7e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_023805_19d7e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_023805_19d7e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_023805_19d7e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_023805_19d7e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>svt-av1/4.3.0+dfsg-1</td>
+  <td></td>
+  <td>2026-11-10 01:55:04 UTC</td>
+  <td>0h&nbsp;13m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_015504_32a62@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_015504_32a62@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015504_32a62@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015504_32a62@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015504_32a62@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015504_32a62@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>srt/1.5.7-1</td>
+  <td></td>
+  <td>2026-11-10 01:50:30 UTC</td>
+  <td>0h&nbsp;11m&nbsp;45s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_015030_845ad@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261110_015030_845ad@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015030_845ad@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015030_845ad@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015030_845ad@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261110_015030_845ad@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>openal-soft/1:1.25.2-2</td>
+  <td></td>
+  <td>2026-11-09 08:50:32 UTC</td>
+  <td>0h&nbsp;11m&nbsp;59s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261109_085032_9f657@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261109_085032_9f657@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_085032_9f657@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_085032_9f657@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_085032_9f657@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_085032_9f657@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>snappy/1.3.1-4</td>
+  <td></td>
+  <td>2026-11-09 07:39:57 UTC</td>
+  <td>0h&nbsp;10m&nbsp;03s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261109_073957_4663d@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261109_073957_4663d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_073957_4663d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_073957_4663d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_073957_4663d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261109_073957_4663d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>jack-audio-connection-kit/1:0.126.0-7</td>
+  <td></td>
+  <td>2026-11-08 05:58:23 UTC</td>
+  <td>0h&nbsp;09m&nbsp;37s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261108_055823_24913@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261108_055823_24913@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261108_055823_24913@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261108_055823_24913@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261108_055823_24913@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261108_055823_24913@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>rust-rav1e/0.8.1-12</td>
+  <td></td>
+  <td>2026-11-07 18:58:04 UTC</td>
+  <td>0h&nbsp;10m&nbsp;37s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261107_185804_adceb@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261107_185804_adceb@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261107_185804_adceb@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261107_185804_adceb@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261107_185804_adceb@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261107_185804_adceb@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>xz-utils/5.8.4-1</td>
+  <td></td>
+  <td>2026-11-06 21:14:39 UTC</td>
+  <td>0h&nbsp;12m&nbsp;04s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261106_211439_eb83f@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261106_211439_eb83f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261106_211439_eb83f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261106_211439_eb83f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261106_211439_eb83f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261106_211439_eb83f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>librsvg/2.63.4+dfsg-4</td>
+  <td></td>
+  <td>2026-11-05 08:10:30 UTC</td>
+  <td>0h&nbsp;12m&nbsp;53s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261105_081030_b9299@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261105_081030_b9299@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261105_081030_b9299@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261105_081030_b9299@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261105_081030_b9299@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261105_081030_b9299@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>librsvg/2.63.4+dfsg-3</td>
+  <td></td>
+  <td>2026-11-04 11:46:08 UTC</td>
+  <td>0h&nbsp;14m&nbsp;48s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261104_114608_fa384@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261104_114608_fa384@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261104_114608_fa384@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261104_114608_fa384@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261104_114608_fa384@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261104_114608_fa384@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>librsvg/2.63.4+dfsg-2</td>
+  <td></td>
+  <td>2026-11-03 09:22:22 UTC</td>
+  <td>0h&nbsp;10m&nbsp;45s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261103_092222_d4d83@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261103_092222_d4d83@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261103_092222_d4d83@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261103_092222_d4d83@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261103_092222_d4d83@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261103_092222_d4d83@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>game-music-emu/0.6.5-1</td>
+  <td></td>
+  <td>2026-11-02 16:39:05 UTC</td>
+  <td>0h&nbsp;10m&nbsp;34s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_163905_d96c6@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_163905_d96c6@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_163905_d96c6@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_163905_d96c6@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_163905_d96c6@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_163905_d96c6@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>rubberband/4.0.0+dfsg-4</td>
+  <td></td>
+  <td>2026-11-02 11:49:13 UTC</td>
+  <td>0h&nbsp;07m&nbsp;41s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_114913_845d7@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_114913_845d7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_114913_845d7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_114913_845d7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_114913_845d7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_114913_845d7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libass/1:0.17.5-2</td>
+  <td></td>
+  <td>2026-11-02 06:06:17 UTC</td>
+  <td>0h&nbsp;10m&nbsp;51s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_060617_f85a7@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_060617_f85a7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_060617_f85a7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_060617_f85a7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_060617_f85a7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_060617_f85a7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>alsa-lib/1.2.16.1-2</td>
+  <td></td>
+  <td>2026-11-02 04:02:12 UTC</td>
+  <td>0h&nbsp;11m&nbsp;02s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_040212_f8308@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261102_040212_f8308@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_040212_f8308@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_040212_f8308@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_040212_f8308@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261102_040212_f8308@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libxml2/2.15.4+dfsg-1build1</td>
+  <td></td>
+  <td>2026-10-31 20:40:04 UTC</td>
+  <td>0h&nbsp;08m&nbsp;18s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_204004_133da@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_204004_133da@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_204004_133da@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_204004_133da@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_204004_133da@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_204004_133da@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libvpl/1:2.17.0-1</td>
+  <td></td>
+  <td>2026-10-31 17:55:41 UTC</td>
+  <td>0h&nbsp;09m&nbsp;01s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_175541_dfd3f@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_175541_dfd3f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_175541_dfd3f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_175541_dfd3f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_175541_dfd3f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_175541_dfd3f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libopenmpt/0.8.9-1</td>
+  <td></td>
+  <td>2026-10-31 17:32:54 UTC</td>
+  <td>0h&nbsp;08m&nbsp;43s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_173254_697a4@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_173254_697a4@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_173254_697a4@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_173254_697a4@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_173254_697a4@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_173254_697a4@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>librabbitmq/0.18.1-1</td>
+  <td></td>
+  <td>2026-10-31 15:36:59 UTC</td>
+  <td>0h&nbsp;08m&nbsp;23s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_153659_99d72@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_153659_99d72@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_153659_99d72@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_153659_99d72@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_153659_99d72@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_153659_99d72@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libvpx/1.17.0-1</td>
+  <td></td>
+  <td>2026-10-31 11:15:31 UTC</td>
+  <td>0h&nbsp;11m&nbsp;33s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_111531_10f4e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_111531_10f4e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_111531_10f4e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_111531_10f4e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_111531_10f4e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_111531_10f4e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>libx11/2:1.8.14-1</td>
+  <td></td>
+  <td>2026-10-31 11:06:43 UTC</td>
+  <td>0h&nbsp;08m&nbsp;20s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_110643_dcdab@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261031_110643_dcdab@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_110643_dcdab@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_110643_dcdab@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_110643_dcdab@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261031_110643_dcdab@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>librsvg/2.63.3+dfsg-1 pango1.0/1.58.2-1</td>
+  <td></td>
+  <td>2026-10-30 23:35:06 UTC</td>
+  <td>0h&nbsp;10m&nbsp;05s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_233506_30f93@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_233506_30f93@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_233506_30f93@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_233506_30f93@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_233506_30f93@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_233506_30f93@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>glib2.0/2.90.1-2</td>
+  <td></td>
+  <td>2026-10-30 23:07:48 UTC</td>
+  <td>0h&nbsp;16m&nbsp;39s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_230748_2f921@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_230748_2f921@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_230748_2f921@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_230748_2f921@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_230748_2f921@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_230748_2f921@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>freetype/2.14.3+dfsg-3</td>
+  <td></td>
+  <td>2026-10-30 22:55:53 UTC</td>
+  <td>0h&nbsp;19m&nbsp;30s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_225553_4169b@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261030_225553_4169b@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_225553_4169b@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_225553_4169b@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_225553_4169b@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261030_225553_4169b@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>x264/2:0.165.3223+git20250910.0480cb0-1build1 ffmpeg/7:9.0.2-4ubuntu1</td>
+  <td></td>
+  <td>2026-10-23 18:37:07 UTC</td>
+  <td>0h&nbsp;08m&nbsp;03s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_183707_bd61c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_183707_bd61c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183707_bd61c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183707_bd61c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183707_bd61c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183707_bd61c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>chromaprint/1.6.2-1 ffmpeg/7:9.0.2-4ubuntu1</td>
+  <td></td>
+  <td>2026-10-23 18:34:08 UTC</td>
+  <td>0h&nbsp;09m&nbsp;00s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_183408_d17ac@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_183408_d17ac@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183408_d17ac@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183408_d17ac@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183408_d17ac@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_183408_d17ac@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:9.0.2-4ubuntu1</td>
+  <td>ffmpeg/7:9.0.2-4ubuntu1</td>
+  <td></td>
+  <td>2026-10-23 16:37:25 UTC</td>
+  <td>0h&nbsp;12m&nbsp;22s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_163725_e2228@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261023_163725_e2228@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_163725_e2228@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_163725_e2228@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_163725_e2228@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261023_163725_e2228@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:8.1.2-2ubuntu2</td>
+  <td>xz-utils/5.8.3-1ubuntu1</td>
+  <td></td>
+  <td>2026-10-21 20:51:37 UTC</td>
+  <td>0h&nbsp;19m&nbsp;51s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261021_205137_d9bd7@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261021_205137_d9bd7@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261021_205137_d9bd7@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261021_205137_d9bd7@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261021_205137_d9bd7@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261021_205137_d9bd7@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:8.1.2-2ubuntu2</td>
+  <td>glibc/2.44-1ubuntu2</td>
+  <td></td>
+  <td>2026-10-07 15:52:54 UTC</td>
+  <td>0h&nbsp;20m&nbsp;00s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20261007_155254_ace4f@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20261007_155254_ace4f@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261007_155254_ace4f@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261007_155254_ace4f@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261007_155254_ace4f@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20261007_155254_ace4f@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>7:8.0.1-3ubuntu2</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-06-24 00:04:29 UTC</td>
+  <td>0h&nbsp;25m&nbsp;37s</td>
+  <td>
+    <a href="https://launchpad.net/~rikmills">rikmills</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/ffmpeg/tenacious/i386/20260624_000429_92178@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/ffmpeg/tenacious/i386/20260624_000429_92178@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20260624_000429_92178@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20260624_000429_92178@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20260624_000429_92178@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/i386/f/ffmpeg/20260624_000429_92178@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+    </table>
+  
+
+    </div>
+
+    <footer class="mt-5 py-4 border-top">
+      <div class="container">
+        <div class="row text-muted">
+          <p>
+            Ubuntu Autopkgtest - Copyright &copy; 2025-2026 Canonical. This is free software licensed under the GNU General Public License version 3 or later.
+            Source code on <a href="https://www.github.com/canonical/ubuntu-autopkgtest-operators">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="/static/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/popperjs2/popper.min.js"></script>
+    <script type="text/javascript"
+            src="/static/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const htmlElement = document.documentElement;
+      const packageSearch = document.getElementById('package-search');
+
+      darkModeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('darkMode', newTheme === 'dark');
+        darkModeToggle.innerHTML = newTheme === 'dark' ?
+          '<i class="fa fa-sun-o"></i>' :
+          '<i class="fa fa-moon-o"></i>';
+      });
+
+      packageSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const packageName = packageSearch.value.trim();
+          if (packageName) {
+            window.location.href = '/packages/' + encodeURIComponent(packageName);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+         const el = document.activeElement;
+         const isTypingField = el && (
+           el.tagName === 'INPUT' ||
+           el.tagName === 'TEXTAREA' ||
+           el.tagName === 'SELECT' ||
+           el.isContentEditable
+         );
+         if (e.key === '/' && !isTypingField) {
+          e.preventDefault();
+          packageSearch.focus();
+        }
+      });
+
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href) {
+          const linkPath = new URL(href, window.location.origin).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

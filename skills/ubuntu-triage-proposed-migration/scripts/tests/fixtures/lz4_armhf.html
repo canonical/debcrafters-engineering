@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Autopkgtest Results - lz4/tenacious/armhf</title>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23e95420' width='512' height='512'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='116.5' cy='245.8' r='52.7'/%3E%3Ccircle cx='336.1' cy='130.2' r='52.7'/%3E%3Cpath d='M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z'/%3E%3Ccircle cx='324.2' cy='381.8' r='52.7'/%3E%3Cpath d='M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z'/%3E%3Cpath d='M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/bootstrap/css/bootstrap.css" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="/static/fork-awesome/css/fork-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+    <script type="text/javascript">
+      window.isDarkMode = localStorage.getItem('darkMode') === 'true' ||
+                          (localStorage.getItem('darkMode') === null &&
+                           window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (window.isDarkMode) {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    </script>
+    
+    
+  </head>
+  <body>
+    <div id="wrap">
+
+      <!-- Fixed navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/">
+            <svg style="display: inline-block;
+              width: 30px;
+              height: 30px;
+              margin-right: 0.5rem"
+       xmlns="http://www.w3.org/2000/svg"
+       version="1.1"
+       viewBox="0 0 512 512">
+    <defs>
+    <style>
+      .st0 { fill: #e95420; }
+      .st1 { fill: #fff; }
+      .st2 { fill: none; }
+    </style>
+    </defs>
+    <g>
+    <rect class="st0" width="512" height="512" />
+    <g>
+    <circle class="st1" cx="116.5" cy="245.8" r="52.7" />
+    <circle class="st1" cx="336.1" cy="130.2" r="52.7" />
+    <path class="st1" d="M235.4,381.5c-38-8.1-69.7-32.4-87.6-66.8-14.1,6.4-29.9,8.3-45.1,5.5,21.6,53,67.4,91.5,123.6,103.6,12.3,2.6,24.9,3.9,37.4,3.9-9.7-12.7-15.1-28.1-15.4-44.1-4.3-.5-8.7-1.2-12.9-2.1,0,0,0,0,0,0Z" />
+    <circle class="st1" cx="324.2" cy="381.8" r="52.7" />
+    <path class="st1" d="M397.6,362.4c16.4-20.7,27.9-45.1,33.5-71.1,9.7-45.3.6-92.8-24.9-131.3-6.1,14.3-16.4,26.4-29.7,34.7,14.2,26.8,18.6,57.8,12.2,87.5-3.1,14.6-8.6,28.3-16.4,40.9,12.4,10.2,21.2,23.9,25.2,39.3h0Z" />
+    <path class="st1" d="M112.4,170.2c1.3,0,2.7-.1,4-.1,5.3,0,10.6.6,15.9,1.7,8.6,1.8,16.7,5.1,24.1,9.7,23.7-34.1,62-54.6,103.6-55.4.2-4,.8-8,1.6-11.9,2.4-11.3,7.4-21.9,14.4-30.9-66.3-5.3-130.7,29-163.6,86.9h0Z" />
+    </g>
+    </g>
+    <rect class="st2" x="29.4" y="22.3" width="188" height="188" />
+  </svg>
+            Ubuntu Autopkgtest
+          </a>
+          <button type="button"
+                  class="navbar-toggler"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/running">Running</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/recent">Recent</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/request">Request</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/statistics">Statistics</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="https://documentation.ubuntu.com/project/how-ubuntu-is-made/processes/automatic-package-testing-autopkgtest/">Documentation</a>
+              </li>
+            </ul>
+            <ul class="nav navbar-nav ms-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="fa fa-search"></i></span>
+                  <input type="text"
+                         id="package-search"
+                         class="form-control"
+                         placeholder="Go to package..."
+                         aria-label="Go to package">
+                </div>
+              </li>
+              
+                <li class="nav-item">
+                  <a class="nav-link" href="/request.cgi?/login">Login</a>
+                </li>
+              
+              <li class="nav-item">
+                <button class="nav-link btn btn-link"
+                        id="dark-mode-toggle"
+                        aria-label="Toggle dark mode"></button>
+                <script>document.getElementById('dark-mode-toggle').innerHTML = window.isDarkMode ? '<i class="fa fa-sun-o"></i>' : '<i class="fa fa-moon-o"></i>';</script>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container mt-4">
+      
+  <h2>
+    <a href="/packages/lz4">lz4</a> <small>[tenacious/armhf]</small>
+  </h2>
+  <ul class="external-links links">
+    <li>
+    
+  
+  <a href="https://launchpad.net/ubuntu/tenacious/+source/lz4">
+    <img src="/static/launchpad.ico" class="icon">
+  Launchpad</a></li>
+    <li>
+    
+  
+  <a href="https://ubuntu-archive-team.ubuntu.com/proposed-migration/tenacious/update_excuses.html#lz4">excuses</a></li>
+  </ul>
+
+  
+    <table class="table">
+      <tr><td>
+    <b>Version</b>
+  </td>
+  <td>
+    <b>Triggers</b>
+  </td>
+  <td>
+    <b>Env</b>
+  </td>
+  <td>
+    <b>Date</b>
+  </td>
+  <td>
+    <b>Duration</b>
+  </td>
+  <td>
+    <b>Requester</b>
+  </td>
+  <td>
+    <b>Result</b>
+  </td>
+  <td></td></tr>
+
+      
+        <tr >
+          <td>1.11.1-2</td>
+  <td>lz4/1.11.1-2</td>
+  <td></td>
+  <td>2026-12-03 04:24:06 UTC</td>
+  <td>0h&nbsp;11m&nbsp;58s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-times-circle fail"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261203_042406_dc087@">fail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261203_042406_dc087@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261203_042406_dc087@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261203_042406_dc087@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261203_042406_dc087@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261203_042406_dc087@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=armhf&package=lz4&trigger=lz4/1.11.1-2"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>ca-certificates/20261130ubuntu1</td>
+  <td></td>
+  <td>2026-11-30 22:59:22 UTC</td>
+  <td>0h&nbsp;14m&nbsp;23s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261130_225922_5fe57@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261130_225922_5fe57@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261130_225922_5fe57@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261130_225922_5fe57@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261130_225922_5fe57@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261130_225922_5fe57@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>glibc/2.44-1ubuntu3</td>
+  <td></td>
+  <td>2026-11-26 20:08:52 UTC</td>
+  <td>0h&nbsp;17m&nbsp;42s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261126_200852_4ead5@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261126_200852_4ead5@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261126_200852_4ead5@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261126_200852_4ead5@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261126_200852_4ead5@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261126_200852_4ead5@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>cmake/4.4.5-1ubuntu1</td>
+  <td></td>
+  <td>2026-11-06 21:25:45 UTC</td>
+  <td>0h&nbsp;10m&nbsp;44s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261106_212545_927fc@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261106_212545_927fc@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261106_212545_927fc@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261106_212545_927fc@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261106_212545_927fc@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261106_212545_927fc@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>ca-certificates/20260816+nmu1ubuntu1</td>
+  <td></td>
+  <td>2026-11-05 22:55:42 UTC</td>
+  <td>0h&nbsp;11m&nbsp;25s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261105_225542_66763@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261105_225542_66763@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_225542_66763@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_225542_66763@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_225542_66763@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_225542_66763@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-11-05 09:28:02 UTC</td>
+  <td>0h&nbsp;10m&nbsp;11s</td>
+  <td>
+    <a href="https://launchpad.net/~seb128">seb128</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261105_092802_95f26@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261105_092802_95f26@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_092802_95f26@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_092802_95f26@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_092802_95f26@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_092802_95f26@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-11-05 08:33:28 UTC</td>
+  <td>0h&nbsp;10m&nbsp;45s</td>
+  <td>
+    <a href="https://launchpad.net/~seb128">seb128</a>
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261105_083328_f2e30@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261105_083328_f2e30@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_083328_f2e30@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_083328_f2e30@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_083328_f2e30@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261105_083328_f2e30@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>cmake/4.4.5-1</td>
+  <td></td>
+  <td>2026-11-01 23:02:02 UTC</td>
+  <td>0h&nbsp;12m&nbsp;46s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261101_230202_0a25d@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261101_230202_0a25d@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261101_230202_0a25d@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261101_230202_0a25d@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261101_230202_0a25d@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261101_230202_0a25d@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>unknown</td>
+  <td>python3-defaults/3.14.8-1</td>
+  <td></td>
+  <td>2026-10-30 08:41:39 UTC</td>
+  <td>0h&nbsp;00m&nbsp;01s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-warning tmpfail"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261030_084139_e1985@">tmpfail</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261030_084139_e1985@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261030_084139_e1985@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261030_084139_e1985@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261030_084139_e1985@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261030_084139_e1985@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  
+    <a href="/request.cgi?release=tenacious&arch=armhf&package=lz4&trigger=python3-defaults/3.14.8-1"><i class="fa fa-repeat"></i></a>
+  
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>ca-certificates/20260816+nmu1</td>
+  <td></td>
+  <td>2026-10-27 12:04:53 UTC</td>
+  <td>0h&nbsp;11m&nbsp;25s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261027_120453_8cb97@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261027_120453_8cb97@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261027_120453_8cb97@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261027_120453_8cb97@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261027_120453_8cb97@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261027_120453_8cb97@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>git/1:2.55.0-1ubuntu1.1</td>
+  <td></td>
+  <td>2026-10-21 20:41:20 UTC</td>
+  <td>0h&nbsp;12m&nbsp;04s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261021_204120_9201e@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261021_204120_9201e@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_204120_9201e@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_204120_9201e@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_204120_9201e@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_204120_9201e@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>ca-certificates/20260816ubuntu0.26.10.1</td>
+  <td></td>
+  <td>2026-10-21 19:29:19 UTC</td>
+  <td>0h&nbsp;12m&nbsp;03s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261021_192919_787ee@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261021_192919_787ee@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_192919_787ee@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_192919_787ee@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_192919_787ee@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261021_192919_787ee@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>glibc/2.44-1ubuntu2</td>
+  <td></td>
+  <td>2026-10-07 23:53:29 UTC</td>
+  <td>0h&nbsp;42m&nbsp;54s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20261007_235329_ede69@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20261007_235329_ede69@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261007_235329_ede69@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261007_235329_ede69@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261007_235329_ede69@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20261007_235329_ede69@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+        <tr >
+          <td>1.10.0-10</td>
+  <td>migration-reference/0</td>
+  <td></td>
+  <td>2026-07-26 16:50:08 UTC</td>
+  <td>0h&nbsp;12m&nbsp;16s</td>
+  <td>
+    -
+  </td>
+  <td class="nowrap">
+    
+    <i class="fa fa-check pass"></i>
+  
+    
+      <a href="/packages/lz4/tenacious/armhf/20260726_165008_1284c@">pass</a>
+    
+  </td>
+  <td class="nowrap">
+    
+      <!-- Reinstantiate once all logs all logs are copied to new swift
+      <a href="/packages/lz4/tenacious/armhf/20260726_165008_1284c@/log">log</a>
+      (<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20260726_165008_1284c@/log.gz">raw</a>)&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20260726_165008_1284c@/artifacts.tar.gz">artifacts</a>
+      -->
+      <a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20260726_165008_1284c@/log.gz">log</a>&emsp;<a href="https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious/tenacious/armhf/l/lz4/20260726_165008_1284c@/artifacts.tar.gz">artifacts</a>
+    
+  </td>
+  <td class="nowrap">
+    
+  </td>
+        </tr>
+      
+    </table>
+  
+
+    </div>
+
+    <footer class="mt-5 py-4 border-top">
+      <div class="container">
+        <div class="row text-muted">
+          <p>
+            Ubuntu Autopkgtest - Copyright &copy; 2025-2026 Canonical. This is free software licensed under the GNU General Public License version 3 or later.
+            Source code on <a href="https://www.github.com/canonical/ubuntu-autopkgtest-operators">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="/static/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="/static/popperjs2/popper.min.js"></script>
+    <script type="text/javascript"
+            src="/static/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const htmlElement = document.documentElement;
+      const packageSearch = document.getElementById('package-search');
+
+      darkModeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('darkMode', newTheme === 'dark');
+        darkModeToggle.innerHTML = newTheme === 'dark' ?
+          '<i class="fa fa-sun-o"></i>' :
+          '<i class="fa fa-moon-o"></i>';
+      });
+
+      packageSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const packageName = packageSearch.value.trim();
+          if (packageName) {
+            window.location.href = '/packages/' + encodeURIComponent(packageName);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+         const el = document.activeElement;
+         const isTypingField = el && (
+           el.tagName === 'INPUT' ||
+           el.tagName === 'TEXTAREA' ||
+           el.tagName === 'SELECT' ||
+           el.isContentEditable
+         );
+         if (e.key === '/' && !isTypingField) {
+          e.preventDefault();
+          packageSearch.focus();
+        }
+      });
+
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href) {
+          const linkPath = new URL(href, window.location.origin).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

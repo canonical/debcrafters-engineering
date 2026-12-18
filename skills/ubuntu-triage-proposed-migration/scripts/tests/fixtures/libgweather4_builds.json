@@ -1,0 +1,184 @@
+{
+ "entries": [
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.676889+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891443/+files/buildlog_ubuntu-tenacious-s390x.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891443",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.647932+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891442/+files/buildlog_ubuntu-tenacious-riscv64.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891442",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.604522+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891441/+files/buildlog_ubuntu-tenacious-ppc64el.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891441",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.571075+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891440/+files/buildlog_ubuntu-tenacious-armhf.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891440",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.532701+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891439/+files/buildlog_ubuntu-tenacious-arm64.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891439",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.483193+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891438/+files/buildlog_ubuntu-tenacious-amd64v3.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891438",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-10-31T07:48:16.440756+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891437/+files/buildlog_ubuntu-tenacious-amd64.libgweather4_4.6.0-2_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.6.0-2/+build/33891437",
+   "source_package_version": "4.6.0-2",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/tenacious"
+  },
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.490616+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917260/+files/buildlog_ubuntu-stonking-s390x.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917260",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.415377+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917259/+files/buildlog_ubuntu-stonking-riscv64.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917259",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.390079+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917258/+files/buildlog_ubuntu-stonking-ppc64el.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917258",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.352210+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917257/+files/buildlog_ubuntu-stonking-armhf.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917257",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.287494+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917256/+files/buildlog_ubuntu-stonking-arm64.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917256",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.244606+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917255/+files/buildlog_ubuntu-stonking-amd64v3.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917255",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "amd64",
+   "buildstate": "Successfully built",
+   "datecreated": "2026-05-29T17:36:27.203439+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917254/+files/buildlog_ubuntu-stonking-amd64.libgweather4_4.4.4-5_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-5/+build/32917254",
+   "source_package_version": "4.4.4-5",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  },
+  {
+   "arch_tag": "s390x",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.949205+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565240/+files/buildlog_ubuntu-resolute-s390x.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565240",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "riscv64",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.898080+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565239/+files/buildlog_ubuntu-resolute-riscv64.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565239",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "ppc64el",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.855747+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565238/+files/buildlog_ubuntu-resolute-ppc64el.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565238",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "armhf",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.807794+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565237/+files/buildlog_ubuntu-resolute-armhf.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565237",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "arm64",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.751171+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565236/+files/buildlog_ubuntu-resolute-arm64.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565236",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  },
+  {
+   "arch_tag": "amd64v3",
+   "buildstate": "Successfully built",
+   "datecreated": "2025-12-06T23:21:34.697340+00:00",
+   "build_log_url": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565235/+files/buildlog_ubuntu-resolute-amd64v3.libgweather4_4.4.4-4_BUILDING.txt.gz",
+   "web_link": "https://launchpad.net/ubuntu/+source/libgweather4/4.4.4-4/+build/31565235",
+   "source_package_version": "4.4.4-4",
+   "distro_series_link": "https://api.launchpad.net/devel/ubuntu/resolute"
+  }
+ ]
+}
