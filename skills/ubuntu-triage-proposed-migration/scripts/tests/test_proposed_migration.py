@@ -1241,6 +1241,35 @@ class Followed(unittest.TestCase):
         self.assertIn("the limit on followed uploads was reached", md)
 
 
+class DebianTask(unittest.TestCase):
+    D = M.BugDraft("libselinux", "3.12-1", "libselinux: 3.12-1 FTBFS", "body")
+
+    def test_a_matching_debian_bug_gives_a_linked_task(self) -> None:
+        d = M.BugDraft(**self.D.__dict__)
+        bugs = M.DebianBugs(
+            ["libselinux"],
+            [
+                M.DebianBug(
+                    "1157219",
+                    "libselinux",
+                    subject="FTBFS",
+                    found=["libselinux/3.12-1"],
+                )
+            ],
+        )
+        M.add_debian(d, bugs)
+        self.assertEqual((d.debian_source, d.debian_bug), ("libselinux", "1157219"))
+        self.assertIn("Debian bug #1157219", d.description)
+
+    def test_no_matching_debian_bug_no_task(self) -> None:
+        d = M.BugDraft(**self.D.__dict__)
+        other = M.DebianBug(
+            "1", "libselinux", subject="old", found=["libselinux/3.9-1"]
+        )
+        M.add_debian(d, M.DebianBugs(["libselinux"], [other]))
+        self.assertEqual((d.debian_source, d.debian_bug), ("", ""))
+
+
 class Dedup(unittest.TestCase):
     D = M.BugDraft("pkg", "4:26.8.3.1-0ubuntu1", "pkg: 4:26.8.3.1-0ubuntu1 x", "")
 
