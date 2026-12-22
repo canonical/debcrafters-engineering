@@ -1,0 +1,6 @@
+  0s autopkgtest [20:25:55]: testing package cron version 3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d
+  1s check-significant-header PASS
+  2s sanity-checks PASS
+  3s autopkgtest [20:28:39]: @@@@@@@@@@@@@@@@@@@@ summary
+  3s check-significant-header PASS
+  3s sanity-checks PASS

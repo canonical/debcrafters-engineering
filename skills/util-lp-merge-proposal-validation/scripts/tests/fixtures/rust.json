@@ -1,0 +1,15 @@
+{
+  "version": "0.13.0-1ubuntu1~ppa1",
+  "ppa_api": "https://api.launchpad.net/devel/~tester/+archive/ubuntu/2175617",
+  "ppa_web": "https://launchpad.net/~tester/+archive/ubuntu/2175617",
+  "pass_arches": ["amd64", "amd64v3", "arm64", "armhf", "ppc64el", "s390x"],
+  "skip_arches": ["i386"],
+  "builds": [
+    {"arch_tag": "amd64", "buildstate": "Successfully built"},
+    {"arch_tag": "i386", "buildstate": "Successfully built"},
+    {"arch_tag": "riscv64", "buildstate": "Failed to build", "build_log_url": null},
+    {"arch_tag": "s390x", "buildstate": "Successfully built"}
+  ],
+  "pass_log": "rust_smoke_pass.log",
+  "skip_log": "rust_i386_skip.log"
+}

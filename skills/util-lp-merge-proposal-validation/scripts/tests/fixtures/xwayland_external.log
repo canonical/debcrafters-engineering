@@ -1,0 +1,5 @@
+  0s autopkgtest [07:00:00]: command line: --add-apt-source=ppa:archive/ubuntu '--env=ADT_TEST_TRIGGERS=xwayland/2:24.1.10-1ubuntu0.1'
+ 10s autopkgtest [07:00:10]: testing package xwayland version 2:24.1.10-1ubuntu0.1
+ 11s * SKIP no tests in this package
+ 12s autopkgtest [07:00:12]: @@@@@@@@@@@@@@@@@@@@ summary
+ 12s * SKIP no tests in this package

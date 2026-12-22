@@ -1,0 +1,13 @@
+{
+  "sha": "400200d4c3ca3344a070eb70a4f2d6a8f50d5155",
+  "version": "3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d",
+  "tests": [
+    {"arch": "amd64", "result": "Failed", "exitcode": 4, "log": "cron_amd64.log"},
+    {"arch": "i386", "result": "Failed", "exitcode": 4, "log": "cron_amd64.log"},
+    {"arch": "arm64", "result": "Failed", "exitcode": 20, "log": "cron_setup.log"},
+    {"arch": "armhf", "result": "Failed", "exitcode": 20, "log": "cron_setup.log"},
+    {"arch": "ppc64el", "result": "Failed", "exitcode": 20, "log": "cron_setup.log"},
+    {"arch": "riscv64", "result": "Failed", "exitcode": 8, "log": "cron_riscv64.log", "packages": "cron_testbed-packages.txt"},
+    {"arch": "s390x", "result": "Succeeded", "exitcode": 0, "log": "cron_s390x.log"}
+  ]
+}

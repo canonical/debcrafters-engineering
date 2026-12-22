@@ -1,0 +1,45 @@
+{
+  "sha": "a024a9c7755be29205939d60c58b5e12221b7df7",
+  "validation_id": 174,
+  "version_suffix": "~ppa20261214212338+gita024a9c",
+  "reports": [
+    {
+      "self_link": "https://api.launchpad.net/devel/~tester/ubuntu/+source/cron/+git/cron/+status/1",
+      "group_name": "package-validation",
+      "title": "archive",
+      "commit_sha1": "a024a9c7755be29205939d60c58b5e12221b7df7",
+      "url": "https://launchpad.net/~tester/+archive/ubuntu/mp-514208",
+      "result": "Succeeded",
+      "properties": {"validation_id": 174}
+    },
+    {
+      "self_link": "https://api.launchpad.net/devel/~tester/ubuntu/+source/cron/+git/cron/+status/2",
+      "group_name": "package-validation",
+      "title": "source-build",
+      "commit_sha1": "a024a9c7755be29205939d60c58b5e12221b7df7",
+      "url": "https://launchpad.net/~tester/+archive/ubuntu/mp-514208/+gitbuild/174",
+      "result": "Failed",
+      "result_summary": "Failed to upload",
+      "properties": {"validation_id": 174}
+    }
+  ],
+  "source_build": {
+    "self_link": "https://api.launchpad.net/devel/~tester/+archive/ubuntu/mp-514208/+gitbuild/174",
+    "web_link": "https://launchpad.net/~tester/+archive/ubuntu/mp-514208/+gitbuild/174",
+    "buildstate": "Failed to upload",
+    "build_log_url": "https://launchpad.net/~tester/+archive/ubuntu/mp-514208/+gitbuild/174/+files/buildlog.txt.gz",
+    "upload_log_url": "https://launchpad.net/~tester/+archive/ubuntu/mp-514208/+gitbuild/174/+files/upload_174_log.txt",
+    "version_suffix": "~ppa20261214212338+gita024a9c",
+    "commit_sha1": "a024a9c7755be29205939d60c58b5e12221b7df7",
+    "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking",
+    "pocket": "Release"
+  },
+  "old_publication": {
+    "self_link": "https://api.launchpad.net/devel/~tester/+archive/ubuntu/mp-514208/+sourcepub/1",
+    "source_package_name": "cron",
+    "source_package_version": "3.0pl1-184ubuntu2~ppa20261101000000+git0000000",
+    "status": "Superseded",
+    "pocket": "Release",
+    "distro_series_link": "https://api.launchpad.net/devel/ubuntu/stonking"
+  }
+}

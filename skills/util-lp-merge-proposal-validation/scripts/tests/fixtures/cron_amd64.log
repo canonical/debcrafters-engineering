@@ -1,0 +1,6 @@
+  0s autopkgtest [20:31:52]: testing package cron version 3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d
+  1s check-significant-header PASS
+  2s check-wrapping-long-lines FAIL non-zero exit status 1
+  3s autopkgtest [20:35:25]: @@@@@@@@@@@@@@@@@@@@ summary
+  3s check-significant-header PASS
+  3s check-wrapping-long-lines FAIL non-zero exit status 1

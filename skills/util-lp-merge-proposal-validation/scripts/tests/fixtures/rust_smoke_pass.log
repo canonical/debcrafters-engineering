@@ -1,0 +1,5 @@
+  0s autopkgtest [13:54:58]: command line: --add-apt-source=ppa:tester/2175617 '--env=ADT_TEST_TRIGGERS=rust-coreutils/0.13.0-1ubuntu1~ppa1'
+ 95s autopkgtest [13:56:33]: testing package rust-coreutils version 0.13.0-1ubuntu1~ppa1
+136s smoke PASS
+142s autopkgtest [13:57:20]: @@@@@@@@@@@@@@@@@@@@ summary
+142s smoke PASS
