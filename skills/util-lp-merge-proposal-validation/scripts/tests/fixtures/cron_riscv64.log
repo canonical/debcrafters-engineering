@@ -1,0 +1,10 @@
+  0s autopkgtest [20:28:21]: command line: --add-apt-source=ppa:tester/mp-518144 '--env=ADT_TEST_TRIGGERS=cron/3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d'
+ 36s Get:1 https://ppa.launchpadcontent.net/tester/mp-518144/ubuntu noble/main riscv64 cron-daemon-common all 3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d [13.7 kB]
+ 61s Unpacking cron-daemon-common (3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d) over (3.0pl1-184ubuntu2) ...
+ 62s Setting up cron-daemon-common (3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d) ...
+ 70s autopkgtest [20:41:18]: testing package cron version 3.0pl1-184ubuntu2.1~ppa20261214183622+git400200d
+ 71s check-significant-header SKIP Test restriction "needs-internet" requires testbed capability "has_internet"
+ 71s sanity-checks SKIP Test restriction "needs-internet" requires testbed capability "has_internet"
+ 72s autopkgtest [20:41:18]: @@@@@@@@@@@@@@@@@@@@ summary
+ 72s check-significant-header SKIP Test restriction "needs-internet" requires testbed capability "has_internet"
+ 72s sanity-checks SKIP Test restriction "needs-internet" requires testbed capability "has_internet"

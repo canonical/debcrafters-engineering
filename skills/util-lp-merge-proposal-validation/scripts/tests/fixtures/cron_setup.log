@@ -1,0 +1,2 @@
+  0s autopkgtest [20:24:57]: @@@@@@@@@@@@@@@@@@@@ test bed setup
+ 62s autopkgtest [20:25:59]: ERROR: no packages found for noble in PPA mp-518144/tester: <urlopen error timed out>

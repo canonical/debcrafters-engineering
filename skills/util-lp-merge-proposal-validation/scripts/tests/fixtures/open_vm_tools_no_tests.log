@@ -1,0 +1,5 @@
+  0s autopkgtest [05:25:14]: command line: --add-apt-source=ppa:tester/mp-515987 '--env=ADT_TEST_TRIGGERS=open-vm-tools/2:13.0.10-1.2ubuntu2~ppa20261209154002+git80d3fa5'
+ 74s autopkgtest [05:26:28]: testing package open-vm-tools version 2:13.0.10-1.2ubuntu2~ppa20261209154002+git80d3fa5
+ 76s * SKIP no tests in this package
+ 76s autopkgtest [05:26:30]: @@@@@@@@@@@@@@@@@@@@ summary
+ 76s * SKIP no tests in this package

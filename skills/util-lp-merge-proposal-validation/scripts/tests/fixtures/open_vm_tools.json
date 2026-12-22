@@ -1,0 +1,7 @@
+{
+  "source_sha": "80d3fa5522f38946f55b7077c5d2a70b54a726c9",
+  "old_target_sha": "3bd4a1c344f0451dd8387b915c4e49e1e537ada5",
+  "target_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "version": "2:13.0.10-1.2ubuntu2~ppa20261209154002+git80d3fa5",
+  "log": "open_vm_tools_no_tests.log"
+}

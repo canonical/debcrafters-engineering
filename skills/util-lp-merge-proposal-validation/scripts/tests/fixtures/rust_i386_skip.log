@@ -1,0 +1,5 @@
+  0s autopkgtest [13:59:56]: command line: --add-apt-source=ppa:tester/2175617 '--env=ADT_TEST_TRIGGERS=rust-coreutils/0.13.0-1ubuntu1~ppa1'
+ 59s autopkgtest [14:00:55]: testing package rust-coreutils version 0.13.0-1ubuntu1~ppa1
+ 59s smoke SKIP test arch is foreign and skip-foreign-architecture set
+ 59s autopkgtest [14:00:55]: @@@@@@@@@@@@@@@@@@@@ summary
+ 59s smoke SKIP test arch is foreign and skip-foreign-architecture set
