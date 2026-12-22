@@ -24,21 +24,51 @@ an empty body is usually one whose content is only inline text.
 
 import json
 import sys
-import urllib.error
 import urllib.parse
-import urllib.request
+from pathlib import Path
+
+sys.path.insert(
+    0,
+    str(
+        Path(__file__).resolve().parents[2]
+        / "util-launchpad-download"
+        / "scripts"
+    ),
+)
+from lp_download import DownloadClient, DownloadError  # noqa: E402
 
 API_ROOT = "https://api.launchpad.net/devel/"
 
 
-def get(url):
+class OptionalGetError(Exception):
+    """An optional Launchpad resource was unavailable."""
+
+
+def get(url, allow_404=False):
     try:
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            return json.load(resp)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
+        return DownloadClient().json(url)
+    except DownloadError as exc:
+        if exc.status == 404 and allow_404:
+            raise OptionalGetError(f"not found on Launchpad: {url}") from exc
+        if exc.status == 404:
             sys.exit(f"not found on Launchpad: {url}")
-        raise
+        sys.exit(str(exc))
+
+
+def get_collection(url):
+    """Return every entry in a Launchpad collection, following pagination."""
+    entries = []
+    seen = set()
+    for _ in range(50):
+        if url in seen:
+            sys.exit(f"pagination loop on Launchpad: {url}")
+        seen.add(url)
+        page = get(url)
+        entries.extend(page.get("entries", []))
+        url = page.get("next_collection_link")
+        if not url:
+            return entries
+    sys.exit("too many Launchpad collection pages")
 
 
 def to_api_url(url):
@@ -105,9 +135,9 @@ def remote_to_api_repo(url):
 
 def fetch(mp_url):
     mp = get(mp_url)
-    comments = get(mp["all_comments_collection_link"])["entries"]
-    votes = get(mp["votes_collection_link"])["entries"]
-    previews = get(mp["preview_diffs_collection_link"])["entries"]
+    comments = get_collection(mp["all_comments_collection_link"])
+    votes = get_collection(mp["votes_collection_link"])
+    previews = get_collection(mp["preview_diffs_collection_link"])
     inline = []
     for pd in previews:
         op = (
@@ -116,7 +146,7 @@ def fetch(mp_url):
             + str(pd["id"])
         )
         try:
-            items = get(op)
+            items = get(op, allow_404=True)
         except Exception as exc:  # noqa: BLE001 - report and keep going
             items = [{"error": str(exc)}]
         inline.append((pd, items))
@@ -134,7 +164,7 @@ def print_text(mp, comments, votes, inline):
         # Resolve the repository to its clone URL once; the MP only carries
         # the API link of the repository, not its https://git.launchpad.net URL.
         try:
-            print(f"Clone URL: {get(src_repo)['git_https_url']}")
+            print(f"Clone URL: {get(src_repo, allow_404=True)['git_https_url']}")
         except Exception as exc:  # noqa: BLE001
             print(f"Clone URL: (not resolved: {exc})")
     print(f"Created:  {mp['date_created'][:10]}")
@@ -143,21 +173,34 @@ def print_text(mp, comments, votes, inline):
     print(mp.get("description") or "(no description)")
 
     print("\n--- Review votes (latest per reviewer) ---")
-    by_comment = {c["self_link"]: c for c in comments}
     latest = {}
-    for v in sorted(votes, key=lambda v: v["date_created"]):
-        latest[v["reviewer_link"]] = v
-    for v in latest.values():
-        who = name(v["reviewer_link"])
-        if v["is_pending"]:
-            print(f"{who:<25} pending request")
-            continue
-        # A vote entry only points at the comment that cast it; the verdict
-        # (Approve, Needs Fixing, ...) is the vote field on that comment.
-        c = by_comment.get(v.get("comment_link"))
-        verdict = (c or {}).get("vote") or "no vote recorded"
-        print(f"{who:<25} {verdict}")
-    if not latest:
+    pending = {}
+    for v in votes:
+        if v["is_pending"] and (
+            v["reviewer_link"] not in pending
+            or v["date_created"] > pending[v["reviewer_link"]]["date_created"]
+        ):
+            pending[v["reviewer_link"]] = v
+    # The comment carries both the actual verdict and its creation time. A
+    # vote request can remain pending even after that reviewer has commented.
+    for c in comments:
+        if c.get("vote") and (
+            c["owner_link"] not in latest
+            or c["date_created"] > latest[c["owner_link"]]["date_created"]
+        ):
+            latest[c["owner_link"]] = c
+    for reviewer in sorted(set(pending) | set(latest), key=name):
+        request = pending.get(reviewer)
+        actual = latest.get(reviewer)
+        if request and (
+            not actual or request["date_created"] > actual["date_created"]
+        ):
+            print(f"{name(reviewer):<25} pending request")
+        elif actual:
+            print(f"{name(reviewer):<25} {actual['vote']}")
+        else:
+            print(f"{name(reviewer):<25} pending request")
+    if not latest and not pending:
         print("(none)")
 
     print("\n=== General comments ===")
@@ -170,7 +213,7 @@ def print_text(mp, comments, votes, inline):
         print(c.get("content") or "(empty body; content is probably inline)")
 
     for pd, items in inline:
-        state = "STALE: superseded by a newer diff" if pd.get("stale") else "current"
+        state = "STALE: source or target moved; compare revisions" if pd.get("stale") else "current"
         print(
             f"\n=== Inline comments on preview diff {pd['id']} "
             f"({pd['title']}; {state}) ==="
@@ -207,9 +250,18 @@ def list_mps(repo_api_url):
     rows = []
     # Merged proposals are not in the default listing; ask for each status
     # in turn so the result is complete.
-    for status in ("Needs review", "Work in progress", "Approved", "Rejected", "Merged"):
+    for status in (
+        "Needs review",
+        "Work in progress",
+        "Approved",
+        "Rejected",
+        "Merged",
+        "Code failed to merge",
+        "Queued",
+        "Superseded",
+    ):
         url = pkg_url + "?ws.op=getMergeProposals&status=" + urllib.parse.quote(status)
-        rows.extend(get(url)["entries"])
+        rows.extend(get_collection(url))
     seen = set()
     for mp in sorted(rows, key=lambda m: m["date_created"], reverse=True):
         if mp["source_git_repository_link"] != repo_api_url:
@@ -247,7 +299,14 @@ def main(argv):
                     "comments": comments,
                     "votes": votes,
                     "inline": [
-                        {"preview_diff_id": pd["id"], "title": pd["title"], "comments": items}
+                        {
+                            "preview_diff_id": pd["id"],
+                            "title": pd["title"],
+                            "stale": pd.get("stale"),
+                            "source_revision_id": pd.get("source_revision_id"),
+                            "target_revision_id": pd.get("target_revision_id"),
+                            "comments": items,
+                        }
                         for pd, items in inline
                     ],
                 },
